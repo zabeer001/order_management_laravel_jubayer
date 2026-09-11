@@ -1,0 +1,214 @@
+<?php
+
+namespace App\Http\Controllers\Api\Dashboard\Services;
+
+use App\Http\Controllers\Api\Concerns\ApiResponse;
+use App\Models\CompanySetting;
+use App\Models\DeliveryChallan;
+use App\Models\Invoice;
+use App\Models\Order;
+use App\Models\ProformaInvoice;
+use Carbon\CarbonImmutable;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Http\JsonResponse;
+
+class DashboardSummaryService
+{
+    use ApiResponse;
+
+    public function handle(): JsonResponse
+    {
+        return $this->successResponse([
+            'stats' => $this->stats(),
+            'yearly_order_amounts' => $this->yearlyOrderAmounts(),
+            'customer_dues' => $this->customerDues(),
+        ], 'Dashboard summary fetched successfully.');
+    }
+
+    private function stats(): array
+    {
+        $usdToBdtRate = $this->usdToBdtRate();
+        $customerDueAmount = $this->customerDueAmount($usdToBdtRate);
+        $openOrders = $this->openOrdersQuery();
+        $currentMonth = CarbonImmutable::now();
+        $completedOrders = Order::query()
+            ->where(function ($query): void {
+                $query
+                    ->whereNull('status')
+                    ->orWhere('status', '!=', 'cancelled');
+            })
+            ->where('delivery_status', 'delivered');
+
+        return [
+            'open_orders' => (clone $openOrders)->count(),
+            'open_order_amount_bdt' => $this->orderAmountInBdt($openOrders, $usdToBdtRate),
+            'current_month_order_amount_bdt' => $this->currentMonthOrderAmount($currentMonth, $usdToBdtRate),
+            'current_month_challan_amount_bdt' => $this->currentMonthChallanAmount($currentMonth, $usdToBdtRate),
+            'challan_completed_amount' => $this->orderAmountInBdt($completedOrders, $usdToBdtRate),
+            'pi_value' => (float) ProformaInvoice::query()->sum('grand_total'),
+            'invoice_value' => (float) Invoice::query()->sum('total_amount'),
+            'customer_due_amount' => $customerDueAmount,
+            'unpaid_due' => $customerDueAmount,
+            'usd_to_bdt_rate' => $usdToBdtRate,
+            'currency' => 'BDT',
+        ];
+    }
+
+    private function openOrdersQuery(): Builder
+    {
+        return Order::query()
+            ->where(function ($query): void {
+                $query
+                    ->whereNull('status')
+                    ->orWhere('status', '!=', 'cancelled');
+            })
+            ->where(function ($query): void {
+                $query
+                    ->whereNull('delivery_status')
+                    ->orWhere('delivery_status', '!=', 'delivered');
+            });
+    }
+
+    private function usdToBdtRate(): float
+    {
+        $rate = (float) (CompanySetting::query()->value('usd_to_bdt_rate') ?: 120);
+
+        return $rate > 0 ? $rate : 120;
+    }
+
+    private function orderAmountInBdt(Builder $query, float $usdToBdtRate): float
+    {
+        return round((float) (clone $query)
+            ->selectRaw(
+                "SUM(CASE WHEN UPPER(COALESCE(currency, 'BDT')) = 'USD' THEN COALESCE(total_amount, 0) * ? ELSE COALESCE(total_amount, 0) END) as total",
+                [$usdToBdtRate]
+            )
+            ->value('total'), 2);
+    }
+
+    private function customerDueAmount(float $usdToBdtRate): float
+    {
+        return round((float) ProformaInvoice::query()
+            ->join('orders', 'orders.id', '=', 'proforma_invoices.order_id')
+            ->where(function ($query): void {
+                $query
+                    ->whereNull('proforma_invoices.status')
+                    ->orWhere('proforma_invoices.status', '!=', 'paid');
+            })
+            ->selectRaw(
+                "SUM(CASE WHEN UPPER(COALESCE(NULLIF(orders.currency, ''), NULLIF(proforma_invoices.currency, ''), 'BDT')) = 'USD' THEN COALESCE(proforma_invoices.due_total, 0) * CASE WHEN COALESCE(proforma_invoices.conversion_rate, 0) > 0 THEN proforma_invoices.conversion_rate ELSE ? END ELSE COALESCE(proforma_invoices.due_total, 0) END) as due_amount_bdt",
+                [$usdToBdtRate]
+            )
+            ->value('due_amount_bdt'), 2);
+    }
+
+    private function currentMonthOrderAmount(CarbonImmutable $month, float $usdToBdtRate): float
+    {
+        $orders = Order::query()
+            ->whereBetween('order_date', [
+                $month->startOfMonth()->toDateString(),
+                $month->endOfMonth()->toDateString(),
+            ])
+            ->where(function ($query): void {
+                $query
+                    ->whereNull('status')
+                    ->orWhere('status', '!=', 'cancelled');
+            });
+
+        return $this->orderAmountInBdt($orders, $usdToBdtRate);
+    }
+
+    private function currentMonthChallanAmount(CarbonImmutable $month, float $usdToBdtRate): float
+    {
+        return round((float) DeliveryChallan::query()
+            ->join('orders', 'orders.id', '=', 'delivery_challans.order_id')
+            ->where('delivery_challans.status', 'delivered')
+            ->whereBetween('delivery_challans.challan_date', [
+                $month->startOfMonth()->toDateString(),
+                $month->endOfMonth()->toDateString(),
+            ])
+            ->where(function ($query): void {
+                $query
+                    ->whereNull('orders.status')
+                    ->orWhere('orders.status', '!=', 'cancelled');
+            })
+            ->selectRaw(
+                "SUM(CASE WHEN COALESCE(orders.ordered_qty, 0) > 0 THEN COALESCE(orders.total_amount, 0) * COALESCE(delivery_challans.delivery_qty, 0) / orders.ordered_qty * CASE WHEN UPPER(COALESCE(orders.currency, 'BDT')) = 'USD' THEN ? ELSE 1 END ELSE 0 END) as total",
+                [$usdToBdtRate]
+            )
+            ->value('total'), 2);
+    }
+
+    private function yearlyOrderAmounts(): array
+    {
+        $months = collect(range(0, 11))
+            ->map(fn (int $offset): CarbonImmutable => CarbonImmutable::now()->startOfYear()->addMonths($offset));
+        $usdToBdtRate = $this->usdToBdtRate();
+        $ordersByMonth = Order::query()
+            ->whereNotNull('order_date')
+            ->whereBetween('order_date', [
+                $months->first()->startOfMonth()->toDateString(),
+                $months->last()->endOfMonth()->toDateString(),
+            ])
+            ->where(function ($query): void {
+                $query
+                    ->whereNull('status')
+                    ->orWhere('status', '!=', 'cancelled');
+            })
+            ->get(['order_date', 'total_amount', 'currency'])
+            ->groupBy(fn (Order $order): string => CarbonImmutable::parse($order->order_date)->format('Y-m'));
+
+        return $months
+            ->map(function (CarbonImmutable $month) use ($ordersByMonth, $usdToBdtRate): array {
+                $amount = $ordersByMonth
+                    ->get($month->format('Y-m'), collect())
+                    ->sum(fn (Order $order): float => (float) $order->total_amount
+                        * (strtoupper($order->currency ?: 'BDT') === 'USD' ? $usdToBdtRate : 1));
+
+                return [
+                    'month' => $month->format('M'),
+                    'label' => $month->format('M Y'),
+                    'amount' => round($amount, 2),
+                    'currency' => 'BDT',
+                ];
+            })
+            ->values()
+            ->all();
+    }
+
+    private function customerDues(): array
+    {
+        $usdToBdtRate = $this->usdToBdtRate();
+        $dueAmountInBdtSql = "SUM(CASE WHEN UPPER(COALESCE(NULLIF(orders.currency, ''), NULLIF(proforma_invoices.currency, ''), 'BDT')) = 'USD' THEN COALESCE(proforma_invoices.due_total, 0) * CASE WHEN COALESCE(proforma_invoices.conversion_rate, 0) > 0 THEN proforma_invoices.conversion_rate ELSE ? END ELSE COALESCE(proforma_invoices.due_total, 0) END)";
+
+        return ProformaInvoice::query()
+            ->join('customers', 'customers.id', '=', 'proforma_invoices.customer_id')
+            ->join('orders', 'orders.id', '=', 'proforma_invoices.order_id')
+            ->where(function ($query): void {
+                $query
+                    ->whereNull('proforma_invoices.status')
+                    ->orWhere('proforma_invoices.status', '!=', 'paid');
+            })
+            ->groupBy('customers.id', 'customers.name')
+            ->select([
+                'customers.id as customer_id',
+                'customers.name as customer_name',
+            ])
+            ->selectRaw('COUNT(proforma_invoices.id) as outstanding_pi_count')
+            ->selectRaw("{$dueAmountInBdtSql} as due_amount", [$usdToBdtRate])
+            ->havingRaw("{$dueAmountInBdtSql} > 0", [$usdToBdtRate])
+            ->orderByDesc('due_amount')
+            ->get()
+            ->map(function ($row): array {
+                return [
+                    'customer_id' => (int) $row->customer_id,
+                    'customer_name' => $row->customer_name,
+                    'outstanding_pi_count' => (int) $row->outstanding_pi_count,
+                    'due_amount' => round((float) $row->due_amount, 2),
+                    'currency' => 'BDT',
+                ];
+            })
+            ->values()
+            ->all();
+    }
+}

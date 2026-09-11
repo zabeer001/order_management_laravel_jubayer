@@ -1,0 +1,1 @@
+sudo chown -R $USER:www-data /home/zabeer/dev/office/order_management

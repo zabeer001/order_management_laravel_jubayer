@@ -3,7 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import { Plus, Trash2 } from 'lucide-react';
 import { CURRENCY_OPTIONS } from '@/backend/shared/currencyOptions';
 import { PAYMENT_TYPE_OPTIONS } from '@/backend/shared/paymentTypeOptions';
-import { UNIT_OPTIONS } from '@/backend/shared/unitOptions';
+import { normalizeUnitValue, UNIT_OPTIONS } from '@/backend/shared/unitOptions';
 import { fetchItems } from '@/backend/pages/items/api/itemApi';
 import { calculateItemLineTotal, formatQuantity as formatGlobalQuantity } from '@/shared/numberFormat';
 
@@ -62,7 +62,7 @@ function itemToOrderItemFields(item) {
         currency: item.currency || '',
         hh_code: item.hh_code || '',
         weight: item.weight === null || item.weight === undefined ? '' : String(item.weight),
-        unit: item.unit_measurement || '',
+        unit: normalizeUnitValue(item.unit_measurement),
         unit_price: item.price === null || item.price === undefined ? '0' : String(item.price),
         description: [
             item.item_type ? `Type: ${item.item_type}` : '',
@@ -105,11 +105,25 @@ function OrderItemCodeField({ item, itemIndex, updateItem, updateItemFields }) {
     const itemsQuery = useQuery({
         queryKey: ['items', 'order-create-item-code', itemIndex, debouncedSearch],
         queryFn: () => fetchItems({ search: debouncedSearch, perPage: 8 }),
-        enabled: isOpen && debouncedSearch.length > 0,
+        enabled: debouncedSearch.length > 0 && (isOpen || !item.unit),
         retry: false,
         refetchOnWindowFocus: false,
     });
     const matchedItems = itemsQuery.data?.data?.data || [];
+
+    useEffect(() => {
+        if (item.unit || !debouncedSearch) return;
+
+        const exactMatch = matchedItems.find((matchedItem) => (
+            String(matchedItem.item_code || '').trim().toLowerCase()
+                === String(item.item_code || '').trim().toLowerCase()
+        ));
+        const fetchedUnit = normalizeUnitValue(exactMatch?.unit_measurement);
+
+        if (fetchedUnit) {
+            updateItem(itemIndex, 'unit', fetchedUnit);
+        }
+    }, [debouncedSearch, item.item_code, item.unit, itemIndex, matchedItems, updateItem]);
 
     const selectItem = (matchedItem) => {
         updateItemFields(itemIndex, itemToOrderItemFields(matchedItem));
@@ -128,7 +142,7 @@ function OrderItemCodeField({ item, itemIndex, updateItem, updateItemFields }) {
                 onChange={(event) => {
                     setSearch(event.target.value);
                     setIsOpen(true);
-                    updateItem(itemIndex, 'item_code', event.target.value);
+                    updateItemFields(itemIndex, { item_code: event.target.value, unit: '' });
                 }}
                 placeholder="Type item code"
             />

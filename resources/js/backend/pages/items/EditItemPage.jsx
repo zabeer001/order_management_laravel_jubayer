@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { usePage } from '@inertiajs/react';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import Link from '@/shared/CachedLink';
+import { normalizeUnitValue } from '@/backend/shared/unitOptions';
 import { fetchItem, updateItem } from './api/itemApi';
 import { EMPTY_ITEM_FORM, ItemForm, normalizeItemPayload } from './CreateItemPage';
 
@@ -27,7 +28,7 @@ function EditItemPage() {
             item_type: item.item_type || '',
             size: item.size || '',
             color: item.color || '',
-            unit_measurement: item.unit_measurement || '',
+            unit_measurement: normalizeUnitValue(item.unit_measurement),
             price: String(item.price ?? '0'),
             currency: item.currency || 'BDT',
             hh_code: item.hh_code || '',

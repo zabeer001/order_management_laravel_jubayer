@@ -12,3 +12,49 @@ export const UNIT_OPTIONS = [
     { value: 'carton', label: 'Carton' },
 ];
 
+const UNIT_ALIASES = {
+    pc: 'pcs',
+    pcs: 'pcs',
+    piece: 'pcs',
+    pieces: 'pcs',
+    lb: 'pound',
+    lbs: 'pound',
+    pound: 'pound',
+    pounds: 'pound',
+    kg: 'kg',
+    kgs: 'kg',
+    kilogram: 'kg',
+    kilograms: 'kg',
+    ton: 'tons',
+    tons: 'tons',
+    tonne: 'tons',
+    tonnes: 'tons',
+    g: 'gram',
+    gm: 'gram',
+    gms: 'gram',
+    gram: 'gram',
+    grams: 'gram',
+    m: 'meter',
+    mtr: 'meter',
+    mtrs: 'meter',
+    meter: 'meter',
+    meters: 'meter',
+    metre: 'meter',
+    metres: 'meter',
+    yd: 'yard',
+    yds: 'yard',
+    yard: 'yard',
+    yards: 'yard',
+    roll: 'roll',
+    rolls: 'roll',
+    box: 'box',
+    boxes: 'box',
+    carton: 'carton',
+    cartons: 'carton',
+};
+
+export function normalizeUnitValue(value) {
+    const normalized = String(value ?? '').trim().toLowerCase();
+
+    return UNIT_ALIASES[normalized] || normalized;
+}

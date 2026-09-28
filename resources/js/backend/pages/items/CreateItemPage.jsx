@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useMutation } from '@tanstack/react-query';
 import Link from '@/shared/CachedLink';
 import { CURRENCY_OPTIONS } from '@/backend/shared/currencyOptions';
+import { UNIT_OPTIONS } from '@/backend/shared/unitOptions';
 import { createItem } from './api/itemApi';
 
 const EMPTY_ITEM_FORM = {
@@ -48,8 +49,12 @@ function ItemForm({ form, onFieldChange, onSubmit, isSaving, submitLabel }) {
                 <input type="text" name="item_type" className="input input-bordered w-full" value={form.item_type} onChange={onFieldChange} />
             </label>
             <label className="form-control w-full">
-                <span className="label-text mb-2">Unit Measurement</span>
-                <input type="text" name="unit_measurement" className="input input-bordered w-full" value={form.unit_measurement} onChange={onFieldChange} />
+                <span className="label-text mb-2">Unit</span>
+                <select name="unit_measurement" className="select select-bordered w-full" value={form.unit_measurement} onChange={onFieldChange}>
+                    {UNIT_OPTIONS.map((option) => (
+                        <option key={option.value || 'empty'} value={option.value}>{option.label}</option>
+                    ))}
+                </select>
             </label>
             <label className="form-control w-full">
                 <span className="label-text mb-2">Size</span>

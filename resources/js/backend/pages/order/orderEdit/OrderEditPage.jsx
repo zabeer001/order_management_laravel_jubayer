@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { usePage } from '@inertiajs/react';
 import Link from '@/shared/CachedLink';
+import { normalizeUnitValue } from '@/backend/shared/unitOptions';
 import { calculateItemLineTotal, formatQuantity } from '@/shared/numberFormat';
 import { fetchCustomers } from '../../customers/api/customerApi';
 import { fetchOrder, updateOrder } from '../api/orderApi';
@@ -50,7 +51,7 @@ function orderItemToFormItem(item) {
         hh_code: item.hh_code || '',
         weight: stringifyValue(item.weight),
         quantity: stringifyQuantity(item.quantity, '0'),
-        unit: item.unit || '',
+        unit: normalizeUnitValue(item.unit),
         unit_price: stringifyValue(item.unit_price, '0'),
         line_total: stringifyQuantity(calculateItemLineTotal(item.quantity, item.unit_price)),
         remarks: item.remarks || '',

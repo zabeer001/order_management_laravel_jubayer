@@ -1,3 +1,5 @@
+name: order-management-jubayer
+
 services:
     laravel.test2:
         container_name: order_management_rycto_laravel

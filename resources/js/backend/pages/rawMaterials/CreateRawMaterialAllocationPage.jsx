@@ -95,7 +95,7 @@ function RawMaterialAllocationForm({ form, setForm, onSubmit, isSaving, submitLa
     };
 
     return (
-        <form className="grid gap-4 md:grid-cols-2" onSubmit={onSubmit}>
+        <form className="grid gap-4 md:grid-cols-2" onSubmit={onSubmit} autoComplete={editing ? undefined : 'off'}>
             {!editing ? (
                 <>
                     <label className="form-control w-full md:col-span-2">

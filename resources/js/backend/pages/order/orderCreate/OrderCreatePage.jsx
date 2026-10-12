@@ -89,7 +89,7 @@ function CreateOrderPage() {
     return (
         <div className="mx-auto max-w-7xl space-y-6">
             <OrderCreateHeader />
-            <form className="space-y-6" onSubmit={onSubmit}>
+            <form className="space-y-6" onSubmit={onSubmit} autoComplete="off">
                 <CustomerSection
                     form={customerForm}
                     onChange={onCustomerChange}

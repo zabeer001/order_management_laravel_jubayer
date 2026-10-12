@@ -3,8 +3,8 @@
 namespace App\Http\Controllers\Api\Order\Services;
 
 use App\Http\Controllers\Api\Concerns\ApiResponse;
-use App\Models\Customer;
 use App\Models\Order;
+use App\Services\Customers\CustomerIdentityService;
 use App\Services\Orders\OrderTotalService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -19,8 +19,10 @@ class OrderStoreService
     private const ORDER_STATUSES = ['draft', 'confirmed', 'processing', 'completed', 'cancelled'];
     private const DELIVERY_STATUSES = ['pending', 'partial', 'delivered'];
 
-    public function __construct(private readonly OrderTotalService $orderTotalService)
-    {
+    public function __construct(
+        private readonly OrderTotalService $orderTotalService,
+        private readonly CustomerIdentityService $customerIdentityService,
+    ) {
     }
 
     public function handle(Request $request): JsonResponse
@@ -34,7 +36,7 @@ class OrderStoreService
 
         $order = DB::transaction(function () use ($request, $validated, $customerData, $items): Order {
             if (is_array($customerData)) {
-                $customer = $this->updateOrCreateCustomerByMobile($customerData);
+                $customer = $this->customerIdentityService->resolveForOrder($customerData);
                 $validated['customer_id'] = $customer->id;
             }
 
@@ -118,27 +120,6 @@ class OrderStoreService
             'items.*.styles.*.custom_fields.*' => ['nullable', 'string', 'max:255'],
             'items.*.styles.*.remarks' => ['nullable', 'string'],
         ];
-    }
-
-    private function updateOrCreateCustomerByMobile(array $customerData): Customer
-    {
-        $mobile = trim((string) ($customerData['mobile'] ?? ''));
-        $customerData['mobile'] = $mobile;
-        $customerData['shipping_address'] ??= $customerData['delivery_address'] ?? null;
-
-        if ($mobile !== '') {
-            $customer = Customer::query()
-                ->where('mobile', $mobile)
-                ->first();
-
-            if ($customer) {
-                $customer->update($customerData);
-
-                return $customer->refresh();
-            }
-        }
-
-        return Customer::create($customerData);
     }
 
     /**

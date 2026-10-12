@@ -2,11 +2,15 @@
 
 set -Eeuo pipefail
 
-# Laravel deployment helper for the local and production Docker containers.
+# Order Management deployment helper for local publishing and direct
+# production deployment.
 #
 # Usage:
 #   ./bash/cicd_bash.sh local "commit message"
 #   ./bash/cicd_bash.sh production
+#
+# This script never runs migrate:fresh or database seeders. Production only
+# runs pending, forward-only migrations with `php artisan migrate --force`.
 
 MODE="${1:-local}"
 MODE_ARGUMENT="${2:-}"
@@ -14,9 +18,39 @@ PULL_LATEST=""
 COMMIT_MESSAGE=""
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 SCRIPT_PROJECT_DIR="$(cd -- "${SCRIPT_DIR}/.." && pwd)"
-HOSTINGER_PROJECT_DIR="${HOSTINGER_PROJECT_DIR:-/var/www/order-management-laravel.officexyztest.sbs}"
-LOCAL_CONTAINER="${LOCAL_CONTAINER:-order_management_laravel}"
-PRODUCTION_CONTAINER="${PRODUCTION_CONTAINER:-order_management_rycto_laravel}"
+ENV_FILE="${SCRIPT_PROJECT_DIR}/.env"
+
+if [[ ! -f "${ENV_FILE}" ]]; then
+    echo "Missing ${ENV_FILE}. Create it before publishing or deploying." >&2
+    exit 1
+fi
+
+read_env_value() {
+    local key="$1"
+    local value
+    value="$(awk -v target="${key}" 'index($0, target "=") == 1 { print substr($0, length(target) + 2); exit }' "${ENV_FILE}")"
+    value="${value%$'\r'}"
+    if [[ "${value}" == \"*\" && "${value}" == *\" ]]; then
+        value="${value:1:${#value}-2}"
+    elif [[ "${value}" == \'*\' && "${value}" == *\' ]]; then
+        value="${value:1:${#value}-2}"
+    fi
+    printf '%s' "${value}"
+}
+
+VPS_PROJECT_DIR="${VPS_PROJECT_DIR:-$(read_env_value VPS_PROJECT_DIR)}"
+LOCAL_CONTAINER="${LOCAL_CONTAINER:-order_management_rycto_laravel}"
+VPS_APP_CONTAINER="${VPS_APP_CONTAINER:-$(read_env_value VPS_APP_CONTAINER)}"
+
+if [[ -z "${VPS_PROJECT_DIR}" ]]; then
+    echo "VPS_PROJECT_DIR is not configured in .env or the environment." >&2
+    exit 1
+fi
+
+if [[ -z "${VPS_APP_CONTAINER}" ]]; then
+    echo "VPS_APP_CONTAINER is not configured in .env or the environment." >&2
+    exit 1
+fi
 
 case "${MODE}" in
     local)
@@ -46,51 +80,38 @@ if [[ "${MODE}" == "production" && -n "${PULL_LATEST}" && "${PULL_LATEST}" != "-
 fi
 
 PROJECT_DIR="${SCRIPT_PROJECT_DIR}"
-if [[ "${MODE}" == "production" && -d "${HOSTINGER_PROJECT_DIR}" ]]; then
-    PROJECT_DIR="${HOSTINGER_PROJECT_DIR}"
+if [[ "${MODE}" == "production" && -d "${VPS_PROJECT_DIR}" ]]; then
+    PROJECT_DIR="${VPS_PROJECT_DIR}"
 fi
 
 cd "${PROJECT_DIR}"
 
-if [[ ! -f .env ]]; then
+if [[ ! -f "${PROJECT_DIR}/.env" ]]; then
     echo "Missing ${PROJECT_DIR}/.env. Create it before deploying." >&2
     exit 1
 fi
 
-read_env_value() {
-    local key="$1"
-    local value
-    value="$(awk -v target="${key}" 'index($0, target "=") == 1 { print substr($0, length(target) + 2); exit }' .env)"
-    value="${value%$'\r'}"
-    if [[ "${value}" == \"*\" && "${value}" == *\" ]]; then
-        value="${value:1:${#value}-2}"
-    elif [[ "${value}" == \'*\' && "${value}" == *\' ]]; then
-        value="${value:1:${#value}-2}"
-    fi
-    printf '%s' "${value}"
-}
-
-# When launched from a workstation, production mode connects to Hostinger.
+# When launched from a workstation, production mode connects to the VPS.
 # On the VPS, the target directory exists and deployment continues locally.
-if [[ "${MODE}" == "production" && ! -d "${HOSTINGER_PROJECT_DIR}" ]]; then
+if [[ "${MODE}" == "production" && ! -d "${VPS_PROJECT_DIR}" ]]; then
     command -v sshpass >/dev/null 2>&1 || { echo "sshpass is required for password-based deployment." >&2; exit 1; }
-    ROOT_ACCESS_VALUE="${HOSTINGER_ROOT_ACCESS:-$(read_env_value HOSTINGER_ROOT_ACCESS)}"
-    DEPLOY_PASSWORD="${HOSTINGER_PASSWORD:-$(read_env_value HOSTINGER_PASSWORD)}"
+    ROOT_ACCESS_VALUE="${VPS_ROOT_ACCESS:-$(read_env_value VPS_ROOT_ACCESS)}"
+    DEPLOY_PASSWORD="${VPS_PASSWORD:-$(read_env_value VPS_PASSWORD)}"
     SSH_TARGET="${ROOT_ACCESS_VALUE#ssh }"
 
     if [[ ! "${SSH_TARGET}" =~ ^[A-Za-z0-9._-]+@[A-Za-z0-9._:-]+$ ]]; then
-        echo "HOSTINGER_ROOT_ACCESS must use the format: ssh user@host" >&2
+        echo "VPS_ROOT_ACCESS must use the format: ssh user@host" >&2
         exit 1
     fi
     if [[ -z "${DEPLOY_PASSWORD}" ]]; then
-        echo "HOSTINGER_PASSWORD is not configured." >&2
+        echo "VPS_PASSWORD is not configured in .env." >&2
         exit 1
     fi
 
-    printf -v QUOTED_REMOTE_DIR '%q' "${HOSTINGER_PROJECT_DIR}"
-    REMOTE_COMMAND="cd ${QUOTED_REMOTE_DIR} && git pull origin main && { test -f bash/cicd_bash.sh || { echo 'bash/cicd_bash.sh is not present on origin/main.' >&2; exit 1; }; } && chmod +x bash/cicd_bash.sh && ./bash/cicd_bash.sh production --already-pulled"
+    printf -v QUOTED_REMOTE_DIR '%q' "${VPS_PROJECT_DIR}"
+    REMOTE_COMMAND="cd ${QUOTED_REMOTE_DIR} && git restore --source=HEAD --staged --worktree -- public/build && git clean -fd -- public/build && git pull --ff-only origin main && { test -f bash/cicd_bash.sh || { echo 'bash/cicd_bash.sh is not present on origin/main. Run the local publish command first.' >&2; exit 1; }; } && chmod +x bash/cicd_bash.sh && VPS_PROJECT_DIR=${QUOTED_REMOTE_DIR} ./bash/cicd_bash.sh production --already-pulled"
 
-    echo "==> Connecting to Hostinger and starting production deployment"
+    echo "==> Connecting to the production server and starting deployment"
     SSHPASS="${DEPLOY_PASSWORD}" sshpass -e ssh \
         -o StrictHostKeyChecking=accept-new \
         "${SSH_TARGET}" \
@@ -133,7 +154,7 @@ if [[ "${MODE}" == "local" ]]; then
     git add .
 
     if git diff --cached --quiet; then
-        echo "No staged changes to commit. Continuing with push and migration."
+        echo "No staged changes to commit. Continuing with push."
     else
         if [[ -z "${COMMIT_MESSAGE}" && -t 0 ]]; then
             read -r -p "Commit message: " COMMIT_MESSAGE
@@ -151,32 +172,27 @@ if [[ "${MODE}" == "local" ]]; then
     step "Pushing main to origin"
     git push origin main
 
-    step "Running migrations in the current local Laravel container"
-    app php artisan migrate
-
-    step "Running database seeders in the current local Laravel container"
-    app php artisan db:seed
-
     step "Local publish completed successfully"
     exit 0
 fi
 
-APP_CONTAINER="${PRODUCTION_CONTAINER}"
+APP_CONTAINER="${VPS_APP_CONTAINER}"
 
 if [[ "${PULL_LATEST}" != "--already-pulled" ]]; then
-    step "Pulling main from origin"
-    git pull origin main
-fi
+    step "Removing stale production frontend assets"
+    git restore --source=HEAD --staged --worktree -- public/build
+    git clean -fd -- public/build
 
-step "Installing the production Docker Compose configuration"
-install -m 644 docker-compose.prod.yml docker-compose.yaml
+    step "Pulling main from origin"
+    git pull --ff-only origin main
+fi
 
 require_running_container
 
 step "Clearing cached Laravel state"
 app php artisan optimize:clear
 
-step "Running production migrations"
+step "Running pending production migrations"
 app php artisan migrate --force
 
 step "Deployment completed successfully (${MODE})"

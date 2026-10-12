@@ -256,17 +256,19 @@ it('shows all outstanding pi balances without applying due-date conditions', fun
         ]);
 
         foreach ([
-            ['number' => 'PI-DASH-DUE', 'delivery_date' => '2026-07-01', 'due_total' => 750, 'status' => 'issued'],
-            ['number' => 'PI-DASH-FUTURE', 'delivery_date' => '2026-08-01', 'due_total' => 900, 'status' => 'issued'],
-            ['number' => 'PI-DASH-PAID', 'delivery_date' => '2026-07-01', 'due_total' => 500, 'status' => 'paid'],
+            ['number' => 'PI-DASH-DUE', 'delivery_date' => '2026-07-01', 'due_total' => 750, 'status' => 'issued', 'delivery_status' => 'delivered'],
+            ['number' => 'PI-DASH-FUTURE', 'delivery_date' => '2026-08-01', 'due_total' => 900, 'status' => 'issued', 'delivery_status' => 'delivered'],
+            ['number' => 'PI-DASH-PAID', 'delivery_date' => '2026-07-01', 'due_total' => 500, 'status' => 'paid', 'delivery_status' => 'delivered'],
+            ['number' => 'PI-DASH-PARTIAL', 'delivery_date' => '2026-07-01', 'due_total' => 1200, 'status' => 'issued', 'delivery_status' => 'partial'],
         ] as $index => $attributes) {
             $order = Order::create([
                 'customer_id' => $customer->id,
                 'order_number' => "ORD-DASH-DUE-{$index}",
                 'delivery_date' => $attributes['delivery_date'],
+                'delivery_status' => $attributes['delivery_status'],
             ]);
 
-            ProformaInvoice::create([
+            $proformaInvoice = ProformaInvoice::create([
                 'order_id' => $order->id,
                 'customer_id' => $customer->id,
                 'pi_number' => $attributes['number'],
@@ -277,6 +279,7 @@ it('shows all outstanding pi balances without applying due-date conditions', fun
                 'due_total' => $attributes['due_total'],
                 'status' => $attributes['status'],
             ]);
+            $proformaInvoice->orders()->attach($order);
         }
 
         $this->actingAs($user, 'api')
@@ -316,9 +319,10 @@ it('converts usd customer dues to bdt using the pi rate with a global fallback',
             'customer_id' => $customer->id,
             'order_number' => "ORD-DASH-CURRENCY-DUE-{$index}",
             'currency' => $attributes['currency'],
+            'delivery_status' => 'delivered',
         ]);
 
-        ProformaInvoice::create([
+        $proformaInvoice = ProformaInvoice::create([
             'order_id' => $order->id,
             'customer_id' => $customer->id,
             'pi_number' => "PI-DASH-CURRENCY-DUE-{$index}",
@@ -328,6 +332,7 @@ it('converts usd customer dues to bdt using the pi rate with a global fallback',
             'due_total' => $attributes['due_total'],
             'status' => 'issued',
         ]);
+        $proformaInvoice->orders()->attach($order);
     }
 
     $this->actingAs($user, 'api')

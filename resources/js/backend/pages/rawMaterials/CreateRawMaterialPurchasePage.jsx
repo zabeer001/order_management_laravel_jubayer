@@ -92,7 +92,7 @@ function normalizePurchasePayload(form) {
     };
 }
 
-function RawMaterialPurchaseForm({ form, setForm, onSubmit, isSaving, submitLabel }) {
+function RawMaterialPurchaseForm({ form, setForm, onSubmit, isSaving, submitLabel, autoComplete }) {
     const suppliersQuery = useQuery({
         queryKey: ['suppliers', 'purchase-select'],
         queryFn: () => fetchSuppliers({ per_page: 100 }),
@@ -135,7 +135,7 @@ function RawMaterialPurchaseForm({ form, setForm, onSubmit, isSaving, submitLabe
     }));
 
     return (
-        <form className="grid gap-4 md:grid-cols-2" onSubmit={onSubmit}>
+        <form className="grid gap-4 md:grid-cols-2" onSubmit={onSubmit} autoComplete={autoComplete}>
             <label className="form-control w-full">
                 <span className="label-text mb-2">Purchase Number</span>
                 <input type="text" name="purchase_number" className="input input-bordered w-full" value={form.purchase_number} onChange={onFieldChange} />
@@ -324,7 +324,7 @@ function CreateRawMaterialPurchasePage() {
             <section className="card bg-base-100 shadow-xl">
                 <div className="card-body">
                     {error ? <div className="alert alert-error mb-4 py-2 text-sm">{error}</div> : null}
-                    <RawMaterialPurchaseForm form={form} setForm={setForm} onSubmit={onSubmit} isSaving={mutation.isPending} submitLabel="Create Purchase" />
+                    <RawMaterialPurchaseForm form={form} setForm={setForm} onSubmit={onSubmit} isSaving={mutation.isPending} submitLabel="Create Purchase" autoComplete="off" />
                 </div>
             </section>
         </div>

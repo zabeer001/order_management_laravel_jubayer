@@ -77,7 +77,7 @@ function AddSupplierModal({ isOpen, onClose, order }) {
                 </div>
                 {message ? <div className="alert alert-success mb-4 py-2 text-sm">{message}</div> : null}
                 {error ? <div className="alert alert-error mb-4 py-2 text-sm">{error}</div> : null}
-                <form className="grid gap-4 md:grid-cols-2" onSubmit={onSubmit}>
+                <form className="grid gap-4 md:grid-cols-2" onSubmit={onSubmit} autoComplete="off">
                     <label className="form-control w-full">
                         <span className="label-text mb-2">Mobile</span>
                         <input type="text" name="mobile" className="input input-bordered w-full" value={form.mobile} onChange={onFieldChange} />

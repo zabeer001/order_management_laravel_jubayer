@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api\Customer\Services;
 
 use App\Http\Controllers\Api\Concerns\ApiResponse;
 use App\Models\Customer;
+use App\Services\Customers\CustomerIdentityService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -12,14 +13,14 @@ class CustomerUpdateService
 {
     use ApiResponse;
 
+    public function __construct(private readonly CustomerIdentityService $customerIdentityService) {}
+
     public function handle(Request $request, Customer $customer): JsonResponse
     {
         $validated = $request->validate($this->rules());
-        $validated['shipping_address'] ??= $validated['delivery_address'] ?? null;
+        $customer = $this->customerIdentityService->updateUnique($customer, $validated);
 
-        $customer->update($validated);
-
-        return $this->successResponse($customer->fresh(), 'Customer updated successfully.');
+        return $this->successResponse($customer, 'Customer updated successfully.');
     }
 
     /**

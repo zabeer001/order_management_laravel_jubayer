@@ -33,9 +33,9 @@ function normalizeItemPayload(form) {
     };
 }
 
-function ItemForm({ form, onFieldChange, onSubmit, isSaving, submitLabel }) {
+function ItemForm({ form, onFieldChange, onSubmit, isSaving, submitLabel, autoComplete }) {
     return (
-        <form className="grid gap-4 md:grid-cols-2" onSubmit={onSubmit}>
+        <form className="grid gap-4 md:grid-cols-2" onSubmit={onSubmit} autoComplete={autoComplete}>
             <label className="form-control w-full">
                 <span className="label-text mb-2">Item Code</span>
                 <input type="text" name="item_code" className="input input-bordered w-full" value={form.item_code} onChange={onFieldChange} />
@@ -131,7 +131,7 @@ function CreateItemPage() {
             <section className="card bg-base-100 shadow-xl">
                 <div className="card-body">
                     {error ? <div className="alert alert-error mb-4 py-2 text-sm">{error}</div> : null}
-                    <ItemForm form={form} onFieldChange={onFieldChange} onSubmit={onSubmit} isSaving={createMutation.isPending} submitLabel="Create Item" />
+                    <ItemForm form={form} onFieldChange={onFieldChange} onSubmit={onSubmit} isSaving={createMutation.isPending} submitLabel="Create Item" autoComplete="off" />
                 </div>
             </section>
         </div>

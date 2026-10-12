@@ -64,8 +64,8 @@ export function normalizeOrderPayload(form, customer) {
         work_order_number: form.work_order_number || null,
         reference_number: form.reference_number || null,
         file_reference: form.file_reference || null,
-        currency: form.currency || 'BDT',
-        payment_type: form.payment_type || null,
+        currency: customer?.payment_currency || 'BDT',
+        payment_type: customer?.payment_type || null,
         ordered_qty: Array.isArray(form.items) && form.items.length
             ? form.items.reduce((orderTotal, item) => {
                 const styles = Array.isArray(item.styles) ? item.styles : [];

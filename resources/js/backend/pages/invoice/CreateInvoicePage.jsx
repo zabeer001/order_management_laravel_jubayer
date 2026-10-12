@@ -71,6 +71,7 @@ function InvoiceForm({
     onSelectProformaInvoice,
     onClearProformaInvoice,
     canSubmit = true,
+    autoComplete,
 }) {
     const customersQuery = useQuery({
         queryKey: ['customers', 'select'],
@@ -92,7 +93,7 @@ function InvoiceForm({
         && (proformaInvoicesQuery.isFetching || proformaInvoices.length > 0);
 
     return (
-        <form className="grid gap-4 md:grid-cols-2" onSubmit={onSubmit}>
+        <form className="grid gap-4 md:grid-cols-2" onSubmit={onSubmit} autoComplete={autoComplete}>
             <div className="form-control w-full">
                 <span className="label-text mb-2">Invoice Number</span>
                 <div className="join w-full">
@@ -309,6 +310,7 @@ function CreateInvoicePage() {
                         onSelectProformaInvoice={onSelectProformaInvoice}
                         onClearProformaInvoice={onClearProformaInvoice}
                         canSubmit={Boolean(form.proforma_invoice_id)}
+                        autoComplete="off"
                     />
                 </div>
             </section>

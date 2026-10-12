@@ -213,7 +213,7 @@ function AddRawMaterialPurchaseModal({ isOpen, onClose, order }) {
                     <button type="button" className="btn btn-sm btn-circle btn-ghost" onClick={closeModal} disabled={mutation.isPending}>x</button>
                 </div>
                 {error ? <div className="alert alert-error mb-4 py-2 text-sm">{error}</div> : null}
-                <form className="grid gap-4 md:grid-cols-3" onSubmit={onSubmit}>
+                <form className="grid gap-4 md:grid-cols-3" onSubmit={onSubmit} autoComplete="off">
                     <PurchaseFields form={form} updateField={updateField} />
                     <RawMaterialItemsFields
                         items={form.items}

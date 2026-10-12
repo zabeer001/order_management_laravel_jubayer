@@ -91,7 +91,7 @@ function AddInvoiceModal({ isOpen, onClose, order, proformaInvoice, invalidateQu
                 </div>
 
                 {error ? <div className="alert alert-error mb-4 py-2 text-sm">{error}</div> : null}
-                <form className="grid gap-4 md:grid-cols-2" onSubmit={onSubmit}>
+                <form className="grid gap-4 md:grid-cols-2" onSubmit={onSubmit} autoComplete="off">
                     <label className="form-control w-full">
                         <span className="label-text mb-2">Invoice Number</span>
                         <div className="join w-full">

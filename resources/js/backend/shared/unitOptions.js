@@ -1,6 +1,7 @@
 export const UNIT_OPTIONS = [
     { value: '', label: 'Select unit' },
     { value: 'pcs', label: 'Pcs' },
+    { value: 'dzn', label: 'Dzn' },
     { value: 'pound', label: 'Pound' },
     { value: 'kg', label: 'Kg' },
     { value: 'tons', label: 'Tons' },
@@ -17,6 +18,9 @@ const UNIT_ALIASES = {
     pcs: 'pcs',
     piece: 'pcs',
     pieces: 'pcs',
+    dzn: 'dzn',
+    dozen: 'dzn',
+    dozens: 'dzn',
     lb: 'pound',
     lbs: 'pound',
     pound: 'pound',

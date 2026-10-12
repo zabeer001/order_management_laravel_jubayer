@@ -89,6 +89,7 @@ class DashboardSummaryService
     private function customerDueAmount(float $usdToBdtRate): float
     {
         return round((float) ProformaInvoice::query()
+            ->forFullyDeliveredOrders()
             ->join('orders', 'orders.id', '=', 'proforma_invoices.order_id')
             ->where(function ($query): void {
                 $query
@@ -182,6 +183,7 @@ class DashboardSummaryService
         $dueAmountInBdtSql = "SUM(CASE WHEN UPPER(COALESCE(NULLIF(orders.currency, ''), NULLIF(proforma_invoices.currency, ''), 'BDT')) = 'USD' THEN COALESCE(proforma_invoices.due_total, 0) * CASE WHEN COALESCE(proforma_invoices.conversion_rate, 0) > 0 THEN proforma_invoices.conversion_rate ELSE ? END ELSE COALESCE(proforma_invoices.due_total, 0) END)";
 
         return ProformaInvoice::query()
+            ->forFullyDeliveredOrders()
             ->join('customers', 'customers.id', '=', 'proforma_invoices.customer_id')
             ->join('orders', 'orders.id', '=', 'proforma_invoices.order_id')
             ->where(function ($query): void {

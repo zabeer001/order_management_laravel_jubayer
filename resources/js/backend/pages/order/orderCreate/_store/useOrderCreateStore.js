@@ -23,6 +23,12 @@ const useOrderCreateStore = create((set) => ({
 
     updateCustomerField: (name, value) => set((state) => ({
         customerForm: { ...state.customerForm, [name]: value },
+        ...(['payment_type', 'payment_currency'].includes(name) ? {
+            orderForm: {
+                ...state.orderForm,
+                [name === 'payment_currency' ? 'currency' : 'payment_type']: value,
+            },
+        } : {}),
         ...(['name', 'mobile', 'email'].includes(name) && state.selectedCustomerId ? {
             selectedCustomerId: null,
             selectedCustomerName: '',

@@ -14,7 +14,10 @@ function CustomerSection({
     return (
         <section className="card bg-base-100 shadow-xl">
             <div className="card-body">
-                <h2 className="text-lg font-bold">Customer</h2>
+                <div className="flex items-center gap-2">
+                    <h2 className="text-lg font-bold">Customer</h2>
+                    {selectedCustomerId ? <span className="badge badge-info badge-sm">Customer Master</span> : null}
+                </div>
                 <CustomerFields
                     form={form}
                     onChange={onChange}

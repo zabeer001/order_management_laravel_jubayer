@@ -87,6 +87,7 @@ function DeliveryChallanForm({
     onSelectProformaInvoice,
     onClearProformaInvoice,
     currentChallanId,
+    autoComplete,
 }) {
     const [orderSearch, setOrderSearch] = useState('');
     const [selectedOrderSearchId, setSelectedOrderSearchId] = useState('');
@@ -179,7 +180,7 @@ function DeliveryChallanForm({
     };
 
     return (
-        <form className="grid gap-4 md:grid-cols-2" onSubmit={onSubmit}>
+        <form className="grid gap-4 md:grid-cols-2" onSubmit={onSubmit} autoComplete={autoComplete}>
             <div className="form-control w-full">
                 <span className="label-text mb-2">Challan Number</span>
                 <div className="join w-full">
@@ -469,6 +470,7 @@ function CreateDeliveryChallanPage() {
                         onProformaSearchChange={onProformaSearchChange}
                         onSelectProformaInvoice={onSelectProformaInvoice}
                         onClearProformaInvoice={onClearProformaInvoice}
+                        autoComplete="off"
                     />
                 </div>
             </section>

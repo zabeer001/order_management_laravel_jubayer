@@ -3,8 +3,8 @@
 namespace App\Http\Controllers\Api\Order\Services;
 
 use App\Http\Controllers\Api\Concerns\ApiResponse;
-use App\Models\Customer;
 use App\Models\Order;
+use App\Services\Customers\CustomerIdentityService;
 use App\Services\DeliveryChallans\VariantInventoryService;
 use App\Services\Orders\OrderTotalService;
 use Illuminate\Http\JsonResponse;
@@ -23,7 +23,9 @@ class OrderUpdateService
     public function __construct(
         private readonly VariantInventoryService $inventoryService,
         private readonly OrderTotalService $orderTotalService,
-    ) {}
+        private readonly CustomerIdentityService $customerIdentityService,
+    ) {
+    }
 
     public function handle(Request $request, Order $order): JsonResponse
     {
@@ -36,7 +38,7 @@ class OrderUpdateService
 
         DB::transaction(function () use ($order, $validated, $customerData, $items): void {
             if (is_array($customerData)) {
-                $customer = $this->updateOrCreateCustomerByMobile($customerData);
+                $customer = $this->customerIdentityService->resolveForOrder($customerData);
                 $validated['customer_id'] = $customer->id;
             }
 
@@ -123,27 +125,6 @@ class OrderUpdateService
             'items.*.styles.*.custom_fields.*' => ['nullable', 'string', 'max:255'],
             'items.*.styles.*.remarks' => ['nullable', 'string'],
         ];
-    }
-
-    private function updateOrCreateCustomerByMobile(array $customerData): Customer
-    {
-        $mobile = trim((string) ($customerData['mobile'] ?? ''));
-        $customerData['mobile'] = $mobile;
-        $customerData['shipping_address'] ??= $customerData['delivery_address'] ?? null;
-
-        if ($mobile !== '') {
-            $customer = Customer::query()
-                ->where('mobile', $mobile)
-                ->first();
-
-            if ($customer) {
-                $customer->update($customerData);
-
-                return $customer->refresh();
-            }
-        }
-
-        return Customer::create($customerData);
     }
 
     /**

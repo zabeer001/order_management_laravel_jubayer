@@ -122,7 +122,7 @@ function AddDeliveryChallanModal({ isOpen, onClose, order, proformaInvoice, inva
                     PI: <span className="font-semibold">{proformaInvoice?.pi_number || 'Not created'}</span>
                 </div>
 
-                <form className="grid gap-4 md:grid-cols-2" onSubmit={onSubmit}>
+                <form className="grid gap-4 md:grid-cols-2" onSubmit={onSubmit} autoComplete="off">
                     <label className="form-control w-full">
                         <span className="label-text mb-2">Challan Number</span>
                         <div className="join w-full">

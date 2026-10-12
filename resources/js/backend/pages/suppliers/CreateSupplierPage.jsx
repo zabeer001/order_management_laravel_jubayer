@@ -29,9 +29,9 @@ function normalizeSupplierPayload(form) {
     };
 }
 
-function SupplierForm({ form, onFieldChange, onSubmit, isSaving, submitLabel }) {
+function SupplierForm({ form, onFieldChange, onSubmit, isSaving, submitLabel, autoComplete }) {
     return (
-        <form className="grid gap-4 md:grid-cols-2" onSubmit={onSubmit}>
+        <form className="grid gap-4 md:grid-cols-2" onSubmit={onSubmit} autoComplete={autoComplete}>
             <label className="form-control w-full">
                 <span className="label-text mb-2">Company Name</span>
                 <input type="text" name="company_name" className="input input-bordered w-full" value={form.company_name} onChange={onFieldChange} />
@@ -119,7 +119,7 @@ function CreateSupplierPage() {
             <section className="card bg-base-100 shadow-xl">
                 <div className="card-body">
                     {error ? <div className="alert alert-error mb-4 py-2 text-sm">{error}</div> : null}
-                    <SupplierForm form={form} onFieldChange={onFieldChange} onSubmit={onSubmit} isSaving={createMutation.isPending} submitLabel="Create Supplier" />
+                    <SupplierForm form={form} onFieldChange={onFieldChange} onSubmit={onSubmit} isSaving={createMutation.isPending} submitLabel="Create Supplier" autoComplete="off" />
                 </div>
             </section>
         </div>

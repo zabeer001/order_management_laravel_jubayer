@@ -2,12 +2,25 @@
 
 use App\Models\Customer;
 use App\Models\Invoice;
+use App\Models\Order;
 use App\Models\Payment;
 use App\Models\User;
 
 function customerDueApiUser(): User
 {
     return User::factory()->create(['status' => 'active']);
+}
+
+function attachCustomerDueInvoiceToOrder(Invoice $invoice, Customer $customer, string $orderNumber, string $deliveryStatus = 'delivered'): Order
+{
+    $order = Order::create([
+        'customer_id' => $customer->id,
+        'order_number' => $orderNumber,
+        'delivery_status' => $deliveryStatus,
+    ]);
+    $invoice->orders()->attach($order);
+
+    return $order;
 }
 
 it('calculates customer due as invoice totals minus all invoice payments', function () {
@@ -27,6 +40,7 @@ it('calculates customer due as invoice totals minus all invoice payments', funct
         'status' => 'cancelled',
         'payment_status' => 'unpaid',
     ]);
+    attachCustomerDueInvoiceToOrder($invoice, $customer, 'ORD-DUE-001');
     Payment::create(['invoice_id' => $invoice->id, 'paid_amount' => 3000, 'payment_date' => '2026-07-03']);
     Payment::create(['invoice_id' => $invoice->id, 'paid_amount' => 1000, 'payment_date' => '2026-07-04']);
 
@@ -54,6 +68,7 @@ it('includes every invoice and payment without lc date or status conditions', fu
             'total_amount' => $data['total'],
             'status' => $data['status'],
         ]);
+        attachCustomerDueInvoiceToOrder($invoice, $customer, 'ORD-'.$data['number']);
         Payment::create(['invoice_id' => $invoice->id, 'paid_amount' => $data['paid']]);
     }
 
@@ -74,6 +89,7 @@ it('shows invoice payment details and customer totals', function () {
         'currency' => 'BDT',
         'total_amount' => 10000,
     ]);
+    attachCustomerDueInvoiceToOrder($invoice, $customer, 'ORD-SHOW-001');
     Payment::create(['invoice_id' => $invoice->id, 'paid_amount' => 3000, 'payment_date' => '2026-07-03']);
     Payment::create(['invoice_id' => $invoice->id, 'paid_amount' => 1000, 'payment_date' => '2026-07-04']);
 
@@ -89,4 +105,26 @@ it('shows invoice payment details and customer totals', function () {
         ->assertJsonPath('data.invoices.0.due_amount', 6000)
         ->assertJsonPath('data.invoices.0.payments_count', 2)
         ->assertJsonCount(2, 'data.invoices.0.payments');
+});
+
+it('does not report an invoice balance as due until every linked order is fully delivered', function () {
+    $user = customerDueApiUser();
+    $customer = Customer::create(['name' => 'Partial Delivery Customer', 'payment_currency' => 'BDT']);
+    $invoice = Invoice::create([
+        'customer_id' => $customer->id,
+        'invoice_number' => 'INV-PARTIAL-DELIVERY',
+        'currency' => 'BDT',
+        'total_amount' => 100000,
+    ]);
+    $order = attachCustomerDueInvoiceToOrder($invoice, $customer, 'ORD-PARTIAL-DELIVERY', 'partial');
+
+    $this->actingAs($user, 'api')->getJson('/api/customers')
+        ->assertOk()
+        ->assertJsonPath('data.data.0.due_amount', 0);
+
+    $order->update(['delivery_status' => 'delivered']);
+
+    $this->actingAs($user, 'api')->getJson('/api/customers')
+        ->assertOk()
+        ->assertJsonPath('data.data.0.due_amount', 100000);
 });

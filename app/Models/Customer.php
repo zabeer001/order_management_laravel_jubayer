@@ -2,12 +2,20 @@
 
 namespace App\Models;
 
+use App\Services\Customers\CustomerIdentityService;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 
 class Customer extends Model
 {
+    protected static function booted(): void
+    {
+        static::saving(function (Customer $customer): void {
+            app(CustomerIdentityService::class)->synchronize($customer);
+        });
+    }
+
     protected $fillable = [
         'name',
         'address',
@@ -21,6 +29,11 @@ class Customer extends Model
         'payment_terms',
         'shipping_address',
         'notes',
+    ];
+
+    protected $hidden = [
+        'normalized_email',
+        'normalized_mobile',
     ];
 
     public function orders(): HasMany

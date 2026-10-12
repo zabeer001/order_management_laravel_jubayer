@@ -1,0 +1,1 @@
+import{j as e}from"./app-CH8_fVpL.js";function a({label:s,value:t}){return e.jsxs("div",{className:"rounded-lg border border-base-300 bg-base-200 p-3",children:[e.jsx("p",{className:"text-xs font-medium uppercase text-base-content/60",children:s}),e.jsx("p",{className:"mt-1 text-sm font-semibold",children:t||"-"})]})}export{a as default};

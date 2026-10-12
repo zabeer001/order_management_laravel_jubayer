@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Api\Customer\Services;
 
 use App\Http\Controllers\Api\Concerns\ApiResponse;
-use App\Models\Customer;
+use App\Services\Customers\CustomerIdentityService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -12,12 +12,12 @@ class CustomerStoreService
 {
     use ApiResponse;
 
+    public function __construct(private readonly CustomerIdentityService $customerIdentityService) {}
+
     public function handle(Request $request): JsonResponse
     {
         $validated = $request->validate($this->rules());
-        $validated['shipping_address'] ??= $validated['delivery_address'] ?? null;
-
-        $customer = Customer::create($validated);
+        $customer = $this->customerIdentityService->createUnique($validated);
 
         return $this->successResponse($customer, 'Customer created successfully.', 201);
     }

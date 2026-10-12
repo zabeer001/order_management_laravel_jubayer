@@ -2,7 +2,6 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Plus, Trash2 } from 'lucide-react';
 import { CURRENCY_OPTIONS } from '@/backend/shared/currencyOptions';
-import { PAYMENT_TYPE_OPTIONS } from '@/backend/shared/paymentTypeOptions';
 import { normalizeUnitValue, UNIT_OPTIONS } from '@/backend/shared/unitOptions';
 import { fetchItems } from '@/backend/pages/items/api/itemApi';
 import { calculateItemLineTotal, formatQuantity as formatGlobalQuantity } from '@/shared/numberFormat';
@@ -20,6 +19,8 @@ const DELIVERY_STATUS_OPTIONS = [
     { value: 'partial', label: 'Partial' },
     { value: 'delivered', label: 'Delivered' },
 ];
+
+const LOCKED_FIELD_CLASSES = 'cursor-not-allowed bg-base-300/60 text-base-content/60';
 
 function emptyItem() {
     return {
@@ -39,6 +40,7 @@ function emptyItem() {
         remarks: '',
         styles: [],
         _quantityFromStyles: false,
+        _selectedFromMaster: false,
     };
 }
 
@@ -69,6 +71,7 @@ function itemToOrderItemFields(item) {
             item.color ? `Color: ${item.color}` : '',
             item.hh_code ? `HS Code: ${item.hh_code}` : '',
         ].filter(Boolean).join('\n'),
+        _selectedFromMaster: true,
     };
 }
 
@@ -142,7 +145,11 @@ function OrderItemCodeField({ item, itemIndex, updateItem, updateItemFields }) {
                 onChange={(event) => {
                     setSearch(event.target.value);
                     setIsOpen(true);
-                    updateItemFields(itemIndex, { item_code: event.target.value, unit: '' });
+                    updateItemFields(itemIndex, {
+                        item_code: event.target.value,
+                        unit: '',
+                        _selectedFromMaster: false,
+                    });
                 }}
                 placeholder="Type item code"
             />
@@ -397,32 +404,12 @@ function OrderFields({ form, onChange, onGenerateOrderNumber }) {
                 </div>
             </div>
             <label className="form-control">
-                <span className="label-text mb-2">Currency</span>
-                <select name="currency" className="select select-bordered w-full" value={form.currency} onChange={onChange}>
-                    {CURRENCY_OPTIONS.map((option) => (
-                        <option key={option.value} value={option.value}>
-                            {option.label}
-                        </option>
-                    ))}
-                </select>
-            </label>
-            <label className="form-control">
                 <span className="label-text mb-2">Order Date</span>
                 <input type="date" name="order_date" className="input input-bordered w-full" value={form.order_date} onChange={onChange} />
             </label>
             <label className="form-control">
                 <span className="label-text mb-2">Delivery Date</span>
                 <input type="date" name="delivery_date" className="input input-bordered w-full" value={form.delivery_date} onChange={onChange} />
-            </label>
-            <label className="form-control">
-                <span className="label-text mb-2">Payment Type</span>
-                <select name="payment_type" className="select select-bordered w-full" value={form.payment_type} onChange={onChange}>
-                    {PAYMENT_TYPE_OPTIONS.map((option) => (
-                        <option key={option.value || 'empty'} value={option.value}>
-                            {option.label}
-                        </option>
-                    ))}
-                </select>
             </label>
             <label className="form-control">
                 <span className="label-text mb-2">PO Number</span>
@@ -466,7 +453,16 @@ function OrderFields({ form, onChange, onGenerateOrderNumber }) {
             </label>
             <label className="form-control">
                 <span className="label-text mb-2">Ordered Qty</span>
-                <input type="number" min="0" step="any" name="ordered_qty" className="input input-bordered w-full" value={form.ordered_qty} onChange={onChange} readOnly={items.length > 0} />
+                <input
+                    type="number"
+                    min="0"
+                    step="any"
+                    name="ordered_qty"
+                    className={`input input-bordered w-full ${items.length > 0 ? LOCKED_FIELD_CLASSES : ''}`}
+                    value={form.ordered_qty}
+                    onChange={onChange}
+                    readOnly={items.length > 0}
+                />
             </label>
             <label className="form-control">
                 <span className="label-text mb-2">Yarn Qty</span>
@@ -495,7 +491,10 @@ function OrderFields({ form, onChange, onGenerateOrderNumber }) {
                         {items.map((item, itemIndex) => (
                             <div key={itemIndex} className="rounded-lg border border-base-300 bg-base-200 p-4">
                                 <div className="mb-3 flex items-center justify-between gap-2">
-                                    <p className="font-semibold">Item #{itemIndex + 1}</p>
+                                    <div className="flex items-center gap-2">
+                                        <p className="font-semibold">Item #{itemIndex + 1}</p>
+                                        {item._selectedFromMaster ? <span className="badge badge-info badge-sm">Item Master</span> : null}
+                                    </div>
                                     <button type="button" className="btn btn-xs btn-error btn-outline" onClick={() => updateItems(items.filter((_, index) => index !== itemIndex))} aria-label={`Remove item ${itemIndex + 1}`}>
                                         <Trash2 className="size-3.5" />
                                     </button>
@@ -509,31 +508,39 @@ function OrderFields({ form, onChange, onGenerateOrderNumber }) {
                                     />
                                     <label className="form-control">
                                         <span className="label-text mb-2">Item Name</span>
-                                        <input type="text" className="input input-bordered w-full" value={item.item_name} onChange={(event) => updateItem(itemIndex, 'item_name', event.target.value)} />
+                                        <input type="text" className="input input-bordered w-full" value={item.item_name} onChange={(event) => updateItemFields(itemIndex, { item_name: event.target.value, _selectedFromMaster: false })} />
                                     </label>
                                     <label className="form-control">
                                         <span className="label-text mb-2">Size</span>
-                                        <input type="text" className="input input-bordered w-full" value={item.size_type} onChange={(event) => updateItem(itemIndex, 'size_type', event.target.value)} />
+                                        <input type="text" className={`input input-bordered w-full ${item._selectedFromMaster ? LOCKED_FIELD_CLASSES : ''}`} value={item.size_type} onChange={(event) => updateItem(itemIndex, 'size_type', event.target.value)} readOnly={item._selectedFromMaster} />
                                     </label>
                                     <label className="form-control">
                                         <span className="label-text mb-2">Item Type</span>
-                                        <input type="text" className="input input-bordered w-full" value={item.item_type} onChange={(event) => updateItem(itemIndex, 'item_type', event.target.value)} />
+                                        <input type="text" className={`input input-bordered w-full ${item._selectedFromMaster ? LOCKED_FIELD_CLASSES : ''}`} value={item.item_type} onChange={(event) => updateItem(itemIndex, 'item_type', event.target.value)} readOnly={item._selectedFromMaster} />
                                     </label>
                                     <label className="form-control">
                                         <span className="label-text mb-2">Color</span>
-                                        <input type="text" className="input input-bordered w-full" value={item.color} onChange={(event) => updateItem(itemIndex, 'color', event.target.value)} />
+                                        <input type="text" className={`input input-bordered w-full ${item._selectedFromMaster ? LOCKED_FIELD_CLASSES : ''}`} value={item.color} onChange={(event) => updateItem(itemIndex, 'color', event.target.value)} readOnly={item._selectedFromMaster} />
                                     </label>
                                     <label className="form-control">
                                         <span className="label-text mb-2">HS Code</span>
-                                        <input type="text" className="input input-bordered w-full" value={item.hh_code} onChange={(event) => updateItem(itemIndex, 'hh_code', event.target.value)} />
+                                        <input type="text" className={`input input-bordered w-full ${item._selectedFromMaster ? LOCKED_FIELD_CLASSES : ''}`} value={item.hh_code} onChange={(event) => updateItem(itemIndex, 'hh_code', event.target.value)} readOnly={item._selectedFromMaster} />
                                     </label>
                                     <label className="form-control">
                                         <span className="label-text mb-2">Quantity</span>
-                                        <input type="number" min="0" step="any" className="input input-bordered w-full" value={item.quantity} onChange={(event) => updateItem(itemIndex, 'quantity', event.target.value)} readOnly={(item.styles || []).length > 0} />
+                                        <input
+                                            type="number"
+                                            min="0"
+                                            step="any"
+                                            className={`input input-bordered w-full ${(item.styles || []).length > 0 ? LOCKED_FIELD_CLASSES : ''}`}
+                                            value={item.quantity}
+                                            onChange={(event) => updateItem(itemIndex, 'quantity', event.target.value)}
+                                            readOnly={(item.styles || []).length > 0}
+                                        />
                                     </label>
                                     <label className="form-control">
                                         <span className="label-text mb-2">Unit</span>
-                                        <select className="select select-bordered w-full" value={item.unit} onChange={(event) => updateItem(itemIndex, 'unit', event.target.value)}>
+                                        <select className={`select select-bordered w-full ${item._selectedFromMaster ? LOCKED_FIELD_CLASSES : ''}`} value={item.unit} onChange={(event) => updateItem(itemIndex, 'unit', event.target.value)} disabled={item._selectedFromMaster}>
                                             {UNIT_OPTIONS.map((option) => (
                                                 <option key={option.value || 'empty'} value={option.value}>{option.label}</option>
                                             ))}
@@ -541,11 +548,11 @@ function OrderFields({ form, onChange, onGenerateOrderNumber }) {
                                     </label>
                                     <label className="form-control">
                                         <span className="label-text mb-2">Unit Price ({item.currency || form.currency || 'BDT'})</span>
-                                        <input type="number" min="0" step="any" className="input input-bordered w-full" value={item.unit_price} onChange={(event) => updateItem(itemIndex, 'unit_price', event.target.value)} />
+                                        <input type="number" min="0" step="any" className={`input input-bordered w-full ${item._selectedFromMaster ? LOCKED_FIELD_CLASSES : ''}`} value={item.unit_price} onChange={(event) => updateItem(itemIndex, 'unit_price', event.target.value)} readOnly={item._selectedFromMaster} />
                                     </label>
                                     <label className="form-control">
                                         <span className="label-text mb-2">Item Currency</span>
-                                        <select className="select select-bordered w-full" value={item.currency} onChange={(event) => updateItem(itemIndex, 'currency', event.target.value)}>
+                                        <select className={`select select-bordered w-full ${item._selectedFromMaster ? LOCKED_FIELD_CLASSES : ''}`} value={item.currency} onChange={(event) => updateItem(itemIndex, 'currency', event.target.value)} disabled={item._selectedFromMaster}>
                                             <option value="">Use Order Currency</option>
                                             {CURRENCY_OPTIONS.map((option) => (
                                                 <option key={option.value} value={option.value}>{option.label}</option>
@@ -558,11 +565,11 @@ function OrderFields({ form, onChange, onGenerateOrderNumber }) {
                                     </label>
                                     <label className="form-control">
                                         <span className="label-text mb-2">Weight per Piece (gm)</span>
-                                        <input type="number" min="0" step="any" className="input input-bordered w-full" value={item.weight} onChange={(event) => updateItem(itemIndex, 'weight', event.target.value)} />
+                                        <input type="number" min="0" step="any" className={`input input-bordered w-full ${item._selectedFromMaster ? LOCKED_FIELD_CLASSES : ''}`} value={item.weight} onChange={(event) => updateItem(itemIndex, 'weight', event.target.value)} readOnly={item._selectedFromMaster} />
                                     </label>
                                     <label className="form-control md:col-span-3">
                                         <span className="label-text mb-2">Description</span>
-                                        <textarea className="textarea textarea-bordered min-h-20 w-full" value={item.description} onChange={(event) => updateItem(itemIndex, 'description', event.target.value)} />
+                                        <textarea className={`textarea textarea-bordered min-h-20 w-full ${item._selectedFromMaster ? LOCKED_FIELD_CLASSES : ''}`} value={item.description} onChange={(event) => updateItem(itemIndex, 'description', event.target.value)} readOnly={item._selectedFromMaster} />
                                     </label>
                                     <label className="form-control md:col-span-3">
                                         <span className="label-text mb-2">Remarks</span>

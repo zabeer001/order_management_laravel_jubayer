@@ -59,7 +59,7 @@ function AddRawMaterialModal({ isOpen, onClose, order }) {
                     <button type="button" className="btn btn-sm btn-circle btn-ghost" onClick={closeModal} disabled={createMutation.isPending}>x</button>
                 </div>
                 {error ? <div className="alert alert-error mb-4 py-2 text-sm">{error}</div> : null}
-                <form className="grid gap-4 md:grid-cols-2" onSubmit={onSubmit}>
+                <form className="grid gap-4 md:grid-cols-2" onSubmit={onSubmit} autoComplete="off">
                     <label className="form-control w-full">
                         <span className="label-text mb-2">Name</span>
                         <input type="text" name="name" className="input input-bordered w-full" value={form.name} onChange={onFieldChange} required />

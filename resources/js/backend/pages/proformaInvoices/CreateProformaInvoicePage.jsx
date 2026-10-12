@@ -114,7 +114,7 @@ function CustomerInfoPanel({ customer }) {
     );
 }
 
-function ProformaInvoiceForm({ form, onFieldChange, onSubmit, isSaving, submitLabel, onGeneratePiNumber }) {
+function ProformaInvoiceForm({ form, onFieldChange, onSubmit, isSaving, submitLabel, onGeneratePiNumber, autoComplete }) {
     const [orderSearch, setOrderSearch] = useState('');
     const ordersQuery = useQuery({
         queryKey: ['orders', 'pi-search', orderSearch],
@@ -191,7 +191,7 @@ function ProformaInvoiceForm({ form, onFieldChange, onSubmit, isSaving, submitLa
     );
 
     return (
-        <form className="grid gap-4 md:grid-cols-2" onSubmit={onSubmit}>
+        <form className="grid gap-4 md:grid-cols-2" onSubmit={onSubmit} autoComplete={autoComplete}>
             <div className="form-control w-full">
                 <span className="label-text mb-2">PI Number</span>
                 <div className="join w-full">
@@ -464,6 +464,7 @@ function CreateProformaInvoicePage() {
                         isSaving={createMutation.isPending}
                         submitLabel="Create Proforma Invoice"
                         onGeneratePiNumber={onGeneratePiNumber}
+                        autoComplete="off"
                     />
                 </div>
             </section>

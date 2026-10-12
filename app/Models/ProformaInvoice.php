@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -37,6 +38,15 @@ class ProformaInvoice extends Model
         'status',
         'created_by',
     ];
+
+    public function scopeForFullyDeliveredOrders(Builder $query): Builder
+    {
+        return $query
+            ->whereHas('orders')
+            ->whereDoesntHave('orders', fn (Builder $orderQuery) => $orderQuery
+                ->whereNull('delivery_status')
+                ->orWhere('delivery_status', '!=', 'delivered'));
+    }
 
     public function order(): BelongsTo
     {

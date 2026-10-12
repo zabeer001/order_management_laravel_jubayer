@@ -37,12 +37,14 @@ class CustomerExportService
             echo '</tr></thead><tbody>';
 
             $invoiceTotals = Invoice::query()
+                ->forFullyDeliveredOrders()
                 ->selectRaw("customer_id,
                     SUM(CASE WHEN UPPER(COALESCE(currency, 'BDT')) = 'BDT' THEN COALESCE(total_amount, 0) ELSE 0 END) as invoice_total_bdt,
                     SUM(CASE WHEN UPPER(COALESCE(currency, 'BDT')) = 'USD' THEN COALESCE(total_amount, 0) ELSE 0 END) as invoice_total_usd")
                 ->groupBy('customer_id');
             $paymentTotals = Payment::query()
                 ->join('invoices', 'invoices.id', '=', 'payments.invoice_id')
+                ->whereHas('invoice', fn ($query) => $query->forFullyDeliveredOrders())
                 ->selectRaw("invoices.customer_id,
                     SUM(CASE WHEN UPPER(COALESCE(invoices.currency, 'BDT')) = 'BDT' THEN COALESCE(payments.paid_amount, 0) ELSE 0 END) as payment_total_bdt,
                     SUM(CASE WHEN UPPER(COALESCE(invoices.currency, 'BDT')) = 'USD' THEN COALESCE(payments.paid_amount, 0) ELSE 0 END) as payment_total_usd")

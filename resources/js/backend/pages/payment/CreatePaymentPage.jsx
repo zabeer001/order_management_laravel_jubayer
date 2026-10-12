@@ -59,6 +59,7 @@ function PaymentForm({
     onInvoiceSearchChange = () => {},
     onSelectInvoice = () => {},
     onClearInvoice = () => {},
+    autoComplete,
 }) {
     const invoicesQuery = useQuery({
         queryKey: ['invoices', 'payment-create-search', invoiceSearch],
@@ -74,7 +75,7 @@ function PaymentForm({
         && (invoicesQuery.isFetching || invoices.length > 0);
 
     return (
-        <form className="grid gap-4 md:grid-cols-2" onSubmit={onSubmit}>
+        <form className="grid gap-4 md:grid-cols-2" onSubmit={onSubmit} autoComplete={autoComplete}>
             <div className="form-control w-full md:col-span-2">
                 <span className="label-text mb-2">Invoice</span>
                 <input
@@ -231,6 +232,7 @@ function CreatePaymentPage() {
                         onInvoiceSearchChange={onInvoiceSearchChange}
                         onSelectInvoice={onSelectInvoice}
                         onClearInvoice={onClearInvoice}
+                        autoComplete="off"
                     />
                 </div>
             </section>

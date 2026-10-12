@@ -129,7 +129,7 @@ function AddPaymentModal({ isOpen, onClose, order, invoices, currency }) {
 
                 {error ? <div className="alert alert-error mb-4 py-2 text-sm">{error}</div> : null}
 
-                <form className="grid gap-4 md:grid-cols-2" onSubmit={onSubmit}>
+                <form className="grid gap-4 md:grid-cols-2" onSubmit={onSubmit} autoComplete="off">
                     <label className="form-control w-full md:col-span-2">
                         <span className="label-text mb-2">Invoice</span>
                         <select name="invoice_id" className="select select-bordered w-full" value={form.invoice_id} onChange={onFieldChange} required>

@@ -9,6 +9,7 @@ function buildProformaInvoicesUrl(params = {}) {
     if (params.customerId) query.set('customer_id', String(params.customerId));
     if (params.orderId) query.set('order_id', String(params.orderId));
     if (params.status) query.set('status', params.status);
+    if (params.withoutInvoice) query.set('without_invoice', '1');
 
     const queryString = query.toString();
     return queryString ? `/api/proforma-invoices?${queryString}` : '/api/proforma-invoices';

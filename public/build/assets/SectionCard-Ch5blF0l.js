@@ -1,0 +1,1 @@
+import{j as s}from"./app-CKqV8InG.js";function i({children:a,className:r="",bodyClassName:t=""}){return s.jsx("section",{className:`card h-full bg-base-100 shadow-xl ${r}`.trim(),children:s.jsx("div",{className:`card-body h-full ${t}`.trim(),children:a})})}export{i as default};

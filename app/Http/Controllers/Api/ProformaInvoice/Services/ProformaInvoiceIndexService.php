@@ -19,6 +19,7 @@ class ProformaInvoiceIndexService
             'customer_id' => ['nullable', 'integer', 'exists:customers,id'],
             'order_id' => ['nullable', 'integer', 'exists:orders,id'],
             'status' => ['nullable', 'string', 'max:50'],
+            'without_invoice' => ['nullable', 'boolean'],
             'date_from' => ['nullable', 'date'],
             'date_to' => ['nullable', 'date', 'after_or_equal:date_from'],
             'per_page' => ['nullable', 'integer', 'min:1', 'max:100'],
@@ -75,6 +76,19 @@ class ProformaInvoiceIndexService
 
         if (! empty($validated['status'])) {
             $query->where('status', $validated['status']);
+        }
+
+        if ($request->boolean('without_invoice')) {
+            $hasInvoice = static function ($query): void {
+                $query
+                    ->whereNotNull('invoice_id')
+                    ->orWhereHas('invoices');
+            };
+
+            $query
+                ->whereDoesntHave('invoices')
+                ->whereDoesntHave('order', $hasInvoice)
+                ->whereDoesntHave('orders', $hasInvoice);
         }
 
         if (! empty($validated['date_from'])) {

@@ -99,7 +99,7 @@ function DeliveryChallanForm({
     });
     const ordersQuery = useQuery({
         queryKey: ['orders', 'delivery-challan-search', orderSearch],
-        queryFn: () => fetchOrders({ search: orderSearch, perPage: 10 }),
+        queryFn: () => fetchOrders({ search: orderSearch, perPage: 10, withoutDelivered: true }),
         enabled: String(orderSearch || '').trim().length > 0 && !selectedOrderSearchId,
         retry: false,
         refetchOnWindowFocus: false,

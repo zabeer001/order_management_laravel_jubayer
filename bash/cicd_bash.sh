@@ -9,8 +9,8 @@ set -Eeuo pipefail
 #   ./bash/cicd_bash.sh local "commit message"
 #   ./bash/cicd_bash.sh production
 #
-# This script never runs migrate:fresh or database seeders. Production only
-# runs pending, forward-only migrations with `php artisan migrate --force`.
+# The remote target is currently a staging environment. Each deployment
+# intentionally rebuilds and seeds its database from scratch.
 
 MODE="${1:-local}"
 MODE_ARGUMENT="${2:-}"
@@ -109,7 +109,8 @@ if [[ "${MODE}" == "production" && ! -d "${VPS_PROJECT_DIR}" ]]; then
     fi
 
     printf -v QUOTED_REMOTE_DIR '%q' "${VPS_PROJECT_DIR}"
-    REMOTE_COMMAND="cd ${QUOTED_REMOTE_DIR} && git restore --source=HEAD --staged --worktree -- public/build && git clean -fd -- public/build && git pull --ff-only origin main && { test -f bash/cicd_bash.sh || { echo 'bash/cicd_bash.sh is not present on origin/main. Run the local publish command first.' >&2; exit 1; }; } && chmod +x bash/cicd_bash.sh && VPS_PROJECT_DIR=${QUOTED_REMOTE_DIR} ./bash/cicd_bash.sh production --already-pulled"
+    printf -v QUOTED_APP_CONTAINER '%q' "${VPS_APP_CONTAINER}"
+    REMOTE_COMMAND="cd ${QUOTED_REMOTE_DIR} && git restore --source=HEAD --staged --worktree -- public/build && git clean -fd -- public/build && git pull --ff-only origin main && { test -f bash/cicd_bash.sh || { echo 'bash/cicd_bash.sh is not present on origin/main. Run the local publish command first.' >&2; exit 1; }; } && chmod +x bash/cicd_bash.sh && VPS_PROJECT_DIR=${QUOTED_REMOTE_DIR} VPS_APP_CONTAINER=${QUOTED_APP_CONTAINER} ./bash/cicd_bash.sh production --already-pulled"
 
     echo "==> Connecting to the production server and starting deployment"
     SSHPASS="${DEPLOY_PASSWORD}" sshpass -e ssh \
@@ -192,7 +193,7 @@ require_running_container
 step "Clearing cached Laravel state"
 app php artisan optimize:clear
 
-step "Running pending production migrations"
-app php artisan migrate --force
+step "Rebuilding and seeding the staging database"
+app php artisan migrate:fresh --seed --force
 
 step "Deployment completed successfully (${MODE})"

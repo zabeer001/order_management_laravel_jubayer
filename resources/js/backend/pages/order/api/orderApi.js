@@ -23,6 +23,14 @@ function buildOrdersUrl(params = {}) {
         query.set('delivery_status', params.deliveryStatus);
     }
 
+    if (params.withoutProformaInvoice) {
+        query.set('without_proforma_invoice', '1');
+    }
+
+    if (params.withoutDelivered) {
+        query.set('without_delivered', '1');
+    }
+
     const queryString = query.toString();
     return queryString ? `/api/orders?${queryString}` : '/api/orders';
 }

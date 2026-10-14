@@ -81,7 +81,7 @@ function InvoiceForm({
     });
     const proformaInvoicesQuery = useQuery({
         queryKey: ['proforma-invoices', 'invoice-create-search', proformaSearch],
-        queryFn: () => fetchProformaInvoices({ search: proformaSearch, perPage: 10 }),
+        queryFn: () => fetchProformaInvoices({ search: proformaSearch, perPage: 10, withoutInvoice: true }),
         enabled: String(proformaSearch || '').trim().length > 0 && !form.proforma_invoice_id,
         retry: false,
         refetchOnWindowFocus: false,

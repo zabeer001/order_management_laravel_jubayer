@@ -114,6 +114,7 @@ function EditProformaInvoicePage() {
                             isSaving={updateMutation.isPending}
                             submitLabel="Save Changes"
                             onGeneratePiNumber={onGeneratePiNumber}
+                            lockOrderFields
                         />
                     ) : null}
                 </div>

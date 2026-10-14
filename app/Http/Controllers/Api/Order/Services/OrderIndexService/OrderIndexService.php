@@ -19,6 +19,8 @@ class OrderIndexService
             'invoice_id' => ['nullable', 'integer', 'exists:invoices,id'],
             'status' => ['nullable', 'string', 'max:50'],
             'delivery_status' => ['nullable', 'string', 'max:50'],
+            'without_proforma_invoice' => ['nullable', 'boolean'],
+            'without_delivered' => ['nullable', 'boolean'],
             'date_from' => ['nullable', 'date'],
             'date_to' => ['nullable', 'date', 'after_or_equal:date_from'],
             'per_page' => ['nullable', 'integer', 'min:1', 'max:100'],
@@ -71,6 +73,20 @@ class OrderIndexService
 
         if (! empty($validated['delivery_status'])) {
             $query->where('delivery_status', $validated['delivery_status']);
+        }
+
+        if ($request->boolean('without_proforma_invoice')) {
+            $query
+                ->whereDoesntHave('proformaInvoice')
+                ->whereDoesntHave('proformaInvoices');
+        }
+
+        if ($request->boolean('without_delivered')) {
+            $query->where(function ($query): void {
+                $query
+                    ->whereNull('delivery_status')
+                    ->orWhere('delivery_status', '!=', 'delivered');
+            });
         }
 
         if (! empty($validated['date_from'])) {

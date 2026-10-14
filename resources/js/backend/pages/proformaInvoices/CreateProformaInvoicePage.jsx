@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import Link from '@/shared/CachedLink';
 import { formatAmount, formatQuantity, roundGlobalNumber } from '@/shared/numberFormat';
@@ -9,6 +9,7 @@ import { calculateOrdersTotalWeight, formatWeightInKilograms } from '@/backend/s
 import { orderTotalAmount, ordersTotalAmount, proformaInvoiceGrandTotal } from '@/backend/shared/proformaInvoiceAmount';
 import { fetchOrders } from '../order/api/orderApi';
 import { createProformaInvoice } from './api/proformaInvoiceApi';
+import { apiRequest } from '@/shared/apiClient';
 
 const EMPTY_FORM = {
     order_id: '',
@@ -114,11 +115,11 @@ function CustomerInfoPanel({ customer }) {
     );
 }
 
-function ProformaInvoiceForm({ form, onFieldChange, onSubmit, isSaving, submitLabel, onGeneratePiNumber, autoComplete }) {
+function ProformaInvoiceForm({ form, onFieldChange, onSubmit, isSaving, submitLabel, onGeneratePiNumber, autoComplete, conversionRateReadOnly = false, lockOrderFields = false }) {
     const [orderSearch, setOrderSearch] = useState('');
     const ordersQuery = useQuery({
         queryKey: ['orders', 'pi-search', orderSearch],
-        queryFn: () => fetchOrders({ search: orderSearch, perPage: 10 }),
+        queryFn: () => fetchOrders({ search: orderSearch, perPage: 10, withoutProformaInvoice: true }),
         enabled: orderSearch.trim().length > 0,
         retry: false,
         refetchOnWindowFocus: false,
@@ -129,6 +130,8 @@ function ProformaInvoiceForm({ form, onFieldChange, onSubmit, isSaving, submitLa
     const selectedOrders = Array.isArray(form.selected_orders) ? form.selected_orders : [];
     const primaryOrder = selectedOrders.find((order) => String(order.id) === String(form.order_id)) || selectedOrders[0] || null;
     const primaryCustomer = primaryOrder?.customer || null;
+    const orderFieldsLocked = lockOrderFields && selectedOrders.length > 0;
+    const lockedFieldClasses = 'cursor-not-allowed bg-base-300/60 text-base-content/60';
 
     const attachOrder = (order) => {
         const orderId = String(order.id);
@@ -211,7 +214,7 @@ function ProformaInvoiceForm({ form, onFieldChange, onSubmit, isSaving, submitLa
             </label>
             <label className="form-control w-full">
                 <span className="label-text mb-2">Delivery Date</span>
-                <input type="date" name="delivery_date" className="input input-bordered w-full" value={form.delivery_date} onChange={onFieldChange} />
+                <input type="date" name="delivery_date" className={`input input-bordered w-full ${orderFieldsLocked ? lockedFieldClasses : ''}`} value={form.delivery_date} onChange={onFieldChange} readOnly={orderFieldsLocked} />
             </label>
             <div className="form-control w-full md:col-span-2">
                 <span className="label-text mb-2">Select Order</span>
@@ -310,7 +313,7 @@ function ProformaInvoiceForm({ form, onFieldChange, onSubmit, isSaving, submitLa
             </div>
             <label className="form-control w-full">
                 <span className="label-text mb-2">Currency</span>
-                <select name="currency" className="select select-bordered w-full" value={form.currency} onChange={onFieldChange}>
+                <select name="currency" className={`select select-bordered w-full ${orderFieldsLocked ? lockedFieldClasses : ''}`} value={form.currency} onChange={onFieldChange} disabled={orderFieldsLocked}>
                     {CURRENCY_OPTIONS.map((option) => (
                         <option key={option.value} value={option.value}>
                             {option.label}
@@ -320,7 +323,7 @@ function ProformaInvoiceForm({ form, onFieldChange, onSubmit, isSaving, submitLa
             </label>
             <label className="form-control w-full">
                 <span className="label-text mb-2">Payment Type</span>
-                <select name="payment_type" className="select select-bordered w-full" value={form.payment_type} onChange={onFieldChange}>
+                <select name="payment_type" className={`select select-bordered w-full ${orderFieldsLocked ? lockedFieldClasses : ''}`} value={form.payment_type} onChange={onFieldChange} disabled={orderFieldsLocked}>
                     {PAYMENT_TYPE_OPTIONS.map((option) => (
                         <option key={option.value || 'empty'} value={option.value}>
                             {option.label}
@@ -350,7 +353,17 @@ function ProformaInvoiceForm({ form, onFieldChange, onSubmit, isSaving, submitLa
             </label>
             <label className="form-control w-full">
                 <span className="label-text mb-2">Conversion Rate</span>
-                <input type="number" min="0" step="any" name="conversion_rate" className="input input-bordered w-full" value={form.conversion_rate} onChange={onFieldChange} />
+                <input
+                    type="number"
+                    min="0"
+                    step="any"
+                    name="conversion_rate"
+                    className={`input input-bordered w-full ${conversionRateReadOnly ? lockedFieldClasses : ''}`}
+                    value={form.conversion_rate}
+                    onChange={onFieldChange}
+                    readOnly={conversionRateReadOnly}
+                />
+                {conversionRateReadOnly ? <span className="label-text-alt mt-1 text-base-content/40">Loaded from Settings</span> : null}
             </label>
             <label className="form-control w-full">
                 <span className="label-text mb-2">Status</span>
@@ -412,6 +425,21 @@ function ProformaInvoiceForm({ form, onFieldChange, onSubmit, isSaving, submitLa
 function CreateProformaInvoicePage() {
     const [error, setError] = useState('');
     const [form, setForm] = useState(EMPTY_FORM);
+    const companySettingsQuery = useQuery({
+        queryKey: ['company-settings'],
+        queryFn: () => apiRequest('/api/company-settings', { method: 'GET', auth: true }),
+        retry: false,
+        refetchOnWindowFocus: false,
+    });
+
+    useEffect(() => {
+        const conversionRate = companySettingsQuery.data?.data?.usd_to_bdt_rate;
+
+        if (conversionRate !== null && conversionRate !== undefined && conversionRate !== '') {
+            setForm((current) => ({ ...current, conversion_rate: String(conversionRate) }));
+        }
+    }, [companySettingsQuery.data]);
+
     const createMutation = useMutation({
         mutationFn: () => createProformaInvoice(normalizePayload(form)),
         onSuccess: () => {
@@ -465,6 +493,8 @@ function CreateProformaInvoicePage() {
                         submitLabel="Create Proforma Invoice"
                         onGeneratePiNumber={onGeneratePiNumber}
                         autoComplete="off"
+                        conversionRateReadOnly
+                        lockOrderFields
                     />
                 </div>
             </section>

@@ -9,8 +9,8 @@ set -Eeuo pipefail
 #   ./bash/cicd_bash.sh local "commit message"
 #   ./bash/cicd_bash.sh production
 #
-# The remote target is currently a staging environment. Each deployment
-# intentionally rebuilds and seeds its database from scratch.
+# Production deployments preserve the existing database and run only
+# outstanding migrations.
 
 MODE="${1:-local}"
 MODE_ARGUMENT="${2:-}"
@@ -190,10 +190,20 @@ fi
 
 require_running_container
 
-step "Clearing cached Laravel state"
-app php artisan optimize:clear
+PRODUCTION_APP_KEY="$(read_env_value APP_KEY)"
+if [[ -z "${PRODUCTION_APP_KEY}" ]]; then
+    echo "APP_KEY is missing from ${PROJECT_DIR}/.env. Deployment stopped before clearing caches." >&2
+    echo "Configure a persistent production APP_KEY, then run the deployment again." >&2
+    exit 1
+fi
 
-step "Rebuilding and seeding the staging database"
-app php artisan migrate:fresh --seed --force
+step "Installing production PHP dependencies"
+app composer install --no-interaction --prefer-dist --optimize-autoloader --no-dev
+
+step "Running outstanding production migrations"
+app php artisan migrate --force
+
+step "Rebuilding Laravel caches"
+app php artisan optimize
 
 step "Deployment completed successfully (${MODE})"

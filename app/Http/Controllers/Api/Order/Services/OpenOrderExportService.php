@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api\Order\Services;
 
 use App\Http\Controllers\Api\Concerns\ExportsCurrencyColumns;
+use App\Models\CompanySetting;
 use App\Models\Order;
 use App\Support\XlsxDownload;
 use Symfony\Component\HttpFoundation\StreamedResponse;
@@ -26,6 +27,7 @@ class OpenOrderExportService
         'Unit Price (USD)',
         'Amount (BDT)',
         'Amount (USD)',
+        'Total (BDT)',
         'PP Qty',
         'Yarn Qty',
         'Material Amount (BDT)',
@@ -35,8 +37,10 @@ class OpenOrderExportService
     public function handle(): StreamedResponse
     {
         $fileName = 'open-orders-'.now()->format('Y-m-d').'.xlsx';
+        $usdToBdtRate = (float) (CompanySetting::query()->value('usd_to_bdt_rate') ?: 120);
+        $usdToBdtRate = $usdToBdtRate > 0 ? $usdToBdtRate : 120;
 
-        return XlsxDownload::fromHtml($fileName, function (): void {
+        return XlsxDownload::fromHtml($fileName, function () use ($usdToBdtRate): void {
             echo "\xEF\xBB\xBF";
             echo '<html xmlns:x="urn:schemas-microsoft-com:office:excel"><head>';
             echo '<meta charset="UTF-8"><style>';
@@ -61,13 +65,13 @@ class OpenOrderExportService
                         ->orWhere('delivery_status', '!=', 'delivered');
                 })
                 ->orderBy('id')
-                ->chunkById(200, function ($orders): void {
+                ->chunkById(200, function ($orders) use ($usdToBdtRate): void {
                     foreach ($orders as $order) {
                         $items = $order->items->isEmpty() ? collect([null]) : $order->items;
 
                         foreach ($items as $item) {
                             echo '<tr>';
-                            foreach ($this->row($order, $item) as $value) {
+                            foreach ($this->row($order, $item, $usdToBdtRate) as $value) {
                                 echo '<td>'.$this->html($value).'</td>';
                             }
                             echo '</tr>';
@@ -79,7 +83,7 @@ class OpenOrderExportService
         });
     }
 
-    private function row(Order $order, mixed $item = null): array
+    private function row(Order $order, mixed $item = null, float $usdToBdtRate = 120): array
     {
         $itemDetails = collect([$item?->item_name, $item?->description])
             ->filter(fn ($value) => filled($value))
@@ -90,6 +94,9 @@ class OpenOrderExportService
         $currency = $this->exportCurrency($item?->currency, $order->currency);
         [$unitPriceBdt, $unitPriceUsd] = $this->splitCurrencyAmount($item?->unit_price, $currency);
         [$amountBdt, $amountUsd] = $this->splitCurrencyAmount($item?->line_total, $currency);
+        $totalBdt = $amountUsd !== null
+            ? round((float) $amountUsd * $usdToBdtRate, 2)
+            : $amountBdt;
         [$materialAmountBdt, $materialAmountUsd] = $this->splitCurrencyAmount($order->material_amount, $this->exportCurrency($order->currency));
 
         return array_map($this->escapeSpreadsheetFormula(...), [
@@ -107,6 +114,7 @@ class OpenOrderExportService
             $unitPriceUsd,
             $amountBdt,
             $amountUsd,
+            $totalBdt,
             $order->pp_qty,
             $order->yarn_qty,
             $materialAmountBdt,

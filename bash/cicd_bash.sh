@@ -133,6 +133,40 @@ require_running_container() {
     fi
 }
 
+start_production_database() {
+    local compose_file="${PROJECT_DIR}/docker-compose.prod.yml"
+    local mysql_container_id=""
+    local mysql_status=""
+
+    if [[ ! -f "${compose_file}" ]]; then
+        echo "Missing ${compose_file}." >&2
+        exit 1
+    fi
+
+    docker compose -f "${compose_file}" up -d mysql
+    mysql_container_id="$(docker compose -f "${compose_file}" ps -q mysql)"
+
+    if [[ -z "${mysql_container_id}" ]]; then
+        echo "The production MySQL container could not be created or started." >&2
+        exit 1
+    fi
+
+    for _ in {1..30}; do
+        mysql_status="$(docker inspect -f '{{if .State.Health}}{{.State.Health.Status}}{{else if .State.Running}}running{{else}}stopped{{end}}' "${mysql_container_id}" 2>/dev/null || true)"
+        if [[ "${mysql_status}" == "healthy" || "${mysql_status}" == "running" ]]; then
+            return 0
+        fi
+        if [[ "${mysql_status}" == "stopped" ]]; then
+            break
+        fi
+        sleep 2
+    done
+
+    echo "MySQL did not become healthy (status: ${mysql_status:-unknown})." >&2
+    docker logs --tail 80 "${mysql_container_id}" >&2 || true
+    exit 1
+}
+
 step() {
     echo
     echo "==> $*"
@@ -188,7 +222,16 @@ if [[ "${PULL_LATEST}" != "--already-pulled" ]]; then
     git pull --ff-only origin main
 fi
 
+step "Starting production database"
+start_production_database
+
 require_running_container
+
+if ! app getent hosts mysql >/dev/null 2>&1; then
+    echo "The Laravel container cannot resolve the MySQL service hostname." >&2
+    echo "Ensure Laravel and MySQL are attached to the same Docker Compose network." >&2
+    exit 1
+fi
 
 PRODUCTION_APP_KEY="$(read_env_value APP_KEY)"
 if [[ -z "${PRODUCTION_APP_KEY}" ]]; then

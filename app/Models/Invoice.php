@@ -41,6 +41,13 @@ class Invoice extends Model
                 ->orWhere('delivery_status', '!=', 'delivered'));
     }
 
+    public function scopeWithOutstandingBalance(Builder $query): Builder
+    {
+        return $query->whereRaw(
+            'COALESCE(invoices.total_amount, 0) > COALESCE((SELECT SUM(payments.paid_amount) FROM payments WHERE payments.invoice_id = invoices.id), 0)'
+        );
+    }
+
     public function customer(): BelongsTo
     {
         return $this->belongsTo(Customer::class);

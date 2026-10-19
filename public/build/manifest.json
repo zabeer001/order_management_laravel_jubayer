@@ -1,48 +1,48 @@
 {
-  "_BarChart-B9VpFtaW.js": {
-    "file": "assets/BarChart-B9VpFtaW.js",
+  "_BarChart-DA0_Dbi8.js": {
+    "file": "assets/BarChart-DA0_Dbi8.js",
     "name": "BarChart",
     "imports": [
       "resources/js/app.jsx",
-      "_CartesianChart-D_jmlKk-.js"
+      "_CartesianChart-tzdH_8w4.js"
     ]
   },
-  "_CartesianChart-D_jmlKk-.js": {
-    "file": "assets/CartesianChart-D_jmlKk-.js",
+  "_CartesianChart-tzdH_8w4.js": {
+    "file": "assets/CartesianChart-tzdH_8w4.js",
     "name": "CartesianChart",
     "imports": [
       "resources/js/app.jsx"
     ]
   },
-  "_CompactDetails-Dyb_q7x8.js": {
-    "file": "assets/CompactDetails-Dyb_q7x8.js",
+  "_CompactDetails-Bo0EX4jU.js": {
+    "file": "assets/CompactDetails-Bo0EX4jU.js",
     "name": "CompactDetails",
     "imports": [
       "resources/js/app.jsx"
     ]
   },
-  "_LineChart-B_LE0t-h.js": {
-    "file": "assets/LineChart-B_LE0t-h.js",
+  "_LineChart-Bd7AN_m5.js": {
+    "file": "assets/LineChart-Bd7AN_m5.js",
     "name": "LineChart",
     "imports": [
       "resources/js/app.jsx",
-      "_CartesianChart-D_jmlKk-.js"
+      "_CartesianChart-tzdH_8w4.js"
     ]
   },
-  "_ReportsCountTablesSection-D1dzcFqO.js": {
-    "file": "assets/ReportsCountTablesSection-D1dzcFqO.js",
+  "_ReportsCountTablesSection-C_-XNgvo.js": {
+    "file": "assets/ReportsCountTablesSection-C_-XNgvo.js",
     "name": "ReportsCountTablesSection",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_react-CQ-d4S13.js",
+      "_react-CtkXafpR.js",
       "resources/js/common/reports/_components/DistributorCountsTable.jsx",
       "resources/js/common/reports/_components/TitleCountsTable.jsx",
       "resources/js/common/reports/_components/YearCountsTable.jsx"
     ]
   },
-  "_ReportsSummaryCardsSection-BYwEubIq.js": {
-    "file": "assets/ReportsSummaryCardsSection-BYwEubIq.js",
+  "_ReportsSummaryCardsSection-B4BrkcAC.js": {
+    "file": "assets/ReportsSummaryCardsSection-B4BrkcAC.js",
     "name": "ReportsSummaryCardsSection",
     "isDynamicEntry": true,
     "imports": [
@@ -50,8 +50,8 @@
       "_reportFormatters-CdOeI7Qo.js"
     ]
   },
-  "_RichTextViewer-B4myfMIm.js": {
-    "file": "assets/RichTextViewer-B4myfMIm.js",
+  "_RichTextViewer-CH_wi2ID.js": {
+    "file": "assets/RichTextViewer-CH_wi2ID.js",
     "name": "RichTextViewer",
     "imports": [
       "resources/js/app.jsx"
@@ -61,43 +61,43 @@
     "file": "assets/currencyOptions-Cwe8wXPV.js",
     "name": "currencyOptions"
   },
-  "_customerApi-DejvER4g.js": {
-    "file": "assets/customerApi-DejvER4g.js",
+  "_customerApi-2YI90qKB.js": {
+    "file": "assets/customerApi-2YI90qKB.js",
     "name": "customerApi",
     "imports": [
       "resources/js/app.jsx"
     ]
   },
-  "_deliveryChallanApi-D4P-bFZ2.js": {
-    "file": "assets/deliveryChallanApi-D4P-bFZ2.js",
+  "_deliveryChallanApi-BJNloVKj.js": {
+    "file": "assets/deliveryChallanApi-BJNloVKj.js",
     "name": "deliveryChallanApi",
     "imports": [
       "resources/js/app.jsx"
     ]
   },
-  "_eye-70mcP1Iq.js": {
-    "file": "assets/eye-70mcP1Iq.js",
+  "_eye-Dr07apgJ.js": {
+    "file": "assets/eye-Dr07apgJ.js",
     "name": "eye",
     "imports": [
       "resources/js/app.jsx"
     ]
   },
-  "_invoiceApi-DRfuajoL.js": {
-    "file": "assets/invoiceApi-DRfuajoL.js",
+  "_invoiceApi-Dz0IKPC8.js": {
+    "file": "assets/invoiceApi-Dz0IKPC8.js",
     "name": "invoiceApi",
     "imports": [
       "resources/js/app.jsx"
     ]
   },
-  "_itemApi-Dp3IlLB3.js": {
-    "file": "assets/itemApi-Dp3IlLB3.js",
+  "_itemApi-mYQC2F6n.js": {
+    "file": "assets/itemApi-mYQC2F6n.js",
     "name": "itemApi",
     "imports": [
       "resources/js/app.jsx"
     ]
   },
-  "_jspdf.es.min-BepWfTSY.js": {
-    "file": "assets/jspdf.es.min-BepWfTSY.js",
+  "_jspdf.es.min-BixuOlMi.js": {
+    "file": "assets/jspdf.es.min-BixuOlMi.js",
     "name": "jspdf.es.min",
     "isDynamicEntry": true,
     "imports": [
@@ -113,8 +113,8 @@
     "file": "assets/numberFormat-DvMkCwDd.js",
     "name": "numberFormat"
   },
-  "_orderApi-D75JVvXm.js": {
-    "file": "assets/orderApi-D75JVvXm.js",
+  "_orderApi-DlLxnXyi.js": {
+    "file": "assets/orderApi-DlLxnXyi.js",
     "name": "orderApi",
     "imports": [
       "resources/js/app.jsx"
@@ -134,8 +134,8 @@
       "_numberFormat-DvMkCwDd.js"
     ]
   },
-  "_orderItemApi-D7gMXZP0.js": {
-    "file": "assets/orderItemApi-D7gMXZP0.js",
+  "_orderItemApi-DigXsMhq.js": {
+    "file": "assets/orderItemApi-DigXsMhq.js",
     "name": "orderItemApi",
     "imports": [
       "resources/js/app.jsx"
@@ -148,8 +148,8 @@
       "_numberFormat-DvMkCwDd.js"
     ]
   },
-  "_paymentApi-BRcs0E_D.js": {
-    "file": "assets/paymentApi-BRcs0E_D.js",
+  "_paymentApi-DGeFHy68.js": {
+    "file": "assets/paymentApi-DGeFHy68.js",
     "name": "paymentApi",
     "imports": [
       "resources/js/app.jsx"
@@ -163,15 +163,15 @@
     "file": "assets/pdfCustomerAddress-i1glWY2v.js",
     "name": "pdfCustomerAddress"
   },
-  "_pen-line-Cv2fa3BP.js": {
-    "file": "assets/pen-line-Cv2fa3BP.js",
+  "_pen-line-VJIrAMTm.js": {
+    "file": "assets/pen-line-VJIrAMTm.js",
     "name": "pen-line",
     "imports": [
       "resources/js/app.jsx"
     ]
   },
-  "_plus-DkXlr1Jd.js": {
-    "file": "assets/plus-DkXlr1Jd.js",
+  "_plus-zNV_ZV9c.js": {
+    "file": "assets/plus-zNV_ZV9c.js",
     "name": "plus",
     "imports": [
       "resources/js/app.jsx"
@@ -184,8 +184,8 @@
       "_numberFormat-DvMkCwDd.js"
     ]
   },
-  "_proformaInvoiceApi-Dnk8eJh4.js": {
-    "file": "assets/proformaInvoiceApi-Dnk8eJh4.js",
+  "_proformaInvoiceApi-DMwXykdW.js": {
+    "file": "assets/proformaInvoiceApi-DMwXykdW.js",
     "name": "proformaInvoiceApi",
     "imports": [
       "resources/js/app.jsx"
@@ -198,8 +198,8 @@
       "_numberFormat-DvMkCwDd.js"
     ]
   },
-  "_rawMaterialApi-CerkhclZ.js": {
-    "file": "assets/rawMaterialApi-CerkhclZ.js",
+  "_rawMaterialApi-Bn_mYn5s.js": {
+    "file": "assets/rawMaterialApi-Bn_mYn5s.js",
     "name": "rawMaterialApi",
     "imports": [
       "resources/js/app.jsx"
@@ -209,8 +209,8 @@
     "file": "assets/rawMaterialQuickActionUtils-BJ-bTkVL.js",
     "name": "rawMaterialQuickActionUtils"
   },
-  "_react-CQ-d4S13.js": {
-    "file": "assets/react-CQ-d4S13.js",
+  "_react-CtkXafpR.js": {
+    "file": "assets/react-CtkXafpR.js",
     "name": "react",
     "imports": [
       "resources/js/app.jsx"
@@ -220,15 +220,15 @@
     "file": "assets/reportFormatters-CdOeI7Qo.js",
     "name": "reportFormatters"
   },
-  "_rotate-ccw-DnWJNPH9.js": {
-    "file": "assets/rotate-ccw-DnWJNPH9.js",
+  "_rotate-ccw-BTikqFcm.js": {
+    "file": "assets/rotate-ccw-BTikqFcm.js",
     "name": "rotate-ccw",
     "imports": [
       "resources/js/app.jsx"
     ]
   },
-  "_search-CtRdncpU.js": {
-    "file": "assets/search-CtRdncpU.js",
+  "_search-DrfUEdmb.js": {
+    "file": "assets/search-DrfUEdmb.js",
     "name": "search",
     "imports": [
       "resources/js/app.jsx"
@@ -238,15 +238,15 @@
     "file": "assets/staticBankDetailsPdf-BZTkuNyO.js",
     "name": "staticBankDetailsPdf"
   },
-  "_trash-2-BYrMi0d4.js": {
-    "file": "assets/trash-2-BYrMi0d4.js",
+  "_trash-2-DWpfpSR3.js": {
+    "file": "assets/trash-2-DWpfpSR3.js",
     "name": "trash-2",
     "imports": [
       "resources/js/app.jsx"
     ]
   },
-  "_triangle-alert-CAATWedx.js": {
-    "file": "assets/triangle-alert-CAATWedx.js",
+  "_triangle-alert-BbmMI-_R.js": {
+    "file": "assets/triangle-alert-BbmMI-_R.js",
     "name": "triangle-alert",
     "imports": [
       "resources/js/app.jsx"
@@ -256,56 +256,56 @@
     "file": "assets/unitOptions-CQlpc71q.js",
     "name": "unitOptions"
   },
-  "_useMutation-GI42V7w8.js": {
-    "file": "assets/useMutation-GI42V7w8.js",
+  "_useMutation-D7bw3hMj.js": {
+    "file": "assets/useMutation-D7bw3hMj.js",
     "name": "useMutation",
     "imports": [
       "resources/js/app.jsx"
     ]
   },
-  "_useOrderShowStore-CXx0XMDU.js": {
-    "file": "assets/useOrderShowStore-CXx0XMDU.js",
+  "_useOrderShowStore-Ccctsf_5.js": {
+    "file": "assets/useOrderShowStore-Ccctsf_5.js",
     "name": "useOrderShowStore",
     "imports": [
-      "_react-CQ-d4S13.js"
+      "_react-CtkXafpR.js"
     ]
   },
-  "_useQuery-cRbcSxk9.js": {
-    "file": "assets/useQuery-cRbcSxk9.js",
+  "_useQuery-CYSbATT8.js": {
+    "file": "assets/useQuery-CYSbATT8.js",
     "name": "useQuery",
     "imports": [
       "resources/js/app.jsx"
     ]
   },
-  "_useSectionPagination-CqWyMZbQ.js": {
-    "file": "assets/useSectionPagination-CqWyMZbQ.js",
+  "_useSectionPagination-DmNw425Y.js": {
+    "file": "assets/useSectionPagination-DmNw425Y.js",
     "name": "useSectionPagination",
     "imports": [
       "resources/js/app.jsx"
     ]
   },
-  "_userApi-DKrJjqZL.js": {
-    "file": "assets/userApi-DKrJjqZL.js",
+  "_userApi-CcJeDW5k.js": {
+    "file": "assets/userApi-CcJeDW5k.js",
     "name": "userApi",
     "imports": [
       "resources/js/app.jsx"
     ]
   },
-  "_x-xhj69zJf.js": {
-    "file": "assets/x-xhj69zJf.js",
+  "_x-DD8dJjoH.js": {
+    "file": "assets/x-DD8dJjoH.js",
     "name": "x",
     "imports": [
       "resources/js/app.jsx"
     ]
   },
   "node_modules/canvg/lib/index.es.js": {
-    "file": "assets/index.es-BPPvgWNp.js",
+    "file": "assets/index.es-CDdUGG5r.js",
     "name": "index.es",
     "src": "node_modules/canvg/lib/index.es.js",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_jspdf.es.min-BepWfTSY.js"
+      "_jspdf.es.min-BixuOlMi.js"
     ]
   },
   "node_modules/dompurify/dist/purify.es.mjs": {
@@ -327,12 +327,12 @@
     "isDynamicEntry": true
   },
   "resources/js/app.jsx": {
-    "file": "assets/app-CKqV8InG.js",
+    "file": "assets/app-BEcsWIVP.js",
     "name": "app",
     "src": "resources/js/app.jsx",
     "isEntry": true,
     "dynamicImports": [
-      "_jspdf.es.min-BepWfTSY.js",
+      "_jspdf.es.min-BixuOlMi.js",
       "node_modules/jspdf-autotable/dist/jspdf.plugin.autotable.mjs",
       "resources/js/backend/shared/orderPdf.js",
       "node_modules/jspdf-autotable/dist/jspdf.plugin.autotable.mjs",
@@ -354,10 +354,10 @@
       "resources/js/common/reports/_components/ReportCountPagination.jsx",
       "resources/js/common/reports/_components/ReportTooltip.jsx",
       "resources/js/common/reports/_components/ReportsActivitySection.jsx",
-      "_ReportsCountTablesSection-D1dzcFqO.js",
+      "_ReportsCountTablesSection-C_-XNgvo.js",
       "resources/js/common/reports/_components/ReportsHeroSection.jsx",
       "resources/js/common/reports/_components/ReportsLoadingSection.jsx",
-      "_ReportsSummaryCardsSection-BYwEubIq.js",
+      "_ReportsSummaryCardsSection-B4BrkcAC.js",
       "resources/js/common/reports/_components/ReportsTableSection.jsx",
       "resources/js/common/reports/_components/SiteAnalyticsSection.jsx",
       "resources/js/common/reports/_components/TitleCountsTable.jsx",
@@ -462,157 +462,157 @@
       "resources/js/backend/pages/users/UsersPage.jsx"
     ],
     "css": [
-      "assets/app-k0o5LSEI.css"
+      "assets/app-DAlAuHE7.css"
     ]
   },
   "resources/js/backend/pages/customers/CreateCustomerPage.jsx": {
-    "file": "assets/CreateCustomerPage-DdLt6Svb.js",
+    "file": "assets/CreateCustomerPage-s0DHnTNt.js",
     "name": "CreateCustomerPage",
     "src": "resources/js/backend/pages/customers/CreateCustomerPage.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_useMutation-GI42V7w8.js",
+      "_useMutation-D7bw3hMj.js",
       "_currencyOptions-Cwe8wXPV.js",
       "_paymentTypeOptions-D_rSIru0.js",
-      "_customerApi-DejvER4g.js"
+      "_customerApi-2YI90qKB.js"
     ]
   },
   "resources/js/backend/pages/customers/CustomersPage.jsx": {
-    "file": "assets/CustomersPage-CwL61Isy.js",
+    "file": "assets/CustomersPage-V_b7n6QX.js",
     "name": "CustomersPage",
     "src": "resources/js/backend/pages/customers/CustomersPage.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_useQuery-cRbcSxk9.js",
-      "_useMutation-GI42V7w8.js",
-      "_customerApi-DejvER4g.js",
+      "_useQuery-CYSbATT8.js",
+      "_useMutation-D7bw3hMj.js",
+      "_customerApi-2YI90qKB.js",
       "_orderShowFormatters-ogidEhQM.js",
-      "_search-CtRdncpU.js",
-      "_rotate-ccw-DnWJNPH9.js",
-      "_eye-70mcP1Iq.js",
-      "_pen-line-Cv2fa3BP.js",
-      "_trash-2-BYrMi0d4.js",
+      "_search-DrfUEdmb.js",
+      "_rotate-ccw-BTikqFcm.js",
+      "_eye-Dr07apgJ.js",
+      "_pen-line-VJIrAMTm.js",
+      "_trash-2-DWpfpSR3.js",
       "_numberFormat-DvMkCwDd.js"
     ]
   },
   "resources/js/backend/pages/customers/EditCustomerPage.jsx": {
-    "file": "assets/EditCustomerPage-D-Pa3Ub9.js",
+    "file": "assets/EditCustomerPage-DCD-cKiM.js",
     "name": "EditCustomerPage",
     "src": "resources/js/backend/pages/customers/EditCustomerPage.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_useQuery-cRbcSxk9.js",
-      "_useMutation-GI42V7w8.js",
-      "_customerApi-DejvER4g.js",
+      "_useQuery-CYSbATT8.js",
+      "_useMutation-D7bw3hMj.js",
+      "_customerApi-2YI90qKB.js",
       "resources/js/backend/pages/customers/CreateCustomerPage.jsx",
       "_currencyOptions-Cwe8wXPV.js",
       "_paymentTypeOptions-D_rSIru0.js"
     ]
   },
   "resources/js/backend/pages/customers/ShowCustomerPage.jsx": {
-    "file": "assets/ShowCustomerPage-CAyRZRpB.js",
+    "file": "assets/ShowCustomerPage-DRi2NLHJ.js",
     "name": "ShowCustomerPage",
     "src": "resources/js/backend/pages/customers/ShowCustomerPage.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_useQuery-cRbcSxk9.js",
-      "_RichTextViewer-B4myfMIm.js",
-      "_CompactDetails-Dyb_q7x8.js",
-      "_customerApi-DejvER4g.js",
+      "_useQuery-CYSbATT8.js",
+      "_RichTextViewer-CH_wi2ID.js",
+      "_CompactDetails-Bo0EX4jU.js",
+      "_customerApi-2YI90qKB.js",
       "_orderShowFormatters-ogidEhQM.js",
       "_numberFormat-DvMkCwDd.js"
     ]
   },
   "resources/js/backend/pages/dashboard/DashBoardPage.jsx": {
-    "file": "assets/DashBoardPage-B6NtJAuu.js",
+    "file": "assets/DashBoardPage-Ck0VwehV.js",
     "name": "DashBoardPage",
     "src": "resources/js/backend/pages/dashboard/DashBoardPage.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_useQuery-cRbcSxk9.js",
+      "_useQuery-CYSbATT8.js",
       "_numberFormat-DvMkCwDd.js",
-      "_CartesianChart-D_jmlKk-.js",
-      "_LineChart-B_LE0t-h.js"
+      "_CartesianChart-tzdH_8w4.js",
+      "_LineChart-Bd7AN_m5.js"
     ]
   },
   "resources/js/backend/pages/deliveryChallan/CreateDeliveryChallanPage.jsx": {
-    "file": "assets/CreateDeliveryChallanPage-BFWgdeBw.js",
+    "file": "assets/CreateDeliveryChallanPage-CWou5Aq9.js",
     "name": "CreateDeliveryChallanPage",
     "src": "resources/js/backend/pages/deliveryChallan/CreateDeliveryChallanPage.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_useQuery-cRbcSxk9.js",
-      "_useMutation-GI42V7w8.js",
+      "_useQuery-CYSbATT8.js",
+      "_useMutation-D7bw3hMj.js",
       "_unitOptions-CQlpc71q.js",
-      "_customerApi-DejvER4g.js",
-      "_orderApi-D75JVvXm.js",
-      "_proformaInvoiceApi-Dnk8eJh4.js",
-      "_deliveryChallanApi-D4P-bFZ2.js",
+      "_customerApi-2YI90qKB.js",
+      "_orderApi-DlLxnXyi.js",
+      "_proformaInvoiceApi-DMwXykdW.js",
+      "_deliveryChallanApi-BJNloVKj.js",
       "resources/js/backend/pages/deliveryChallan/VariantAllocationEditor.jsx",
       "_numberFormat-DvMkCwDd.js"
     ]
   },
   "resources/js/backend/pages/deliveryChallan/DeliveryChallanPage.jsx": {
-    "file": "assets/DeliveryChallanPage-DyVrOncp.js",
+    "file": "assets/DeliveryChallanPage-DjKVqTnO.js",
     "name": "DeliveryChallanPage",
     "src": "resources/js/backend/pages/deliveryChallan/DeliveryChallanPage.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_useQuery-cRbcSxk9.js",
-      "_useMutation-GI42V7w8.js",
+      "_useQuery-CYSbATT8.js",
+      "_useMutation-D7bw3hMj.js",
       "_numberFormat-DvMkCwDd.js",
-      "_customerApi-DejvER4g.js",
-      "_deliveryChallanApi-D4P-bFZ2.js",
-      "_search-CtRdncpU.js",
-      "_rotate-ccw-DnWJNPH9.js",
-      "_eye-70mcP1Iq.js",
-      "_pen-line-Cv2fa3BP.js",
-      "_trash-2-BYrMi0d4.js",
-      "_x-xhj69zJf.js"
+      "_customerApi-2YI90qKB.js",
+      "_deliveryChallanApi-BJNloVKj.js",
+      "_search-DrfUEdmb.js",
+      "_rotate-ccw-BTikqFcm.js",
+      "_eye-Dr07apgJ.js",
+      "_pen-line-VJIrAMTm.js",
+      "_trash-2-DWpfpSR3.js",
+      "_x-DD8dJjoH.js"
     ]
   },
   "resources/js/backend/pages/deliveryChallan/EditDeliveryChallanPage.jsx": {
-    "file": "assets/EditDeliveryChallanPage-C3M-5JgO.js",
+    "file": "assets/EditDeliveryChallanPage-KvRAgp_u.js",
     "name": "EditDeliveryChallanPage",
     "src": "resources/js/backend/pages/deliveryChallan/EditDeliveryChallanPage.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_useQuery-cRbcSxk9.js",
-      "_useMutation-GI42V7w8.js",
-      "_deliveryChallanApi-D4P-bFZ2.js",
+      "_useQuery-CYSbATT8.js",
+      "_useMutation-D7bw3hMj.js",
+      "_deliveryChallanApi-BJNloVKj.js",
       "resources/js/backend/pages/deliveryChallan/CreateDeliveryChallanPage.jsx",
       "resources/js/backend/pages/deliveryChallan/VariantAllocationEditor.jsx",
       "_unitOptions-CQlpc71q.js",
-      "_customerApi-DejvER4g.js",
-      "_orderApi-D75JVvXm.js",
-      "_proformaInvoiceApi-Dnk8eJh4.js",
+      "_customerApi-2YI90qKB.js",
+      "_orderApi-DlLxnXyi.js",
+      "_proformaInvoiceApi-DMwXykdW.js",
       "_numberFormat-DvMkCwDd.js"
     ]
   },
   "resources/js/backend/pages/deliveryChallan/ShowDeliveryChallanPage.jsx": {
-    "file": "assets/ShowDeliveryChallanPage-B9CXQWra.js",
+    "file": "assets/ShowDeliveryChallanPage-B2ZLW8rq.js",
     "name": "ShowDeliveryChallanPage",
     "src": "resources/js/backend/pages/deliveryChallan/ShowDeliveryChallanPage.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_useQuery-cRbcSxk9.js",
+      "_useQuery-CYSbATT8.js",
       "_numberFormat-DvMkCwDd.js",
-      "_CompactDetails-Dyb_q7x8.js",
-      "_deliveryChallanApi-D4P-bFZ2.js",
+      "_CompactDetails-Bo0EX4jU.js",
+      "_deliveryChallanApi-BJNloVKj.js",
       "resources/js/backend/pages/deliveryChallan/VariantAllocationEditor.jsx"
     ]
   },
   "resources/js/backend/pages/deliveryChallan/VariantAllocationEditor.jsx": {
-    "file": "assets/VariantAllocationEditor-CiOowHcG.js",
+    "file": "assets/VariantAllocationEditor-D5iSEBNk.js",
     "name": "VariantAllocationEditor",
     "src": "resources/js/backend/pages/deliveryChallan/VariantAllocationEditor.jsx",
     "isDynamicEntry": true,
@@ -622,158 +622,158 @@
     ]
   },
   "resources/js/backend/pages/invoice/CreateInvoicePage.jsx": {
-    "file": "assets/CreateInvoicePage-BEVynPew.js",
+    "file": "assets/CreateInvoicePage-CIZp_JRW.js",
     "name": "CreateInvoicePage",
     "src": "resources/js/backend/pages/invoice/CreateInvoicePage.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_useQuery-cRbcSxk9.js",
-      "_useMutation-GI42V7w8.js",
+      "_useQuery-CYSbATT8.js",
+      "_useMutation-D7bw3hMj.js",
       "_paymentTypeOptions-D_rSIru0.js",
-      "_customerApi-DejvER4g.js",
-      "_proformaInvoiceApi-Dnk8eJh4.js",
-      "_invoiceApi-DRfuajoL.js"
+      "_customerApi-2YI90qKB.js",
+      "_proformaInvoiceApi-DMwXykdW.js",
+      "_invoiceApi-Dz0IKPC8.js"
     ]
   },
   "resources/js/backend/pages/invoice/EditInvoicePage.jsx": {
-    "file": "assets/EditInvoicePage-DDl5r9aW.js",
+    "file": "assets/EditInvoicePage-Ozcht_4W.js",
     "name": "EditInvoicePage",
     "src": "resources/js/backend/pages/invoice/EditInvoicePage.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_useQuery-cRbcSxk9.js",
-      "_useMutation-GI42V7w8.js",
-      "_invoiceApi-DRfuajoL.js",
+      "_useQuery-CYSbATT8.js",
+      "_useMutation-D7bw3hMj.js",
+      "_invoiceApi-Dz0IKPC8.js",
       "resources/js/backend/pages/invoice/CreateInvoicePage.jsx",
       "_paymentTypeOptions-D_rSIru0.js",
-      "_customerApi-DejvER4g.js",
-      "_proformaInvoiceApi-Dnk8eJh4.js"
+      "_customerApi-2YI90qKB.js",
+      "_proformaInvoiceApi-DMwXykdW.js"
     ]
   },
   "resources/js/backend/pages/invoice/InvoicePage.jsx": {
-    "file": "assets/InvoicePage-MJ3RDgcR.js",
+    "file": "assets/InvoicePage-C7Q_P7n3.js",
     "name": "InvoicePage",
     "src": "resources/js/backend/pages/invoice/InvoicePage.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_useQuery-cRbcSxk9.js",
-      "_useMutation-GI42V7w8.js",
+      "_useQuery-CYSbATT8.js",
+      "_useMutation-D7bw3hMj.js",
       "_numberFormat-DvMkCwDd.js",
-      "_invoiceApi-DRfuajoL.js",
-      "_search-CtRdncpU.js",
-      "_rotate-ccw-DnWJNPH9.js",
-      "_eye-70mcP1Iq.js",
-      "_pen-line-Cv2fa3BP.js",
-      "_trash-2-BYrMi0d4.js",
-      "_x-xhj69zJf.js"
+      "_invoiceApi-Dz0IKPC8.js",
+      "_search-DrfUEdmb.js",
+      "_rotate-ccw-BTikqFcm.js",
+      "_eye-Dr07apgJ.js",
+      "_pen-line-VJIrAMTm.js",
+      "_trash-2-DWpfpSR3.js",
+      "_x-DD8dJjoH.js"
     ]
   },
   "resources/js/backend/pages/invoice/ShowInvoicePage.jsx": {
-    "file": "assets/ShowInvoicePage-BdB-ppdw.js",
+    "file": "assets/ShowInvoicePage-Be2RPrq2.js",
     "name": "ShowInvoicePage",
     "src": "resources/js/backend/pages/invoice/ShowInvoicePage.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_useQuery-cRbcSxk9.js",
+      "_useQuery-CYSbATT8.js",
       "_numberFormat-DvMkCwDd.js",
-      "_CompactDetails-Dyb_q7x8.js",
-      "_RichTextViewer-B4myfMIm.js",
-      "_invoiceApi-DRfuajoL.js"
+      "_CompactDetails-Bo0EX4jU.js",
+      "_RichTextViewer-CH_wi2ID.js",
+      "_invoiceApi-Dz0IKPC8.js"
     ]
   },
   "resources/js/backend/pages/items/CreateItemPage.jsx": {
-    "file": "assets/CreateItemPage-BEhdzCv8.js",
+    "file": "assets/CreateItemPage-BPXwIV-r.js",
     "name": "CreateItemPage",
     "src": "resources/js/backend/pages/items/CreateItemPage.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_useMutation-GI42V7w8.js",
+      "_useMutation-D7bw3hMj.js",
       "_currencyOptions-Cwe8wXPV.js",
       "_unitOptions-CQlpc71q.js",
-      "_itemApi-Dp3IlLB3.js"
+      "_itemApi-mYQC2F6n.js"
     ]
   },
   "resources/js/backend/pages/items/EditItemPage.jsx": {
-    "file": "assets/EditItemPage-s6h_ybXd.js",
+    "file": "assets/EditItemPage-BwURo9HL.js",
     "name": "EditItemPage",
     "src": "resources/js/backend/pages/items/EditItemPage.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_useQuery-cRbcSxk9.js",
-      "_useMutation-GI42V7w8.js",
+      "_useQuery-CYSbATT8.js",
+      "_useMutation-D7bw3hMj.js",
       "_unitOptions-CQlpc71q.js",
-      "_itemApi-Dp3IlLB3.js",
+      "_itemApi-mYQC2F6n.js",
       "resources/js/backend/pages/items/CreateItemPage.jsx",
       "_currencyOptions-Cwe8wXPV.js"
     ]
   },
   "resources/js/backend/pages/items/ItemsPage.jsx": {
-    "file": "assets/ItemsPage-Bk56QYzu.js",
+    "file": "assets/ItemsPage-DPACXTwS.js",
     "name": "ItemsPage",
     "src": "resources/js/backend/pages/items/ItemsPage.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_useQuery-cRbcSxk9.js",
-      "_useMutation-GI42V7w8.js",
+      "_useQuery-CYSbATT8.js",
+      "_useMutation-D7bw3hMj.js",
       "_numberFormat-DvMkCwDd.js",
-      "_itemApi-Dp3IlLB3.js",
-      "_search-CtRdncpU.js",
-      "_rotate-ccw-DnWJNPH9.js",
-      "_eye-70mcP1Iq.js",
-      "_pen-line-Cv2fa3BP.js",
-      "_trash-2-BYrMi0d4.js"
+      "_itemApi-mYQC2F6n.js",
+      "_search-DrfUEdmb.js",
+      "_rotate-ccw-BTikqFcm.js",
+      "_eye-Dr07apgJ.js",
+      "_pen-line-VJIrAMTm.js",
+      "_trash-2-DWpfpSR3.js"
     ]
   },
   "resources/js/backend/pages/items/ShowItemPage.jsx": {
-    "file": "assets/ShowItemPage-WJj8L-0s.js",
+    "file": "assets/ShowItemPage-B3uwjHPW.js",
     "name": "ShowItemPage",
     "src": "resources/js/backend/pages/items/ShowItemPage.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_useQuery-cRbcSxk9.js",
+      "_useQuery-CYSbATT8.js",
       "_numberFormat-DvMkCwDd.js",
-      "_CompactDetails-Dyb_q7x8.js",
-      "_itemApi-Dp3IlLB3.js"
+      "_CompactDetails-Bo0EX4jU.js",
+      "_itemApi-mYQC2F6n.js"
     ]
   },
   "resources/js/backend/pages/order/orderCreate/OrderCreatePage.jsx": {
-    "file": "assets/OrderCreatePage-DtFQMglJ.js",
+    "file": "assets/OrderCreatePage-CYuyEN8Z.js",
     "name": "OrderCreatePage",
     "src": "resources/js/backend/pages/order/orderCreate/OrderCreatePage.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_useQuery-cRbcSxk9.js",
-      "_useMutation-GI42V7w8.js",
-      "_customerApi-DejvER4g.js",
-      "_orderApi-D75JVvXm.js",
+      "_useQuery-CYSbATT8.js",
+      "_useMutation-D7bw3hMj.js",
+      "_customerApi-2YI90qKB.js",
+      "_orderApi-DlLxnXyi.js",
       "resources/js/backend/pages/order/orderCreate/_components/CustomerSection.jsx",
       "resources/js/backend/pages/order/orderCreate/_components/OrderCreateHeader.jsx",
       "resources/js/backend/pages/order/orderCreate/_components/OrderSection.jsx",
       "_orderCreateFormUtils-D7VgzUwc.js",
-      "_react-CQ-d4S13.js",
+      "_react-CtkXafpR.js",
       "resources/js/backend/pages/order/orderCreate/_components/CustomerFields.jsx",
       "_currencyOptions-Cwe8wXPV.js",
       "_paymentTypeOptions-D_rSIru0.js",
-      "_RichTextViewer-B4myfMIm.js",
+      "_RichTextViewer-CH_wi2ID.js",
       "resources/js/backend/pages/order/orderCreate/_components/OrderFields.jsx",
       "_unitOptions-CQlpc71q.js",
-      "_itemApi-Dp3IlLB3.js",
+      "_itemApi-mYQC2F6n.js",
       "_numberFormat-DvMkCwDd.js",
-      "_plus-DkXlr1Jd.js",
-      "_trash-2-BYrMi0d4.js"
+      "_plus-zNV_ZV9c.js",
+      "_trash-2-DWpfpSR3.js"
     ]
   },
   "resources/js/backend/pages/order/orderCreate/_components/CustomerFields.jsx": {
-    "file": "assets/CustomerFields-D0zjGV7A.js",
+    "file": "assets/CustomerFields-UuszF8ao.js",
     "name": "CustomerFields",
     "src": "resources/js/backend/pages/order/orderCreate/_components/CustomerFields.jsx",
     "isDynamicEntry": true,
@@ -781,11 +781,11 @@
       "resources/js/app.jsx",
       "_currencyOptions-Cwe8wXPV.js",
       "_paymentTypeOptions-D_rSIru0.js",
-      "_RichTextViewer-B4myfMIm.js"
+      "_RichTextViewer-CH_wi2ID.js"
     ]
   },
   "resources/js/backend/pages/order/orderCreate/_components/CustomerSection.jsx": {
-    "file": "assets/CustomerSection-CvHpS_c9.js",
+    "file": "assets/CustomerSection-B2caEZHI.js",
     "name": "CustomerSection",
     "src": "resources/js/backend/pages/order/orderCreate/_components/CustomerSection.jsx",
     "isDynamicEntry": true,
@@ -794,11 +794,11 @@
       "resources/js/backend/pages/order/orderCreate/_components/CustomerFields.jsx",
       "_currencyOptions-Cwe8wXPV.js",
       "_paymentTypeOptions-D_rSIru0.js",
-      "_RichTextViewer-B4myfMIm.js"
+      "_RichTextViewer-CH_wi2ID.js"
     ]
   },
   "resources/js/backend/pages/order/orderCreate/_components/OrderCreateHeader.jsx": {
-    "file": "assets/OrderCreateHeader-Bc8RtUm2.js",
+    "file": "assets/OrderCreateHeader-D3G1BcyU.js",
     "name": "OrderCreateHeader",
     "src": "resources/js/backend/pages/order/orderCreate/_components/OrderCreateHeader.jsx",
     "isDynamicEntry": true,
@@ -807,114 +807,114 @@
     ]
   },
   "resources/js/backend/pages/order/orderCreate/_components/OrderFields.jsx": {
-    "file": "assets/OrderFields-F4ezZtCt.js",
+    "file": "assets/OrderFields-BKtepeXq.js",
     "name": "OrderFields",
     "src": "resources/js/backend/pages/order/orderCreate/_components/OrderFields.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_useQuery-cRbcSxk9.js",
+      "_useQuery-CYSbATT8.js",
       "_currencyOptions-Cwe8wXPV.js",
       "_unitOptions-CQlpc71q.js",
-      "_itemApi-Dp3IlLB3.js",
+      "_itemApi-mYQC2F6n.js",
       "_numberFormat-DvMkCwDd.js",
-      "_plus-DkXlr1Jd.js",
-      "_trash-2-BYrMi0d4.js"
+      "_plus-zNV_ZV9c.js",
+      "_trash-2-DWpfpSR3.js"
     ]
   },
   "resources/js/backend/pages/order/orderCreate/_components/OrderSection.jsx": {
-    "file": "assets/OrderSection-C99DWNMX.js",
+    "file": "assets/OrderSection-CmDfgP36.js",
     "name": "OrderSection",
     "src": "resources/js/backend/pages/order/orderCreate/_components/OrderSection.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
       "resources/js/backend/pages/order/orderCreate/_components/OrderFields.jsx",
-      "_useQuery-cRbcSxk9.js",
+      "_useQuery-CYSbATT8.js",
       "_currencyOptions-Cwe8wXPV.js",
       "_unitOptions-CQlpc71q.js",
-      "_itemApi-Dp3IlLB3.js",
+      "_itemApi-mYQC2F6n.js",
       "_numberFormat-DvMkCwDd.js",
-      "_plus-DkXlr1Jd.js",
-      "_trash-2-BYrMi0d4.js"
+      "_plus-zNV_ZV9c.js",
+      "_trash-2-DWpfpSR3.js"
     ]
   },
   "resources/js/backend/pages/order/orderEdit/OrderEditPage.jsx": {
-    "file": "assets/OrderEditPage-C4PHYqX2.js",
+    "file": "assets/OrderEditPage-CvWgsY94.js",
     "name": "OrderEditPage",
     "src": "resources/js/backend/pages/order/orderEdit/OrderEditPage.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_useQuery-cRbcSxk9.js",
-      "_useMutation-GI42V7w8.js",
+      "_useQuery-CYSbATT8.js",
+      "_useMutation-D7bw3hMj.js",
       "_unitOptions-CQlpc71q.js",
       "_numberFormat-DvMkCwDd.js",
-      "_customerApi-DejvER4g.js",
-      "_orderApi-D75JVvXm.js",
+      "_customerApi-2YI90qKB.js",
+      "_orderApi-DlLxnXyi.js",
       "resources/js/backend/pages/order/orderCreate/_components/CustomerSection.jsx",
       "resources/js/backend/pages/order/orderCreate/_components/OrderSection.jsx",
       "_orderCreateFormUtils-D7VgzUwc.js",
       "resources/js/backend/pages/order/orderCreate/_components/CustomerFields.jsx",
       "_currencyOptions-Cwe8wXPV.js",
       "_paymentTypeOptions-D_rSIru0.js",
-      "_RichTextViewer-B4myfMIm.js",
+      "_RichTextViewer-CH_wi2ID.js",
       "resources/js/backend/pages/order/orderCreate/_components/OrderFields.jsx",
-      "_itemApi-Dp3IlLB3.js",
-      "_plus-DkXlr1Jd.js",
-      "_trash-2-BYrMi0d4.js"
+      "_itemApi-mYQC2F6n.js",
+      "_plus-zNV_ZV9c.js",
+      "_trash-2-DWpfpSR3.js"
     ]
   },
   "resources/js/backend/pages/order/orderIndex/OrderIndexPage.jsx": {
-    "file": "assets/OrderIndexPage-CPjijoEe.js",
+    "file": "assets/OrderIndexPage-Qo7Cgiku.js",
     "name": "OrderIndexPage",
     "src": "resources/js/backend/pages/order/orderIndex/OrderIndexPage.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_useQuery-cRbcSxk9.js",
-      "_useMutation-GI42V7w8.js",
-      "_orderApi-D75JVvXm.js",
+      "_useQuery-CYSbATT8.js",
+      "_useMutation-D7bw3hMj.js",
+      "_orderApi-DlLxnXyi.js",
       "resources/js/backend/pages/order/orderIndex/_components/OrderFilters.jsx",
       "resources/js/backend/pages/order/orderIndex/_components/OrderIndexHeader.jsx",
       "resources/js/backend/pages/order/orderIndex/_components/OrdersPagination.jsx",
       "resources/js/backend/pages/order/orderIndex/_components/OrdersTable.jsx",
-      "_react-CQ-d4S13.js",
+      "_react-CtkXafpR.js",
       "_orderIndexFormatters-DzziMKzw.js",
       "_numberFormat-DvMkCwDd.js",
-      "_search-CtRdncpU.js",
-      "_rotate-ccw-DnWJNPH9.js",
-      "_plus-DkXlr1Jd.js",
-      "_eye-70mcP1Iq.js",
-      "_pen-line-Cv2fa3BP.js",
-      "_trash-2-BYrMi0d4.js"
+      "_search-DrfUEdmb.js",
+      "_rotate-ccw-BTikqFcm.js",
+      "_plus-zNV_ZV9c.js",
+      "_eye-Dr07apgJ.js",
+      "_pen-line-VJIrAMTm.js",
+      "_trash-2-DWpfpSR3.js"
     ]
   },
   "resources/js/backend/pages/order/orderIndex/_components/OrderFilters.jsx": {
-    "file": "assets/OrderFilters-DSKo0XQW.js",
+    "file": "assets/OrderFilters-De3-AQgz.js",
     "name": "OrderFilters",
     "src": "resources/js/backend/pages/order/orderIndex/_components/OrderFilters.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
       "_orderIndexFormatters-DzziMKzw.js",
-      "_search-CtRdncpU.js",
-      "_rotate-ccw-DnWJNPH9.js",
+      "_search-DrfUEdmb.js",
+      "_rotate-ccw-BTikqFcm.js",
       "_numberFormat-DvMkCwDd.js"
     ]
   },
   "resources/js/backend/pages/order/orderIndex/_components/OrderIndexHeader.jsx": {
-    "file": "assets/OrderIndexHeader-CWrOmezY.js",
+    "file": "assets/OrderIndexHeader-Biq3O7uR.js",
     "name": "OrderIndexHeader",
     "src": "resources/js/backend/pages/order/orderIndex/_components/OrderIndexHeader.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_plus-DkXlr1Jd.js"
+      "_plus-zNV_ZV9c.js"
     ]
   },
   "resources/js/backend/pages/order/orderIndex/_components/OrdersPagination.jsx": {
-    "file": "assets/OrdersPagination-BkukC7Ay.js",
+    "file": "assets/OrdersPagination-DPOWVtjU.js",
     "name": "OrdersPagination",
     "src": "resources/js/backend/pages/order/orderIndex/_components/OrdersPagination.jsx",
     "isDynamicEntry": true,
@@ -923,30 +923,30 @@
     ]
   },
   "resources/js/backend/pages/order/orderIndex/_components/OrdersTable.jsx": {
-    "file": "assets/OrdersTable-BtiWamTk.js",
+    "file": "assets/OrdersTable-D3MWv30p.js",
     "name": "OrdersTable",
     "src": "resources/js/backend/pages/order/orderIndex/_components/OrdersTable.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
       "_orderIndexFormatters-DzziMKzw.js",
-      "_eye-70mcP1Iq.js",
-      "_pen-line-Cv2fa3BP.js",
-      "_trash-2-BYrMi0d4.js",
+      "_eye-Dr07apgJ.js",
+      "_pen-line-VJIrAMTm.js",
+      "_trash-2-DWpfpSR3.js",
       "_numberFormat-DvMkCwDd.js"
     ]
   },
   "resources/js/backend/pages/order/orderShow/OrderShowPage.jsx": {
-    "file": "assets/OrderShowPage-pAHaZf_2.js",
+    "file": "assets/OrderShowPage-DbAWuWy9.js",
     "name": "OrderShowPage",
     "src": "resources/js/backend/pages/order/orderShow/OrderShowPage.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_useQuery-cRbcSxk9.js",
-      "_orderApi-D75JVvXm.js",
+      "_useQuery-CYSbATT8.js",
+      "_orderApi-DlLxnXyi.js",
       "resources/js/backend/pages/order/orderShow/_components/CustomerDetailsSection.jsx",
-      "_useOrderShowStore-CXx0XMDU.js",
+      "_useOrderShowStore-Ccctsf_5.js",
       "resources/js/backend/pages/order/orderShow/_components/SectionCard.jsx",
       "resources/js/backend/pages/order/orderShow/_components/OrderDetailsSection.jsx",
       "resources/js/backend/pages/order/orderShow/_components/OrderItemsSection.jsx",
@@ -957,139 +957,139 @@
       "_numberFormat-DvMkCwDd.js",
       "resources/js/backend/pages/order/orderShow/_components/DetailRow.jsx",
       "resources/js/backend/pages/order/orderShow/_components/SectionTitle.jsx",
-      "_react-CQ-d4S13.js",
-      "_useSectionPagination-CqWyMZbQ.js",
+      "_react-CtkXafpR.js",
+      "_useSectionPagination-DmNw425Y.js",
       "resources/js/backend/pages/order/orderShow/_components/AddOrderItemModal.jsx",
-      "_useMutation-GI42V7w8.js",
-      "_orderItemApi-D7gMXZP0.js",
+      "_useMutation-D7bw3hMj.js",
+      "_orderItemApi-DigXsMhq.js",
       "_currencyOptions-Cwe8wXPV.js",
       "_unitOptions-CQlpc71q.js",
       "resources/js/backend/pages/order/orderShow/_components/OrderItemDetailsModal.jsx",
-      "_pen-line-Cv2fa3BP.js",
-      "_plus-DkXlr1Jd.js",
-      "_trash-2-BYrMi0d4.js",
-      "_triangle-alert-CAATWedx.js",
+      "_pen-line-VJIrAMTm.js",
+      "_plus-zNV_ZV9c.js",
+      "_trash-2-DWpfpSR3.js",
+      "_triangle-alert-BbmMI-_R.js",
       "resources/js/backend/pages/order/orderShow/_components/SectionPagination.jsx",
-      "_eye-70mcP1Iq.js",
+      "_eye-Dr07apgJ.js",
       "resources/js/backend/pages/order/orderShow/_components/SummaryCard.jsx"
     ]
   },
   "resources/js/backend/pages/order/orderShow/_components/AddDeliveryChallanModal.jsx": {
-    "file": "assets/AddDeliveryChallanModal-CTCbOlJt.js",
+    "file": "assets/AddDeliveryChallanModal-DnjYbvCW.js",
     "name": "AddDeliveryChallanModal",
     "src": "resources/js/backend/pages/order/orderShow/_components/AddDeliveryChallanModal.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_useQuery-cRbcSxk9.js",
-      "_useMutation-GI42V7w8.js",
+      "_useQuery-CYSbATT8.js",
+      "_useMutation-D7bw3hMj.js",
       "_unitOptions-CQlpc71q.js",
-      "_deliveryChallanApi-D4P-bFZ2.js",
+      "_deliveryChallanApi-BJNloVKj.js",
       "resources/js/backend/pages/deliveryChallan/CreateDeliveryChallanPage.jsx",
       "resources/js/backend/pages/deliveryChallan/VariantAllocationEditor.jsx",
-      "_orderApi-D75JVvXm.js",
-      "_customerApi-DejvER4g.js",
-      "_proformaInvoiceApi-Dnk8eJh4.js",
+      "_orderApi-DlLxnXyi.js",
+      "_customerApi-2YI90qKB.js",
+      "_proformaInvoiceApi-DMwXykdW.js",
       "_numberFormat-DvMkCwDd.js"
     ]
   },
   "resources/js/backend/pages/order/orderShow/_components/AddInvoiceModal.jsx": {
-    "file": "assets/AddInvoiceModal-CIwkVblJ.js",
+    "file": "assets/AddInvoiceModal-CifNRnOU.js",
     "name": "AddInvoiceModal",
     "src": "resources/js/backend/pages/order/orderShow/_components/AddInvoiceModal.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_useMutation-GI42V7w8.js",
+      "_useMutation-D7bw3hMj.js",
       "_paymentTypeOptions-D_rSIru0.js",
-      "_invoiceApi-DRfuajoL.js",
+      "_invoiceApi-Dz0IKPC8.js",
       "resources/js/backend/pages/invoice/CreateInvoicePage.jsx",
-      "_useQuery-cRbcSxk9.js",
-      "_customerApi-DejvER4g.js",
-      "_proformaInvoiceApi-Dnk8eJh4.js"
+      "_useQuery-CYSbATT8.js",
+      "_customerApi-2YI90qKB.js",
+      "_proformaInvoiceApi-DMwXykdW.js"
     ]
   },
   "resources/js/backend/pages/order/orderShow/_components/AddOrderItemModal.jsx": {
-    "file": "assets/AddOrderItemModal-C9Bj_rCS.js",
+    "file": "assets/AddOrderItemModal-BOdkRcmb.js",
     "name": "AddOrderItemModal",
     "src": "resources/js/backend/pages/order/orderShow/_components/AddOrderItemModal.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_useMutation-GI42V7w8.js",
-      "_orderItemApi-D7gMXZP0.js",
+      "_useMutation-D7bw3hMj.js",
+      "_orderItemApi-DigXsMhq.js",
       "_currencyOptions-Cwe8wXPV.js",
       "_unitOptions-CQlpc71q.js",
       "_numberFormat-DvMkCwDd.js"
     ]
   },
   "resources/js/backend/pages/order/orderShow/_components/AddPaymentModal.jsx": {
-    "file": "assets/AddPaymentModal-BH8v_h9r.js",
+    "file": "assets/AddPaymentModal-C7CZqO3f.js",
     "name": "AddPaymentModal",
     "src": "resources/js/backend/pages/order/orderShow/_components/AddPaymentModal.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_useMutation-GI42V7w8.js",
-      "_paymentApi-BRcs0E_D.js",
+      "_useMutation-D7bw3hMj.js",
+      "_paymentApi-DGeFHy68.js",
       "_orderShowFormatters-ogidEhQM.js",
       "_numberFormat-DvMkCwDd.js"
     ]
   },
   "resources/js/backend/pages/order/orderShow/_components/AddProformaInvoiceModal.jsx": {
-    "file": "assets/AddProformaInvoiceModal-CWjmm4Sr.js",
+    "file": "assets/AddProformaInvoiceModal-BwdMfMB3.js",
     "name": "AddProformaInvoiceModal",
     "src": "resources/js/backend/pages/order/orderShow/_components/AddProformaInvoiceModal.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_useMutation-GI42V7w8.js",
+      "_useMutation-D7bw3hMj.js",
       "_currencyOptions-Cwe8wXPV.js",
       "_paymentTypeOptions-D_rSIru0.js",
-      "_proformaInvoiceApi-Dnk8eJh4.js",
+      "_proformaInvoiceApi-DMwXykdW.js",
       "resources/js/backend/pages/proformaInvoices/CreateProformaInvoicePage.jsx",
       "_numberFormat-DvMkCwDd.js",
       "_proformaInvoiceAmount-BMulY79T.js",
-      "_useQuery-cRbcSxk9.js",
-      "_RichTextViewer-B4myfMIm.js",
+      "_useQuery-CYSbATT8.js",
+      "_RichTextViewer-CH_wi2ID.js",
       "_proformaInvoiceWeight-CZWr_QCx.js",
-      "_orderApi-D75JVvXm.js"
+      "_orderApi-DlLxnXyi.js"
     ]
   },
   "resources/js/backend/pages/order/orderShow/_components/AddRawMaterialModal.jsx": {
-    "file": "assets/AddRawMaterialModal-tfhXOV5q.js",
+    "file": "assets/AddRawMaterialModal-MaZL6n2K.js",
     "name": "AddRawMaterialModal",
     "src": "resources/js/backend/pages/order/orderShow/_components/AddRawMaterialModal.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_useMutation-GI42V7w8.js",
-      "_rawMaterialApi-CerkhclZ.js"
+      "_useMutation-D7bw3hMj.js",
+      "_rawMaterialApi-Bn_mYn5s.js"
     ]
   },
   "resources/js/backend/pages/order/orderShow/_components/AddRawMaterialPurchaseModal/AddRawMaterialPurchaseModal.jsx": {
-    "file": "assets/AddRawMaterialPurchaseModal-DjRoWo_f.js",
+    "file": "assets/AddRawMaterialPurchaseModal-B8TkN6Wi.js",
     "name": "AddRawMaterialPurchaseModal",
     "src": "resources/js/backend/pages/order/orderShow/_components/AddRawMaterialPurchaseModal/AddRawMaterialPurchaseModal.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_useQuery-cRbcSxk9.js",
-      "_useMutation-GI42V7w8.js",
-      "_rawMaterialApi-CerkhclZ.js",
+      "_useQuery-CYSbATT8.js",
+      "_useMutation-D7bw3hMj.js",
+      "_rawMaterialApi-Bn_mYn5s.js",
       "_rawMaterialQuickActionUtils-BJ-bTkVL.js",
       "resources/js/backend/pages/order/orderShow/_components/AddRawMaterialPurchaseModal/PurchaseFields.jsx",
       "resources/js/backend/pages/order/orderShow/_components/AddRawMaterialPurchaseModal/RawMaterialItemsFields.jsx",
       "resources/js/backend/pages/order/orderShow/_components/AddRawMaterialPurchaseModal/SupplierFields.jsx",
-      "_useOrderShowStore-CXx0XMDU.js",
+      "_useOrderShowStore-Ccctsf_5.js",
       "_unitOptions-CQlpc71q.js",
-      "_plus-DkXlr1Jd.js",
-      "_trash-2-BYrMi0d4.js",
-      "_react-CQ-d4S13.js"
+      "_plus-zNV_ZV9c.js",
+      "_trash-2-DWpfpSR3.js",
+      "_react-CtkXafpR.js"
     ]
   },
   "resources/js/backend/pages/order/orderShow/_components/AddRawMaterialPurchaseModal/PurchaseFields.jsx": {
-    "file": "assets/PurchaseFields-BkvmPFzw.js",
+    "file": "assets/PurchaseFields-DOf83hhq.js",
     "name": "PurchaseFields",
     "src": "resources/js/backend/pages/order/orderShow/_components/AddRawMaterialPurchaseModal/PurchaseFields.jsx",
     "isDynamicEntry": true,
@@ -1098,19 +1098,19 @@
     ]
   },
   "resources/js/backend/pages/order/orderShow/_components/AddRawMaterialPurchaseModal/RawMaterialItemsFields.jsx": {
-    "file": "assets/RawMaterialItemsFields-C0mnCB_4.js",
+    "file": "assets/RawMaterialItemsFields-CMllLgEw.js",
     "name": "RawMaterialItemsFields",
     "src": "resources/js/backend/pages/order/orderShow/_components/AddRawMaterialPurchaseModal/RawMaterialItemsFields.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
       "_unitOptions-CQlpc71q.js",
-      "_plus-DkXlr1Jd.js",
-      "_trash-2-BYrMi0d4.js"
+      "_plus-zNV_ZV9c.js",
+      "_trash-2-DWpfpSR3.js"
     ]
   },
   "resources/js/backend/pages/order/orderShow/_components/AddRawMaterialPurchaseModal/SupplierFields.jsx": {
-    "file": "assets/SupplierFields-rApHhpPR.js",
+    "file": "assets/SupplierFields-vZgDRfgb.js",
     "name": "SupplierFields",
     "src": "resources/js/backend/pages/order/orderShow/_components/AddRawMaterialPurchaseModal/SupplierFields.jsx",
     "isDynamicEntry": true,
@@ -1119,88 +1119,88 @@
     ]
   },
   "resources/js/backend/pages/order/orderShow/_components/AddSupplierModal.jsx": {
-    "file": "assets/AddSupplierModal-DLe4WDe8.js",
+    "file": "assets/AddSupplierModal-BUIqQvl_.js",
     "name": "AddSupplierModal",
     "src": "resources/js/backend/pages/order/orderShow/_components/AddSupplierModal.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_useMutation-GI42V7w8.js",
-      "_rawMaterialApi-CerkhclZ.js",
+      "_useMutation-D7bw3hMj.js",
+      "_rawMaterialApi-Bn_mYn5s.js",
       "_rawMaterialQuickActionUtils-BJ-bTkVL.js"
     ]
   },
   "resources/js/backend/pages/order/orderShow/_components/CustomerDetailsSection.jsx": {
-    "file": "assets/CustomerDetailsSection-C-6he2GC.js",
+    "file": "assets/CustomerDetailsSection-Dt8upy_Q.js",
     "name": "CustomerDetailsSection",
     "src": "resources/js/backend/pages/order/orderShow/_components/CustomerDetailsSection.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_useOrderShowStore-CXx0XMDU.js",
+      "_useOrderShowStore-Ccctsf_5.js",
       "_orderShowFormatters-ogidEhQM.js",
       "resources/js/backend/pages/order/orderShow/_components/DetailRow.jsx",
       "resources/js/backend/pages/order/orderShow/_components/SectionTitle.jsx",
-      "_react-CQ-d4S13.js",
+      "_react-CtkXafpR.js",
       "_numberFormat-DvMkCwDd.js"
     ]
   },
   "resources/js/backend/pages/order/orderShow/_components/DeliveryChallanDetailsModal.jsx": {
-    "file": "assets/DeliveryChallanDetailsModal-BZ0rqyRN.js",
+    "file": "assets/DeliveryChallanDetailsModal-DJVIe2PV.js",
     "name": "DeliveryChallanDetailsModal",
     "src": "resources/js/backend/pages/order/orderShow/_components/DeliveryChallanDetailsModal.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_useQuery-cRbcSxk9.js",
-      "_useMutation-GI42V7w8.js",
+      "_useQuery-CYSbATT8.js",
+      "_useMutation-D7bw3hMj.js",
       "_unitOptions-CQlpc71q.js",
-      "_deliveryChallanApi-D4P-bFZ2.js",
+      "_deliveryChallanApi-BJNloVKj.js",
       "resources/js/backend/pages/deliveryChallan/CreateDeliveryChallanPage.jsx",
       "resources/js/backend/pages/deliveryChallan/VariantAllocationEditor.jsx",
       "_orderShowFormatters-ogidEhQM.js",
-      "_orderApi-D75JVvXm.js",
-      "_pen-line-Cv2fa3BP.js",
-      "_triangle-alert-CAATWedx.js",
-      "_customerApi-DejvER4g.js",
-      "_proformaInvoiceApi-Dnk8eJh4.js",
+      "_orderApi-DlLxnXyi.js",
+      "_pen-line-VJIrAMTm.js",
+      "_triangle-alert-BbmMI-_R.js",
+      "_customerApi-2YI90qKB.js",
+      "_proformaInvoiceApi-DMwXykdW.js",
       "_numberFormat-DvMkCwDd.js"
     ]
   },
   "resources/js/backend/pages/order/orderShow/_components/DeliveryChallansSection.jsx": {
-    "file": "assets/DeliveryChallansSection-CxGFgol6.js",
+    "file": "assets/DeliveryChallansSection-p2iYjiRB.js",
     "name": "DeliveryChallansSection",
     "src": "resources/js/backend/pages/order/orderShow/_components/DeliveryChallansSection.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
       "_orderShowFormatters-ogidEhQM.js",
-      "_useSectionPagination-CqWyMZbQ.js",
-      "_useOrderShowStore-CXx0XMDU.js",
+      "_useSectionPagination-DmNw425Y.js",
+      "_useOrderShowStore-Ccctsf_5.js",
       "resources/js/backend/pages/order/orderShow/_components/AddDeliveryChallanModal.jsx",
       "resources/js/backend/pages/order/orderShow/_components/DeliveryChallanDetailsModal.jsx",
       "resources/js/backend/pages/order/orderShow/_components/SectionCard.jsx",
       "resources/js/backend/pages/order/orderShow/_components/SectionPagination.jsx",
       "resources/js/backend/pages/order/orderShow/_components/SectionTitle.jsx",
       "resources/js/backend/pages/order/orderShow/_components/SimpleList.jsx",
-      "_eye-70mcP1Iq.js",
+      "_eye-Dr07apgJ.js",
       "_numberFormat-DvMkCwDd.js",
-      "_react-CQ-d4S13.js",
-      "_useQuery-cRbcSxk9.js",
-      "_useMutation-GI42V7w8.js",
+      "_react-CtkXafpR.js",
+      "_useQuery-CYSbATT8.js",
+      "_useMutation-D7bw3hMj.js",
       "_unitOptions-CQlpc71q.js",
-      "_deliveryChallanApi-D4P-bFZ2.js",
+      "_deliveryChallanApi-BJNloVKj.js",
       "resources/js/backend/pages/deliveryChallan/CreateDeliveryChallanPage.jsx",
-      "_customerApi-DejvER4g.js",
-      "_orderApi-D75JVvXm.js",
-      "_proformaInvoiceApi-Dnk8eJh4.js",
+      "_customerApi-2YI90qKB.js",
+      "_orderApi-DlLxnXyi.js",
+      "_proformaInvoiceApi-DMwXykdW.js",
       "resources/js/backend/pages/deliveryChallan/VariantAllocationEditor.jsx",
-      "_pen-line-Cv2fa3BP.js",
-      "_triangle-alert-CAATWedx.js"
+      "_pen-line-VJIrAMTm.js",
+      "_triangle-alert-BbmMI-_R.js"
     ]
   },
   "resources/js/backend/pages/order/orderShow/_components/DetailRow.jsx": {
-    "file": "assets/DetailRow-DvPOKdnv.js",
+    "file": "assets/DetailRow-BseIFQ3B.js",
     "name": "DetailRow",
     "src": "resources/js/backend/pages/order/orderShow/_components/DetailRow.jsx",
     "isDynamicEntry": true,
@@ -1209,7 +1209,7 @@
     ]
   },
   "resources/js/backend/pages/order/orderShow/_components/FulfillmentSections.jsx": {
-    "file": "assets/FulfillmentSections-CHdOiPME.js",
+    "file": "assets/FulfillmentSections-Dpy3B-rK.js",
     "name": "FulfillmentSections",
     "src": "resources/js/backend/pages/order/orderShow/_components/FulfillmentSections.jsx",
     "isDynamicEntry": true,
@@ -1219,61 +1219,61 @@
       "resources/js/backend/pages/order/orderShow/_components/PaymentsSection.jsx",
       "_orderShowFormatters-ogidEhQM.js",
       "_numberFormat-DvMkCwDd.js",
-      "_useSectionPagination-CqWyMZbQ.js",
-      "_useOrderShowStore-CXx0XMDU.js",
-      "_react-CQ-d4S13.js",
+      "_useSectionPagination-DmNw425Y.js",
+      "_useOrderShowStore-Ccctsf_5.js",
+      "_react-CtkXafpR.js",
       "resources/js/backend/pages/order/orderShow/_components/AddDeliveryChallanModal.jsx",
-      "_useQuery-cRbcSxk9.js",
-      "_useMutation-GI42V7w8.js",
+      "_useQuery-CYSbATT8.js",
+      "_useMutation-D7bw3hMj.js",
       "_unitOptions-CQlpc71q.js",
-      "_deliveryChallanApi-D4P-bFZ2.js",
+      "_deliveryChallanApi-BJNloVKj.js",
       "resources/js/backend/pages/deliveryChallan/CreateDeliveryChallanPage.jsx",
-      "_customerApi-DejvER4g.js",
-      "_orderApi-D75JVvXm.js",
-      "_proformaInvoiceApi-Dnk8eJh4.js",
+      "_customerApi-2YI90qKB.js",
+      "_orderApi-DlLxnXyi.js",
+      "_proformaInvoiceApi-DMwXykdW.js",
       "resources/js/backend/pages/deliveryChallan/VariantAllocationEditor.jsx",
       "resources/js/backend/pages/order/orderShow/_components/DeliveryChallanDetailsModal.jsx",
-      "_pen-line-Cv2fa3BP.js",
-      "_triangle-alert-CAATWedx.js",
+      "_pen-line-VJIrAMTm.js",
+      "_triangle-alert-BbmMI-_R.js",
       "resources/js/backend/pages/order/orderShow/_components/SectionCard.jsx",
       "resources/js/backend/pages/order/orderShow/_components/SectionPagination.jsx",
       "resources/js/backend/pages/order/orderShow/_components/SectionTitle.jsx",
       "resources/js/backend/pages/order/orderShow/_components/SimpleList.jsx",
-      "_eye-70mcP1Iq.js",
+      "_eye-Dr07apgJ.js",
       "resources/js/backend/pages/order/orderShow/_components/AddPaymentModal.jsx",
-      "_paymentApi-BRcs0E_D.js"
+      "_paymentApi-DGeFHy68.js"
     ]
   },
   "resources/js/backend/pages/order/orderShow/_components/InvoiceDetailsModal.jsx": {
-    "file": "assets/InvoiceDetailsModal-DabKukhp.js",
+    "file": "assets/InvoiceDetailsModal-T0ncFk7t.js",
     "name": "InvoiceDetailsModal",
     "src": "resources/js/backend/pages/order/orderShow/_components/InvoiceDetailsModal.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_useMutation-GI42V7w8.js",
+      "_useMutation-D7bw3hMj.js",
       "_paymentTypeOptions-D_rSIru0.js",
-      "_invoiceApi-DRfuajoL.js",
+      "_invoiceApi-Dz0IKPC8.js",
       "resources/js/backend/pages/invoice/CreateInvoicePage.jsx",
       "_orderShowFormatters-ogidEhQM.js",
-      "_pen-line-Cv2fa3BP.js",
-      "_triangle-alert-CAATWedx.js",
-      "_useQuery-cRbcSxk9.js",
-      "_customerApi-DejvER4g.js",
-      "_proformaInvoiceApi-Dnk8eJh4.js",
+      "_pen-line-VJIrAMTm.js",
+      "_triangle-alert-BbmMI-_R.js",
+      "_useQuery-CYSbATT8.js",
+      "_customerApi-2YI90qKB.js",
+      "_proformaInvoiceApi-DMwXykdW.js",
       "_numberFormat-DvMkCwDd.js"
     ]
   },
   "resources/js/backend/pages/order/orderShow/_components/InvoiceSections.jsx": {
-    "file": "assets/InvoiceSections-Db6TFTVM.js",
+    "file": "assets/InvoiceSections-7flcksO-.js",
     "name": "InvoiceSections",
     "src": "resources/js/backend/pages/order/orderShow/_components/InvoiceSections.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
       "_orderShowFormatters-ogidEhQM.js",
-      "_useSectionPagination-CqWyMZbQ.js",
-      "_useOrderShowStore-CXx0XMDU.js",
+      "_useSectionPagination-DmNw425Y.js",
+      "_useOrderShowStore-Ccctsf_5.js",
       "resources/js/backend/pages/order/orderShow/_components/AddInvoiceModal.jsx",
       "resources/js/backend/pages/order/orderShow/_components/AddProformaInvoiceModal.jsx",
       "resources/js/backend/pages/order/orderShow/_components/DetailRow.jsx",
@@ -1282,194 +1282,194 @@
       "resources/js/backend/pages/order/orderShow/_components/SectionCard.jsx",
       "resources/js/backend/pages/order/orderShow/_components/SectionPagination.jsx",
       "resources/js/backend/pages/order/orderShow/_components/SectionTitle.jsx",
-      "_eye-70mcP1Iq.js",
+      "_eye-Dr07apgJ.js",
       "_numberFormat-DvMkCwDd.js",
-      "_react-CQ-d4S13.js",
-      "_useMutation-GI42V7w8.js",
+      "_react-CtkXafpR.js",
+      "_useMutation-D7bw3hMj.js",
       "_paymentTypeOptions-D_rSIru0.js",
-      "_invoiceApi-DRfuajoL.js",
+      "_invoiceApi-Dz0IKPC8.js",
       "resources/js/backend/pages/invoice/CreateInvoicePage.jsx",
-      "_useQuery-cRbcSxk9.js",
-      "_customerApi-DejvER4g.js",
-      "_proformaInvoiceApi-Dnk8eJh4.js",
+      "_useQuery-CYSbATT8.js",
+      "_customerApi-2YI90qKB.js",
+      "_proformaInvoiceApi-DMwXykdW.js",
       "_currencyOptions-Cwe8wXPV.js",
       "resources/js/backend/pages/proformaInvoices/CreateProformaInvoicePage.jsx",
-      "_RichTextViewer-B4myfMIm.js",
+      "_RichTextViewer-CH_wi2ID.js",
       "_proformaInvoiceWeight-CZWr_QCx.js",
       "_proformaInvoiceAmount-BMulY79T.js",
-      "_orderApi-D75JVvXm.js",
-      "_pen-line-Cv2fa3BP.js",
-      "_triangle-alert-CAATWedx.js"
+      "_orderApi-DlLxnXyi.js",
+      "_pen-line-VJIrAMTm.js",
+      "_triangle-alert-BbmMI-_R.js"
     ]
   },
   "resources/js/backend/pages/order/orderShow/_components/OrderDetailsSection.jsx": {
-    "file": "assets/OrderDetailsSection-C5TLp5MJ.js",
+    "file": "assets/OrderDetailsSection-Dd-Aq5Ea.js",
     "name": "OrderDetailsSection",
     "src": "resources/js/backend/pages/order/orderShow/_components/OrderDetailsSection.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
       "_orderShowFormatters-ogidEhQM.js",
-      "_useOrderShowStore-CXx0XMDU.js",
+      "_useOrderShowStore-Ccctsf_5.js",
       "resources/js/backend/pages/order/orderShow/_components/DetailRow.jsx",
       "resources/js/backend/pages/order/orderShow/_components/SectionTitle.jsx",
       "_numberFormat-DvMkCwDd.js",
-      "_react-CQ-d4S13.js"
+      "_react-CtkXafpR.js"
     ]
   },
   "resources/js/backend/pages/order/orderShow/_components/OrderItemDetailsModal.jsx": {
-    "file": "assets/OrderItemDetailsModal-DNDDHKLb.js",
+    "file": "assets/OrderItemDetailsModal-CCypSI0g.js",
     "name": "OrderItemDetailsModal",
     "src": "resources/js/backend/pages/order/orderShow/_components/OrderItemDetailsModal.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_useMutation-GI42V7w8.js",
-      "_orderItemApi-D7gMXZP0.js",
+      "_useMutation-D7bw3hMj.js",
+      "_orderItemApi-DigXsMhq.js",
       "_orderShowFormatters-ogidEhQM.js",
       "_currencyOptions-Cwe8wXPV.js",
       "_unitOptions-CQlpc71q.js",
       "_numberFormat-DvMkCwDd.js",
-      "_pen-line-Cv2fa3BP.js",
-      "_plus-DkXlr1Jd.js",
-      "_trash-2-BYrMi0d4.js",
-      "_triangle-alert-CAATWedx.js"
+      "_pen-line-VJIrAMTm.js",
+      "_plus-zNV_ZV9c.js",
+      "_trash-2-DWpfpSR3.js",
+      "_triangle-alert-BbmMI-_R.js"
     ]
   },
   "resources/js/backend/pages/order/orderShow/_components/OrderItemsSection.jsx": {
-    "file": "assets/OrderItemsSection-D3ezVEEm.js",
+    "file": "assets/OrderItemsSection-CsaQ8ghq.js",
     "name": "OrderItemsSection",
     "src": "resources/js/backend/pages/order/orderShow/_components/OrderItemsSection.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
       "_orderShowFormatters-ogidEhQM.js",
-      "_useSectionPagination-CqWyMZbQ.js",
-      "_useOrderShowStore-CXx0XMDU.js",
+      "_useSectionPagination-DmNw425Y.js",
+      "_useOrderShowStore-Ccctsf_5.js",
       "resources/js/backend/pages/order/orderShow/_components/AddOrderItemModal.jsx",
       "resources/js/backend/pages/order/orderShow/_components/OrderItemDetailsModal.jsx",
       "resources/js/backend/pages/order/orderShow/_components/SectionCard.jsx",
       "resources/js/backend/pages/order/orderShow/_components/SectionPagination.jsx",
       "resources/js/backend/pages/order/orderShow/_components/SectionTitle.jsx",
-      "_eye-70mcP1Iq.js",
+      "_eye-Dr07apgJ.js",
       "_numberFormat-DvMkCwDd.js",
-      "_react-CQ-d4S13.js",
-      "_useMutation-GI42V7w8.js",
-      "_orderItemApi-D7gMXZP0.js",
+      "_react-CtkXafpR.js",
+      "_useMutation-D7bw3hMj.js",
+      "_orderItemApi-DigXsMhq.js",
       "_currencyOptions-Cwe8wXPV.js",
       "_unitOptions-CQlpc71q.js",
-      "_pen-line-Cv2fa3BP.js",
-      "_plus-DkXlr1Jd.js",
-      "_trash-2-BYrMi0d4.js",
-      "_triangle-alert-CAATWedx.js"
+      "_pen-line-VJIrAMTm.js",
+      "_plus-zNV_ZV9c.js",
+      "_trash-2-DWpfpSR3.js",
+      "_triangle-alert-BbmMI-_R.js"
     ]
   },
   "resources/js/backend/pages/order/orderShow/_components/OrderItemsTable.jsx": {
-    "file": "assets/OrderItemsTable-rYxhlHA6.js",
+    "file": "assets/OrderItemsTable-C28VErgL.js",
     "name": "OrderItemsTable",
     "src": "resources/js/backend/pages/order/orderShow/_components/OrderItemsTable.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
       "_orderShowFormatters-ogidEhQM.js",
-      "_useOrderShowStore-CXx0XMDU.js",
+      "_useOrderShowStore-Ccctsf_5.js",
       "_numberFormat-DvMkCwDd.js",
-      "_react-CQ-d4S13.js"
+      "_react-CtkXafpR.js"
     ]
   },
   "resources/js/backend/pages/order/orderShow/_components/OrderShowHeader.jsx": {
-    "file": "assets/OrderShowHeader-Bfw970eL.js",
+    "file": "assets/OrderShowHeader-C1Hygpbk.js",
     "name": "OrderShowHeader",
     "src": "resources/js/backend/pages/order/orderShow/_components/OrderShowHeader.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_useOrderShowStore-CXx0XMDU.js",
-      "_pen-line-Cv2fa3BP.js",
-      "_react-CQ-d4S13.js"
+      "_useOrderShowStore-Ccctsf_5.js",
+      "_pen-line-VJIrAMTm.js",
+      "_react-CtkXafpR.js"
     ]
   },
   "resources/js/backend/pages/order/orderShow/_components/OrderSummaryCards.jsx": {
-    "file": "assets/OrderSummaryCards-JfQ8VY-W.js",
+    "file": "assets/OrderSummaryCards-Dn-tIzwo.js",
     "name": "OrderSummaryCards",
     "src": "resources/js/backend/pages/order/orderShow/_components/OrderSummaryCards.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
       "_orderShowFormatters-ogidEhQM.js",
-      "_useOrderShowStore-CXx0XMDU.js",
+      "_useOrderShowStore-Ccctsf_5.js",
       "resources/js/backend/pages/order/orderShow/_components/SummaryCard.jsx",
       "_numberFormat-DvMkCwDd.js",
-      "_react-CQ-d4S13.js"
+      "_react-CtkXafpR.js"
     ]
   },
   "resources/js/backend/pages/order/orderShow/_components/PaymentsSection.jsx": {
-    "file": "assets/PaymentsSection-UE9kOJfY.js",
+    "file": "assets/PaymentsSection-l4F_bjpb.js",
     "name": "PaymentsSection",
     "src": "resources/js/backend/pages/order/orderShow/_components/PaymentsSection.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
       "_orderShowFormatters-ogidEhQM.js",
-      "_useSectionPagination-CqWyMZbQ.js",
-      "_useOrderShowStore-CXx0XMDU.js",
+      "_useSectionPagination-DmNw425Y.js",
+      "_useOrderShowStore-Ccctsf_5.js",
       "resources/js/backend/pages/order/orderShow/_components/AddPaymentModal.jsx",
       "resources/js/backend/pages/order/orderShow/_components/SectionCard.jsx",
       "resources/js/backend/pages/order/orderShow/_components/SectionPagination.jsx",
       "resources/js/backend/pages/order/orderShow/_components/SectionTitle.jsx",
       "resources/js/backend/pages/order/orderShow/_components/SimpleList.jsx",
       "_numberFormat-DvMkCwDd.js",
-      "_react-CQ-d4S13.js",
-      "_useMutation-GI42V7w8.js",
-      "_paymentApi-BRcs0E_D.js"
+      "_react-CtkXafpR.js",
+      "_useMutation-D7bw3hMj.js",
+      "_paymentApi-DGeFHy68.js"
     ]
   },
   "resources/js/backend/pages/order/orderShow/_components/ProformaInvoiceDetailsModal.jsx": {
-    "file": "assets/ProformaInvoiceDetailsModal-44IhGQrE.js",
+    "file": "assets/ProformaInvoiceDetailsModal-Bqc5Dy85.js",
     "name": "ProformaInvoiceDetailsModal",
     "src": "resources/js/backend/pages/order/orderShow/_components/ProformaInvoiceDetailsModal.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_useMutation-GI42V7w8.js",
+      "_useMutation-D7bw3hMj.js",
       "_currencyOptions-Cwe8wXPV.js",
       "_paymentTypeOptions-D_rSIru0.js",
-      "_proformaInvoiceApi-Dnk8eJh4.js",
+      "_proformaInvoiceApi-DMwXykdW.js",
       "_orderShowFormatters-ogidEhQM.js",
       "_numberFormat-DvMkCwDd.js",
       "_proformaInvoiceAmount-BMulY79T.js",
-      "_pen-line-Cv2fa3BP.js",
-      "_triangle-alert-CAATWedx.js"
+      "_pen-line-VJIrAMTm.js",
+      "_triangle-alert-BbmMI-_R.js"
     ]
   },
   "resources/js/backend/pages/order/orderShow/_components/RawMaterialPurchaseDetailsModal.jsx": {
-    "file": "assets/RawMaterialPurchaseDetailsModal-BK4BlXlp.js",
+    "file": "assets/RawMaterialPurchaseDetailsModal-zfj2zhU4.js",
     "name": "RawMaterialPurchaseDetailsModal",
     "src": "resources/js/backend/pages/order/orderShow/_components/RawMaterialPurchaseDetailsModal.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_useQuery-cRbcSxk9.js",
-      "_useMutation-GI42V7w8.js",
-      "_rawMaterialApi-CerkhclZ.js",
+      "_useQuery-CYSbATT8.js",
+      "_useMutation-D7bw3hMj.js",
+      "_rawMaterialApi-Bn_mYn5s.js",
       "_unitOptions-CQlpc71q.js",
       "_orderShowFormatters-ogidEhQM.js",
       "_rawMaterialQuickActionUtils-BJ-bTkVL.js",
-      "_pen-line-Cv2fa3BP.js",
-      "_plus-DkXlr1Jd.js",
-      "_trash-2-BYrMi0d4.js",
-      "_triangle-alert-CAATWedx.js",
+      "_pen-line-VJIrAMTm.js",
+      "_plus-zNV_ZV9c.js",
+      "_trash-2-DWpfpSR3.js",
+      "_triangle-alert-BbmMI-_R.js",
       "_numberFormat-DvMkCwDd.js"
     ]
   },
   "resources/js/backend/pages/order/orderShow/_components/RawMaterialsSection.jsx": {
-    "file": "assets/RawMaterialsSection-DaB2MWzi.js",
+    "file": "assets/RawMaterialsSection-DZR4mIWc.js",
     "name": "RawMaterialsSection",
     "src": "resources/js/backend/pages/order/orderShow/_components/RawMaterialsSection.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_useOrderShowStore-CXx0XMDU.js",
+      "_useOrderShowStore-Ccctsf_5.js",
       "resources/js/backend/pages/order/orderShow/_components/AddRawMaterialModal.jsx",
       "resources/js/backend/pages/order/orderShow/_components/AddRawMaterialPurchaseModal/AddRawMaterialPurchaseModal.jsx",
       "resources/js/backend/pages/order/orderShow/_components/AddSupplierModal.jsx",
@@ -1477,25 +1477,25 @@
       "resources/js/backend/pages/order/orderShow/_components/SectionTitle.jsx",
       "resources/js/backend/pages/order/orderShow/_components/SectionCard.jsx",
       "_orderShowFormatters-ogidEhQM.js",
-      "_eye-70mcP1Iq.js",
-      "_react-CQ-d4S13.js",
-      "_useMutation-GI42V7w8.js",
-      "_rawMaterialApi-CerkhclZ.js",
-      "_useQuery-cRbcSxk9.js",
+      "_eye-Dr07apgJ.js",
+      "_react-CtkXafpR.js",
+      "_useMutation-D7bw3hMj.js",
+      "_rawMaterialApi-Bn_mYn5s.js",
+      "_useQuery-CYSbATT8.js",
       "_rawMaterialQuickActionUtils-BJ-bTkVL.js",
       "resources/js/backend/pages/order/orderShow/_components/AddRawMaterialPurchaseModal/PurchaseFields.jsx",
       "resources/js/backend/pages/order/orderShow/_components/AddRawMaterialPurchaseModal/RawMaterialItemsFields.jsx",
       "_unitOptions-CQlpc71q.js",
-      "_plus-DkXlr1Jd.js",
-      "_trash-2-BYrMi0d4.js",
+      "_plus-zNV_ZV9c.js",
+      "_trash-2-DWpfpSR3.js",
       "resources/js/backend/pages/order/orderShow/_components/AddRawMaterialPurchaseModal/SupplierFields.jsx",
-      "_pen-line-Cv2fa3BP.js",
-      "_triangle-alert-CAATWedx.js",
+      "_pen-line-VJIrAMTm.js",
+      "_triangle-alert-BbmMI-_R.js",
       "_numberFormat-DvMkCwDd.js"
     ]
   },
   "resources/js/backend/pages/order/orderShow/_components/SectionCard.jsx": {
-    "file": "assets/SectionCard-Ch5blF0l.js",
+    "file": "assets/SectionCard-DHOFqUGO.js",
     "name": "SectionCard",
     "src": "resources/js/backend/pages/order/orderShow/_components/SectionCard.jsx",
     "isDynamicEntry": true,
@@ -1504,7 +1504,7 @@
     ]
   },
   "resources/js/backend/pages/order/orderShow/_components/SectionPagination.jsx": {
-    "file": "assets/SectionPagination-G0_eSRwu.js",
+    "file": "assets/SectionPagination-BD0i6BvA.js",
     "name": "SectionPagination",
     "src": "resources/js/backend/pages/order/orderShow/_components/SectionPagination.jsx",
     "isDynamicEntry": true,
@@ -1513,7 +1513,7 @@
     ]
   },
   "resources/js/backend/pages/order/orderShow/_components/SectionTitle.jsx": {
-    "file": "assets/SectionTitle-DGVguIzo.js",
+    "file": "assets/SectionTitle-Dgi333je.js",
     "name": "SectionTitle",
     "src": "resources/js/backend/pages/order/orderShow/_components/SectionTitle.jsx",
     "isDynamicEntry": true,
@@ -1522,7 +1522,7 @@
     ]
   },
   "resources/js/backend/pages/order/orderShow/_components/SimpleList.jsx": {
-    "file": "assets/SimpleList-FJQ-jo20.js",
+    "file": "assets/SimpleList-3FhRUGMf.js",
     "name": "SimpleList",
     "src": "resources/js/backend/pages/order/orderShow/_components/SimpleList.jsx",
     "isDynamicEntry": true,
@@ -1531,7 +1531,7 @@
     ]
   },
   "resources/js/backend/pages/order/orderShow/_components/SummaryCard.jsx": {
-    "file": "assets/SummaryCard-BfaZJX1f.js",
+    "file": "assets/SummaryCard-C3d4Kmd9.js",
     "name": "SummaryCard",
     "src": "resources/js/backend/pages/order/orderShow/_components/SummaryCard.jsx",
     "isDynamicEntry": true,
@@ -1540,84 +1540,90 @@
     ]
   },
   "resources/js/backend/pages/order/orderShow/_components/VariantDeliveryInventorySection.jsx": {
-    "file": "assets/VariantDeliveryInventorySection-DShNgsUo.js",
+    "file": "assets/VariantDeliveryInventorySection-BdH6H5Gx.js",
     "name": "VariantDeliveryInventorySection",
     "src": "resources/js/backend/pages/order/orderShow/_components/VariantDeliveryInventorySection.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_useOrderShowStore-CXx0XMDU.js",
+      "_useOrderShowStore-Ccctsf_5.js",
       "_orderShowFormatters-ogidEhQM.js",
       "resources/js/backend/pages/order/orderShow/_components/SectionCard.jsx",
       "resources/js/backend/pages/order/orderShow/_components/SectionTitle.jsx",
-      "_react-CQ-d4S13.js",
+      "_react-CtkXafpR.js",
       "_numberFormat-DvMkCwDd.js"
     ]
   },
   "resources/js/backend/pages/payment/CreatePaymentPage.jsx": {
-    "file": "assets/CreatePaymentPage-BRBJdlMu.js",
+    "file": "assets/CreatePaymentPage-BI9Omhzo.js",
     "name": "CreatePaymentPage",
     "src": "resources/js/backend/pages/payment/CreatePaymentPage.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_useQuery-cRbcSxk9.js",
-      "_useMutation-GI42V7w8.js",
+      "_useQuery-CYSbATT8.js",
+      "_useMutation-D7bw3hMj.js",
+      "_paymentTypeOptions-D_rSIru0.js",
       "_numberFormat-DvMkCwDd.js",
-      "_invoiceApi-DRfuajoL.js",
-      "_paymentApi-BRcs0E_D.js"
+      "_customerApi-2YI90qKB.js",
+      "_invoiceApi-Dz0IKPC8.js",
+      "_proformaInvoiceApi-DMwXykdW.js",
+      "_paymentApi-DGeFHy68.js"
     ]
   },
   "resources/js/backend/pages/payment/EditPaymentPage.jsx": {
-    "file": "assets/EditPaymentPage-2Kh8tIJX.js",
+    "file": "assets/EditPaymentPage-CYl7zMzX.js",
     "name": "EditPaymentPage",
     "src": "resources/js/backend/pages/payment/EditPaymentPage.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_useQuery-cRbcSxk9.js",
-      "_useMutation-GI42V7w8.js",
-      "_paymentApi-BRcs0E_D.js",
+      "_useQuery-CYSbATT8.js",
+      "_useMutation-D7bw3hMj.js",
+      "_paymentApi-DGeFHy68.js",
       "resources/js/backend/pages/payment/CreatePaymentPage.jsx",
+      "_paymentTypeOptions-D_rSIru0.js",
       "_numberFormat-DvMkCwDd.js",
-      "_invoiceApi-DRfuajoL.js"
+      "_customerApi-2YI90qKB.js",
+      "_invoiceApi-Dz0IKPC8.js",
+      "_proformaInvoiceApi-DMwXykdW.js"
     ]
   },
   "resources/js/backend/pages/payment/PaymentPage.jsx": {
-    "file": "assets/PaymentPage-46Lk3SOT.js",
+    "file": "assets/PaymentPage-CFLJI4DV.js",
     "name": "PaymentPage",
     "src": "resources/js/backend/pages/payment/PaymentPage.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_useQuery-cRbcSxk9.js",
-      "_useMutation-GI42V7w8.js",
+      "_useQuery-CYSbATT8.js",
+      "_useMutation-D7bw3hMj.js",
       "_numberFormat-DvMkCwDd.js",
-      "_paymentApi-BRcs0E_D.js",
-      "_search-CtRdncpU.js",
-      "_rotate-ccw-DnWJNPH9.js",
-      "_eye-70mcP1Iq.js",
-      "_pen-line-Cv2fa3BP.js",
-      "_trash-2-BYrMi0d4.js",
-      "_x-xhj69zJf.js"
+      "_paymentApi-DGeFHy68.js",
+      "_search-DrfUEdmb.js",
+      "_rotate-ccw-BTikqFcm.js",
+      "_eye-Dr07apgJ.js",
+      "_pen-line-VJIrAMTm.js",
+      "_trash-2-DWpfpSR3.js",
+      "_x-DD8dJjoH.js"
     ]
   },
   "resources/js/backend/pages/payment/ShowPaymentPage.jsx": {
-    "file": "assets/ShowPaymentPage-CdmEUCqF.js",
+    "file": "assets/ShowPaymentPage-LQqGJjGX.js",
     "name": "ShowPaymentPage",
     "src": "resources/js/backend/pages/payment/ShowPaymentPage.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_useQuery-cRbcSxk9.js",
+      "_useQuery-CYSbATT8.js",
       "_numberFormat-DvMkCwDd.js",
-      "_CompactDetails-Dyb_q7x8.js",
-      "_RichTextViewer-B4myfMIm.js",
-      "_paymentApi-BRcs0E_D.js"
+      "_CompactDetails-Bo0EX4jU.js",
+      "_RichTextViewer-CH_wi2ID.js",
+      "_paymentApi-DGeFHy68.js"
     ]
   },
   "resources/js/backend/pages/productionOrder/ProductionOrderPage.jsx": {
-    "file": "assets/ProductionOrderPage-CVdR3549.js",
+    "file": "assets/ProductionOrderPage-C65ahzRn.js",
     "name": "ProductionOrderPage",
     "src": "resources/js/backend/pages/productionOrder/ProductionOrderPage.jsx",
     "isDynamicEntry": true,
@@ -1626,373 +1632,373 @@
     ]
   },
   "resources/js/backend/pages/proformaInvoices/CreateProformaInvoicePage.jsx": {
-    "file": "assets/CreateProformaInvoicePage-Bewlt9h7.js",
+    "file": "assets/CreateProformaInvoicePage-BnsY1MAA.js",
     "name": "CreateProformaInvoicePage",
     "src": "resources/js/backend/pages/proformaInvoices/CreateProformaInvoicePage.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_useQuery-cRbcSxk9.js",
-      "_useMutation-GI42V7w8.js",
+      "_useQuery-CYSbATT8.js",
+      "_useMutation-D7bw3hMj.js",
       "_numberFormat-DvMkCwDd.js",
       "_currencyOptions-Cwe8wXPV.js",
       "_paymentTypeOptions-D_rSIru0.js",
-      "_RichTextViewer-B4myfMIm.js",
+      "_RichTextViewer-CH_wi2ID.js",
       "_proformaInvoiceWeight-CZWr_QCx.js",
       "_proformaInvoiceAmount-BMulY79T.js",
-      "_orderApi-D75JVvXm.js",
-      "_proformaInvoiceApi-Dnk8eJh4.js"
+      "_orderApi-DlLxnXyi.js",
+      "_proformaInvoiceApi-DMwXykdW.js"
     ]
   },
   "resources/js/backend/pages/proformaInvoices/EditProformaInvoicePage.jsx": {
-    "file": "assets/EditProformaInvoicePage-DsHwt1W6.js",
+    "file": "assets/EditProformaInvoicePage-CjAeQXe2.js",
     "name": "EditProformaInvoicePage",
     "src": "resources/js/backend/pages/proformaInvoices/EditProformaInvoicePage.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_useQuery-cRbcSxk9.js",
-      "_useMutation-GI42V7w8.js",
+      "_useQuery-CYSbATT8.js",
+      "_useMutation-D7bw3hMj.js",
       "_numberFormat-DvMkCwDd.js",
-      "_proformaInvoiceApi-Dnk8eJh4.js",
+      "_proformaInvoiceApi-DMwXykdW.js",
       "resources/js/backend/pages/proformaInvoices/CreateProformaInvoicePage.jsx",
       "_currencyOptions-Cwe8wXPV.js",
       "_paymentTypeOptions-D_rSIru0.js",
-      "_RichTextViewer-B4myfMIm.js",
+      "_RichTextViewer-CH_wi2ID.js",
       "_proformaInvoiceWeight-CZWr_QCx.js",
       "_proformaInvoiceAmount-BMulY79T.js",
-      "_orderApi-D75JVvXm.js"
+      "_orderApi-DlLxnXyi.js"
     ]
   },
   "resources/js/backend/pages/proformaInvoices/ProformaInvoicesPage.jsx": {
-    "file": "assets/ProformaInvoicesPage-C8dJCupv.js",
+    "file": "assets/ProformaInvoicesPage-Eo3fCfhT.js",
     "name": "ProformaInvoicesPage",
     "src": "resources/js/backend/pages/proformaInvoices/ProformaInvoicesPage.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_useQuery-cRbcSxk9.js",
-      "_useMutation-GI42V7w8.js",
+      "_useQuery-CYSbATT8.js",
+      "_useMutation-D7bw3hMj.js",
       "_numberFormat-DvMkCwDd.js",
-      "_proformaInvoiceApi-Dnk8eJh4.js",
-      "_search-CtRdncpU.js",
-      "_rotate-ccw-DnWJNPH9.js",
-      "_eye-70mcP1Iq.js",
-      "_pen-line-Cv2fa3BP.js",
-      "_trash-2-BYrMi0d4.js"
+      "_proformaInvoiceApi-DMwXykdW.js",
+      "_search-DrfUEdmb.js",
+      "_rotate-ccw-BTikqFcm.js",
+      "_eye-Dr07apgJ.js",
+      "_pen-line-VJIrAMTm.js",
+      "_trash-2-DWpfpSR3.js"
     ]
   },
   "resources/js/backend/pages/proformaInvoices/ShowProformaInvoicePage.jsx": {
-    "file": "assets/ShowProformaInvoicePage-CpQo8eOv.js",
+    "file": "assets/ShowProformaInvoicePage-Bn0AuWm0.js",
     "name": "ShowProformaInvoicePage",
     "src": "resources/js/backend/pages/proformaInvoices/ShowProformaInvoicePage.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_useQuery-cRbcSxk9.js",
-      "_CompactDetails-Dyb_q7x8.js",
-      "_RichTextViewer-B4myfMIm.js",
+      "_useQuery-CYSbATT8.js",
+      "_CompactDetails-Bo0EX4jU.js",
+      "_RichTextViewer-CH_wi2ID.js",
       "_proformaInvoiceWeight-CZWr_QCx.js",
       "_proformaInvoiceAmount-BMulY79T.js",
-      "_proformaInvoiceApi-Dnk8eJh4.js",
+      "_proformaInvoiceApi-DMwXykdW.js",
       "resources/js/backend/pages/order/orderShow/_components/AddInvoiceModal.jsx",
       "resources/js/backend/pages/order/orderShow/_components/InvoiceDetailsModal.jsx",
       "_numberFormat-DvMkCwDd.js",
-      "_useMutation-GI42V7w8.js",
+      "_useMutation-D7bw3hMj.js",
       "_paymentTypeOptions-D_rSIru0.js",
-      "_invoiceApi-DRfuajoL.js",
+      "_invoiceApi-Dz0IKPC8.js",
       "resources/js/backend/pages/invoice/CreateInvoicePage.jsx",
-      "_customerApi-DejvER4g.js",
+      "_customerApi-2YI90qKB.js",
       "_orderShowFormatters-ogidEhQM.js",
-      "_pen-line-Cv2fa3BP.js",
-      "_triangle-alert-CAATWedx.js"
+      "_pen-line-VJIrAMTm.js",
+      "_triangle-alert-BbmMI-_R.js"
     ]
   },
   "resources/js/backend/pages/rawMaterials/CreateRawMaterialAllocationPage.jsx": {
-    "file": "assets/CreateRawMaterialAllocationPage-_SDq-Vkp.js",
+    "file": "assets/CreateRawMaterialAllocationPage-NjAYHn06.js",
     "name": "CreateRawMaterialAllocationPage",
     "src": "resources/js/backend/pages/rawMaterials/CreateRawMaterialAllocationPage.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_useQuery-cRbcSxk9.js",
-      "_useMutation-GI42V7w8.js",
+      "_useQuery-CYSbATT8.js",
+      "_useMutation-D7bw3hMj.js",
       "_numberFormat-DvMkCwDd.js",
-      "_orderApi-D75JVvXm.js",
-      "_rawMaterialApi-CerkhclZ.js",
+      "_orderApi-DlLxnXyi.js",
+      "_rawMaterialApi-Bn_mYn5s.js",
       "resources/js/backend/pages/rawMaterials/RawMaterialPageParts.jsx",
-      "_CompactDetails-Dyb_q7x8.js"
+      "_CompactDetails-Bo0EX4jU.js"
     ]
   },
   "resources/js/backend/pages/rawMaterials/CreateRawMaterialPage.jsx": {
-    "file": "assets/CreateRawMaterialPage-BZcdLq3I.js",
+    "file": "assets/CreateRawMaterialPage-DDx9wRBk.js",
     "name": "CreateRawMaterialPage",
     "src": "resources/js/backend/pages/rawMaterials/CreateRawMaterialPage.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_useMutation-GI42V7w8.js",
-      "_rawMaterialApi-CerkhclZ.js"
+      "_useMutation-D7bw3hMj.js",
+      "_rawMaterialApi-Bn_mYn5s.js"
     ]
   },
   "resources/js/backend/pages/rawMaterials/CreateRawMaterialPurchasePage.jsx": {
-    "file": "assets/CreateRawMaterialPurchasePage-BlYqUIKZ.js",
+    "file": "assets/CreateRawMaterialPurchasePage-wGM7pQX2.js",
     "name": "CreateRawMaterialPurchasePage",
     "src": "resources/js/backend/pages/rawMaterials/CreateRawMaterialPurchasePage.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_useQuery-cRbcSxk9.js",
-      "_useMutation-GI42V7w8.js",
+      "_useQuery-CYSbATT8.js",
+      "_useMutation-D7bw3hMj.js",
       "_unitOptions-CQlpc71q.js",
-      "_orderApi-D75JVvXm.js",
-      "_rawMaterialApi-CerkhclZ.js",
+      "_orderApi-DlLxnXyi.js",
+      "_rawMaterialApi-Bn_mYn5s.js",
       "resources/js/backend/pages/rawMaterials/RawMaterialPageParts.jsx",
-      "_plus-DkXlr1Jd.js",
-      "_trash-2-BYrMi0d4.js",
-      "_CompactDetails-Dyb_q7x8.js",
+      "_plus-zNV_ZV9c.js",
+      "_trash-2-DWpfpSR3.js",
+      "_CompactDetails-Bo0EX4jU.js",
       "_numberFormat-DvMkCwDd.js"
     ]
   },
   "resources/js/backend/pages/rawMaterials/EditRawMaterialAllocationPage.jsx": {
-    "file": "assets/EditRawMaterialAllocationPage-CDBnL4EO.js",
+    "file": "assets/EditRawMaterialAllocationPage-CxewqpBC.js",
     "name": "EditRawMaterialAllocationPage",
     "src": "resources/js/backend/pages/rawMaterials/EditRawMaterialAllocationPage.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_useQuery-cRbcSxk9.js",
-      "_useMutation-GI42V7w8.js",
-      "_rawMaterialApi-CerkhclZ.js",
+      "_useQuery-CYSbATT8.js",
+      "_useMutation-D7bw3hMj.js",
+      "_rawMaterialApi-Bn_mYn5s.js",
       "resources/js/backend/pages/rawMaterials/CreateRawMaterialAllocationPage.jsx",
       "resources/js/backend/pages/rawMaterials/RawMaterialPageParts.jsx",
       "_numberFormat-DvMkCwDd.js",
-      "_orderApi-D75JVvXm.js",
-      "_CompactDetails-Dyb_q7x8.js"
+      "_orderApi-DlLxnXyi.js",
+      "_CompactDetails-Bo0EX4jU.js"
     ]
   },
   "resources/js/backend/pages/rawMaterials/EditRawMaterialPage.jsx": {
-    "file": "assets/EditRawMaterialPage-Bq8a6NGC.js",
+    "file": "assets/EditRawMaterialPage-DGgxZNdA.js",
     "name": "EditRawMaterialPage",
     "src": "resources/js/backend/pages/rawMaterials/EditRawMaterialPage.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_useQuery-cRbcSxk9.js",
-      "_useMutation-GI42V7w8.js",
-      "_rawMaterialApi-CerkhclZ.js",
+      "_useQuery-CYSbATT8.js",
+      "_useMutation-D7bw3hMj.js",
+      "_rawMaterialApi-Bn_mYn5s.js",
       "resources/js/backend/pages/rawMaterials/CreateRawMaterialPage.jsx"
     ]
   },
   "resources/js/backend/pages/rawMaterials/EditRawMaterialPurchasePage.jsx": {
-    "file": "assets/EditRawMaterialPurchasePage-g10D651z.js",
+    "file": "assets/EditRawMaterialPurchasePage-CZljJkMi.js",
     "name": "EditRawMaterialPurchasePage",
     "src": "resources/js/backend/pages/rawMaterials/EditRawMaterialPurchasePage.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_useQuery-cRbcSxk9.js",
-      "_useMutation-GI42V7w8.js",
-      "_rawMaterialApi-CerkhclZ.js",
+      "_useQuery-CYSbATT8.js",
+      "_useMutation-D7bw3hMj.js",
+      "_rawMaterialApi-Bn_mYn5s.js",
       "resources/js/backend/pages/rawMaterials/CreateRawMaterialPurchasePage.jsx",
       "resources/js/backend/pages/rawMaterials/RawMaterialPageParts.jsx",
       "_unitOptions-CQlpc71q.js",
-      "_orderApi-D75JVvXm.js",
-      "_plus-DkXlr1Jd.js",
-      "_trash-2-BYrMi0d4.js",
-      "_CompactDetails-Dyb_q7x8.js",
+      "_orderApi-DlLxnXyi.js",
+      "_plus-zNV_ZV9c.js",
+      "_trash-2-DWpfpSR3.js",
+      "_CompactDetails-Bo0EX4jU.js",
       "_numberFormat-DvMkCwDd.js"
     ]
   },
   "resources/js/backend/pages/rawMaterials/RawMaterialAllocationsPage.jsx": {
-    "file": "assets/RawMaterialAllocationsPage-BKDtYtsW.js",
+    "file": "assets/RawMaterialAllocationsPage-DqBqn6Tq.js",
     "name": "RawMaterialAllocationsPage",
     "src": "resources/js/backend/pages/rawMaterials/RawMaterialAllocationsPage.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_useQuery-cRbcSxk9.js",
+      "_useQuery-CYSbATT8.js",
       "_numberFormat-DvMkCwDd.js",
-      "_rawMaterialApi-CerkhclZ.js",
+      "_rawMaterialApi-Bn_mYn5s.js",
       "resources/js/backend/pages/rawMaterials/RawMaterialPageParts.jsx",
-      "_rotate-ccw-DnWJNPH9.js",
-      "_eye-70mcP1Iq.js",
-      "_pen-line-Cv2fa3BP.js",
-      "_CompactDetails-Dyb_q7x8.js"
+      "_rotate-ccw-BTikqFcm.js",
+      "_eye-Dr07apgJ.js",
+      "_pen-line-VJIrAMTm.js",
+      "_CompactDetails-Bo0EX4jU.js"
     ]
   },
   "resources/js/backend/pages/rawMaterials/RawMaterialPageParts.jsx": {
-    "file": "assets/RawMaterialPageParts-CqpBjmGJ.js",
+    "file": "assets/RawMaterialPageParts-69FayfeS.js",
     "name": "RawMaterialPageParts",
     "src": "resources/js/backend/pages/rawMaterials/RawMaterialPageParts.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_CompactDetails-Dyb_q7x8.js",
+      "_CompactDetails-Bo0EX4jU.js",
       "_numberFormat-DvMkCwDd.js"
     ]
   },
   "resources/js/backend/pages/rawMaterials/RawMaterialPurchasesPage.jsx": {
-    "file": "assets/RawMaterialPurchasesPage-XNT0aXBJ.js",
+    "file": "assets/RawMaterialPurchasesPage-BYciZHQ_.js",
     "name": "RawMaterialPurchasesPage",
     "src": "resources/js/backend/pages/rawMaterials/RawMaterialPurchasesPage.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_useQuery-cRbcSxk9.js",
-      "_useMutation-GI42V7w8.js",
-      "_rawMaterialApi-CerkhclZ.js",
+      "_useQuery-CYSbATT8.js",
+      "_useMutation-D7bw3hMj.js",
+      "_rawMaterialApi-Bn_mYn5s.js",
       "resources/js/backend/pages/rawMaterials/RawMaterialPageParts.jsx",
-      "_search-CtRdncpU.js",
-      "_rotate-ccw-DnWJNPH9.js",
-      "_eye-70mcP1Iq.js",
-      "_pen-line-Cv2fa3BP.js",
-      "_trash-2-BYrMi0d4.js",
-      "_CompactDetails-Dyb_q7x8.js",
+      "_search-DrfUEdmb.js",
+      "_rotate-ccw-BTikqFcm.js",
+      "_eye-Dr07apgJ.js",
+      "_pen-line-VJIrAMTm.js",
+      "_trash-2-DWpfpSR3.js",
+      "_CompactDetails-Bo0EX4jU.js",
       "_numberFormat-DvMkCwDd.js"
     ]
   },
   "resources/js/backend/pages/rawMaterials/RawMaterialStockPage.jsx": {
-    "file": "assets/RawMaterialStockPage-CVbvWRoX.js",
+    "file": "assets/RawMaterialStockPage-Ce7bMk6G.js",
     "name": "RawMaterialStockPage",
     "src": "resources/js/backend/pages/rawMaterials/RawMaterialStockPage.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_useQuery-cRbcSxk9.js",
+      "_useQuery-CYSbATT8.js",
       "_numberFormat-DvMkCwDd.js",
-      "_rawMaterialApi-CerkhclZ.js",
+      "_rawMaterialApi-Bn_mYn5s.js",
       "resources/js/backend/pages/rawMaterials/RawMaterialPageParts.jsx",
-      "_rotate-ccw-DnWJNPH9.js",
-      "_CompactDetails-Dyb_q7x8.js"
+      "_rotate-ccw-BTikqFcm.js",
+      "_CompactDetails-Bo0EX4jU.js"
     ]
   },
   "resources/js/backend/pages/rawMaterials/RawMaterialsPage.jsx": {
-    "file": "assets/RawMaterialsPage-CQ8On9Rk.js",
+    "file": "assets/RawMaterialsPage-C_FNRG0s.js",
     "name": "RawMaterialsPage",
     "src": "resources/js/backend/pages/rawMaterials/RawMaterialsPage.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_useQuery-cRbcSxk9.js",
-      "_useMutation-GI42V7w8.js",
+      "_useQuery-CYSbATT8.js",
+      "_useMutation-D7bw3hMj.js",
       "_numberFormat-DvMkCwDd.js",
-      "_rawMaterialApi-CerkhclZ.js",
-      "_search-CtRdncpU.js",
-      "_rotate-ccw-DnWJNPH9.js",
-      "_eye-70mcP1Iq.js",
-      "_pen-line-Cv2fa3BP.js",
-      "_trash-2-BYrMi0d4.js"
+      "_rawMaterialApi-Bn_mYn5s.js",
+      "_search-DrfUEdmb.js",
+      "_rotate-ccw-BTikqFcm.js",
+      "_eye-Dr07apgJ.js",
+      "_pen-line-VJIrAMTm.js",
+      "_trash-2-DWpfpSR3.js"
     ]
   },
   "resources/js/backend/pages/rawMaterials/ShowRawMaterialAllocationPage.jsx": {
-    "file": "assets/ShowRawMaterialAllocationPage-BeoQgR8h.js",
+    "file": "assets/ShowRawMaterialAllocationPage-B4kWuKqe.js",
     "name": "ShowRawMaterialAllocationPage",
     "src": "resources/js/backend/pages/rawMaterials/ShowRawMaterialAllocationPage.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_useQuery-cRbcSxk9.js",
+      "_useQuery-CYSbATT8.js",
       "_numberFormat-DvMkCwDd.js",
-      "_rawMaterialApi-CerkhclZ.js",
+      "_rawMaterialApi-Bn_mYn5s.js",
       "resources/js/backend/pages/rawMaterials/RawMaterialPageParts.jsx",
-      "_CompactDetails-Dyb_q7x8.js"
+      "_CompactDetails-Bo0EX4jU.js"
     ]
   },
   "resources/js/backend/pages/rawMaterials/ShowRawMaterialPage.jsx": {
-    "file": "assets/ShowRawMaterialPage-DlgbZ7W3.js",
+    "file": "assets/ShowRawMaterialPage-CqQY1N-h.js",
     "name": "ShowRawMaterialPage",
     "src": "resources/js/backend/pages/rawMaterials/ShowRawMaterialPage.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_useQuery-cRbcSxk9.js",
+      "_useQuery-CYSbATT8.js",
       "_numberFormat-DvMkCwDd.js",
-      "_CompactDetails-Dyb_q7x8.js",
-      "_rawMaterialApi-CerkhclZ.js"
+      "_CompactDetails-Bo0EX4jU.js",
+      "_rawMaterialApi-Bn_mYn5s.js"
     ]
   },
   "resources/js/backend/pages/rawMaterials/ShowRawMaterialPurchasePage.jsx": {
-    "file": "assets/ShowRawMaterialPurchasePage-CyOJyVOO.js",
+    "file": "assets/ShowRawMaterialPurchasePage-DhMuUVau.js",
     "name": "ShowRawMaterialPurchasePage",
     "src": "resources/js/backend/pages/rawMaterials/ShowRawMaterialPurchasePage.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_useQuery-cRbcSxk9.js",
+      "_useQuery-CYSbATT8.js",
       "_numberFormat-DvMkCwDd.js",
-      "_rawMaterialApi-CerkhclZ.js",
+      "_rawMaterialApi-Bn_mYn5s.js",
       "resources/js/backend/pages/rawMaterials/RawMaterialPageParts.jsx",
-      "_CompactDetails-Dyb_q7x8.js"
+      "_CompactDetails-Bo0EX4jU.js"
     ]
   },
   "resources/js/backend/pages/settings/SettingsPage.jsx": {
-    "file": "assets/SettingsPage-Dtf0lRZ1.js",
+    "file": "assets/SettingsPage-C2AjPVPy.js",
     "name": "SettingsPage",
     "src": "resources/js/backend/pages/settings/SettingsPage.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_useQuery-cRbcSxk9.js",
-      "_useMutation-GI42V7w8.js"
+      "_useQuery-CYSbATT8.js",
+      "_useMutation-D7bw3hMj.js"
     ]
   },
   "resources/js/backend/pages/suppliers/CreateSupplierPage.jsx": {
-    "file": "assets/CreateSupplierPage-BmhGlRvg.js",
+    "file": "assets/CreateSupplierPage-btIM0BE0.js",
     "name": "CreateSupplierPage",
     "src": "resources/js/backend/pages/suppliers/CreateSupplierPage.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_useMutation-GI42V7w8.js",
-      "_rawMaterialApi-CerkhclZ.js"
+      "_useMutation-D7bw3hMj.js",
+      "_rawMaterialApi-Bn_mYn5s.js"
     ]
   },
   "resources/js/backend/pages/suppliers/EditSupplierPage.jsx": {
-    "file": "assets/EditSupplierPage-CsG4B7Z2.js",
+    "file": "assets/EditSupplierPage-DsyGIZ0t.js",
     "name": "EditSupplierPage",
     "src": "resources/js/backend/pages/suppliers/EditSupplierPage.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_useQuery-cRbcSxk9.js",
-      "_useMutation-GI42V7w8.js",
-      "_rawMaterialApi-CerkhclZ.js",
+      "_useQuery-CYSbATT8.js",
+      "_useMutation-D7bw3hMj.js",
+      "_rawMaterialApi-Bn_mYn5s.js",
       "resources/js/backend/pages/suppliers/CreateSupplierPage.jsx"
     ]
   },
   "resources/js/backend/pages/suppliers/ShowSupplierPage.jsx": {
-    "file": "assets/ShowSupplierPage-CiA8KKh9.js",
+    "file": "assets/ShowSupplierPage-B4kbttrv.js",
     "name": "ShowSupplierPage",
     "src": "resources/js/backend/pages/suppliers/ShowSupplierPage.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_useQuery-cRbcSxk9.js",
+      "_useQuery-CYSbATT8.js",
       "_numberFormat-DvMkCwDd.js",
-      "_CompactDetails-Dyb_q7x8.js",
-      "_rawMaterialApi-CerkhclZ.js"
+      "_CompactDetails-Bo0EX4jU.js",
+      "_rawMaterialApi-Bn_mYn5s.js"
     ]
   },
   "resources/js/backend/pages/suppliers/SuppliersPage.jsx": {
-    "file": "assets/SuppliersPage-CKghaULT.js",
+    "file": "assets/SuppliersPage-j8_zCRUt.js",
     "name": "SuppliersPage",
     "src": "resources/js/backend/pages/suppliers/SuppliersPage.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_useQuery-cRbcSxk9.js",
-      "_useMutation-GI42V7w8.js",
-      "_rawMaterialApi-CerkhclZ.js",
-      "_search-CtRdncpU.js",
-      "_rotate-ccw-DnWJNPH9.js",
-      "_eye-70mcP1Iq.js",
-      "_pen-line-Cv2fa3BP.js",
-      "_trash-2-BYrMi0d4.js"
+      "_useQuery-CYSbATT8.js",
+      "_useMutation-D7bw3hMj.js",
+      "_rawMaterialApi-Bn_mYn5s.js",
+      "_search-DrfUEdmb.js",
+      "_rotate-ccw-BTikqFcm.js",
+      "_eye-Dr07apgJ.js",
+      "_pen-line-VJIrAMTm.js",
+      "_trash-2-DWpfpSR3.js"
     ]
   },
   "resources/js/backend/pages/unauthorized/UnauthorizedPage.jsx": {
-    "file": "assets/UnauthorizedPage-CdEsf6ya.js",
+    "file": "assets/UnauthorizedPage-B0MSAkTt.js",
     "name": "UnauthorizedPage",
     "src": "resources/js/backend/pages/unauthorized/UnauthorizedPage.jsx",
     "isDynamicEntry": true,
@@ -2001,59 +2007,59 @@
     ]
   },
   "resources/js/backend/pages/users/CreateUserPage.jsx": {
-    "file": "assets/CreateUserPage-Cd3ApAKn.js",
+    "file": "assets/CreateUserPage-BikY39tB.js",
     "name": "CreateUserPage",
     "src": "resources/js/backend/pages/users/CreateUserPage.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_useMutation-GI42V7w8.js",
-      "_userApi-DKrJjqZL.js"
+      "_useMutation-D7bw3hMj.js",
+      "_userApi-CcJeDW5k.js"
     ]
   },
   "resources/js/backend/pages/users/EditUserPage.jsx": {
-    "file": "assets/EditUserPage-Dqhs4ui-.js",
+    "file": "assets/EditUserPage-v0tFXBg6.js",
     "name": "EditUserPage",
     "src": "resources/js/backend/pages/users/EditUserPage.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_useQuery-cRbcSxk9.js",
-      "_useMutation-GI42V7w8.js",
-      "_userApi-DKrJjqZL.js"
+      "_useQuery-CYSbATT8.js",
+      "_useMutation-D7bw3hMj.js",
+      "_userApi-CcJeDW5k.js"
     ]
   },
   "resources/js/backend/pages/users/ShowUserPage.jsx": {
-    "file": "assets/ShowUserPage-DTa4DEKb.js",
+    "file": "assets/ShowUserPage-Zh0BbUFB.js",
     "name": "ShowUserPage",
     "src": "resources/js/backend/pages/users/ShowUserPage.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_useQuery-cRbcSxk9.js",
-      "_CompactDetails-Dyb_q7x8.js",
-      "_userApi-DKrJjqZL.js"
+      "_useQuery-CYSbATT8.js",
+      "_CompactDetails-Bo0EX4jU.js",
+      "_userApi-CcJeDW5k.js"
     ]
   },
   "resources/js/backend/pages/users/UsersPage.jsx": {
-    "file": "assets/UsersPage-CI7jrvg-.js",
+    "file": "assets/UsersPage-_Kp29W-c.js",
     "name": "UsersPage",
     "src": "resources/js/backend/pages/users/UsersPage.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_useQuery-cRbcSxk9.js",
-      "_useMutation-GI42V7w8.js",
-      "_userApi-DKrJjqZL.js",
-      "_search-CtRdncpU.js",
-      "_rotate-ccw-DnWJNPH9.js",
-      "_eye-70mcP1Iq.js",
-      "_pen-line-Cv2fa3BP.js",
-      "_trash-2-BYrMi0d4.js"
+      "_useQuery-CYSbATT8.js",
+      "_useMutation-D7bw3hMj.js",
+      "_userApi-CcJeDW5k.js",
+      "_search-DrfUEdmb.js",
+      "_rotate-ccw-BTikqFcm.js",
+      "_eye-Dr07apgJ.js",
+      "_pen-line-VJIrAMTm.js",
+      "_trash-2-DWpfpSR3.js"
     ]
   },
   "resources/js/backend/shared/deliveryChallanPdf.js": {
-    "file": "assets/deliveryChallanPdf-CRNxztBP.js",
+    "file": "assets/deliveryChallanPdf-GhU0tidn.js",
     "name": "deliveryChallanPdf",
     "src": "resources/js/backend/shared/deliveryChallanPdf.js",
     "isDynamicEntry": true,
@@ -2064,7 +2070,7 @@
     ]
   },
   "resources/js/backend/shared/invoicePdf.js": {
-    "file": "assets/invoicePdf-DVkQ-FQu.js",
+    "file": "assets/invoicePdf-Bq-Ug8yu.js",
     "name": "invoicePdf",
     "src": "resources/js/backend/shared/invoicePdf.js",
     "isDynamicEntry": true,
@@ -2078,7 +2084,7 @@
     ]
   },
   "resources/js/backend/shared/orderPdf.js": {
-    "file": "assets/orderPdf-BDoMpxzz.js",
+    "file": "assets/orderPdf-Dj5RMRbE.js",
     "name": "orderPdf",
     "src": "resources/js/backend/shared/orderPdf.js",
     "isDynamicEntry": true,
@@ -2092,7 +2098,7 @@
     ]
   },
   "resources/js/backend/shared/paymentPdf.js": {
-    "file": "assets/paymentPdf-9qspSVmY.js",
+    "file": "assets/paymentPdf-CzhKJkHM.js",
     "name": "paymentPdf",
     "src": "resources/js/backend/shared/paymentPdf.js",
     "isDynamicEntry": true,
@@ -2104,7 +2110,7 @@
     ]
   },
   "resources/js/backend/shared/proformaInvoicePdf.js": {
-    "file": "assets/proformaInvoicePdf-BJD8WPHF.js",
+    "file": "assets/proformaInvoicePdf-CNDUTW79.js",
     "name": "proformaInvoicePdf",
     "src": "resources/js/backend/shared/proformaInvoicePdf.js",
     "isDynamicEntry": true,
@@ -2117,7 +2123,7 @@
     ]
   },
   "resources/js/backend/shared/standardShowPagePdf.js": {
-    "file": "assets/standardShowPagePdf-DgkTGvHd.js",
+    "file": "assets/standardShowPagePdf-B-htfpvh.js",
     "name": "standardShowPagePdf",
     "src": "resources/js/backend/shared/standardShowPagePdf.js",
     "isDynamicEntry": true,
@@ -2127,30 +2133,30 @@
     ]
   },
   "resources/js/common/reports/ReportsPage.jsx": {
-    "file": "assets/ReportsPage-DE9rdI82.js",
+    "file": "assets/ReportsPage-BnMjY1K6.js",
     "name": "ReportsPage",
     "src": "resources/js/common/reports/ReportsPage.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_ReportsCountTablesSection-D1dzcFqO.js",
+      "_ReportsCountTablesSection-C_-XNgvo.js",
       "resources/js/common/reports/_components/ReportsHeroSection.jsx",
       "resources/js/common/reports/_components/ReportsLoadingSection.jsx",
       "resources/js/common/reports/_components/ReportsActivitySection.jsx",
-      "_ReportsSummaryCardsSection-BYwEubIq.js",
-      "_react-CQ-d4S13.js",
+      "_ReportsSummaryCardsSection-B4BrkcAC.js",
+      "_react-CtkXafpR.js",
       "resources/js/common/reports/_components/DistributorCountsTable.jsx",
       "resources/js/common/reports/_components/ReportCountPagination.jsx",
       "_reportFormatters-CdOeI7Qo.js",
       "resources/js/common/reports/_components/TitleCountsTable.jsx",
       "resources/js/common/reports/_components/YearCountsTable.jsx",
       "resources/js/common/reports/_components/ReportTooltip.jsx",
-      "_CartesianChart-D_jmlKk-.js",
-      "_BarChart-B9VpFtaW.js"
+      "_CartesianChart-tzdH_8w4.js",
+      "_BarChart-DA0_Dbi8.js"
     ]
   },
   "resources/js/common/reports/_components/DistributorCountsTable.jsx": {
-    "file": "assets/DistributorCountsTable-B38IeBv-.js",
+    "file": "assets/DistributorCountsTable-OvwjI_-g.js",
     "name": "DistributorCountsTable",
     "src": "resources/js/common/reports/_components/DistributorCountsTable.jsx",
     "isDynamicEntry": true,
@@ -2161,7 +2167,7 @@
     ]
   },
   "resources/js/common/reports/_components/ReportCountPagination.jsx": {
-    "file": "assets/ReportCountPagination-CYcrT3UN.js",
+    "file": "assets/ReportCountPagination-St73bbv4.js",
     "name": "ReportCountPagination",
     "src": "resources/js/common/reports/_components/ReportCountPagination.jsx",
     "isDynamicEntry": true,
@@ -2170,7 +2176,7 @@
     ]
   },
   "resources/js/common/reports/_components/ReportTooltip.jsx": {
-    "file": "assets/ReportTooltip-ryYgiZ1C.js",
+    "file": "assets/ReportTooltip-XFBQpaXW.js",
     "name": "ReportTooltip",
     "src": "resources/js/common/reports/_components/ReportTooltip.jsx",
     "isDynamicEntry": true,
@@ -2180,20 +2186,20 @@
     ]
   },
   "resources/js/common/reports/_components/ReportsActivitySection.jsx": {
-    "file": "assets/ReportsActivitySection-BpDX-6bK.js",
+    "file": "assets/ReportsActivitySection-C7xtHhJQ.js",
     "name": "ReportsActivitySection",
     "src": "resources/js/common/reports/_components/ReportsActivitySection.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
       "resources/js/common/reports/_components/ReportTooltip.jsx",
-      "_CartesianChart-D_jmlKk-.js",
-      "_BarChart-B9VpFtaW.js",
+      "_CartesianChart-tzdH_8w4.js",
+      "_BarChart-DA0_Dbi8.js",
       "_reportFormatters-CdOeI7Qo.js"
     ]
   },
   "resources/js/common/reports/_components/ReportsHeroSection.jsx": {
-    "file": "assets/ReportsHeroSection-P62wDmxD.js",
+    "file": "assets/ReportsHeroSection-CeeBTubk.js",
     "name": "ReportsHeroSection",
     "src": "resources/js/common/reports/_components/ReportsHeroSection.jsx",
     "isDynamicEntry": true,
@@ -2202,7 +2208,7 @@
     ]
   },
   "resources/js/common/reports/_components/ReportsLoadingSection.jsx": {
-    "file": "assets/ReportsLoadingSection-BwdOddlo.js",
+    "file": "assets/ReportsLoadingSection-WBi82AuM.js",
     "name": "ReportsLoadingSection",
     "src": "resources/js/common/reports/_components/ReportsLoadingSection.jsx",
     "isDynamicEntry": true,
@@ -2211,7 +2217,7 @@
     ]
   },
   "resources/js/common/reports/_components/ReportsTableSection.jsx": {
-    "file": "assets/ReportsTableSection-Cs9IhIrK.js",
+    "file": "assets/ReportsTableSection-DaijawC3.js",
     "name": "ReportsTableSection",
     "src": "resources/js/common/reports/_components/ReportsTableSection.jsx",
     "isDynamicEntry": true,
@@ -2221,21 +2227,21 @@
     ]
   },
   "resources/js/common/reports/_components/SiteAnalyticsSection.jsx": {
-    "file": "assets/SiteAnalyticsSection-pnMNPStF.js",
+    "file": "assets/SiteAnalyticsSection-DDUv1ZTa.js",
     "name": "SiteAnalyticsSection",
     "src": "resources/js/common/reports/_components/SiteAnalyticsSection.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
       "_reportFormatters-CdOeI7Qo.js",
-      "_eye-70mcP1Iq.js",
-      "_CartesianChart-D_jmlKk-.js",
-      "_LineChart-B_LE0t-h.js",
-      "_BarChart-B9VpFtaW.js"
+      "_eye-Dr07apgJ.js",
+      "_CartesianChart-tzdH_8w4.js",
+      "_LineChart-Bd7AN_m5.js",
+      "_BarChart-DA0_Dbi8.js"
     ]
   },
   "resources/js/common/reports/_components/TitleCountsTable.jsx": {
-    "file": "assets/TitleCountsTable-Cifffc3z.js",
+    "file": "assets/TitleCountsTable-YOGOQY-V.js",
     "name": "TitleCountsTable",
     "src": "resources/js/common/reports/_components/TitleCountsTable.jsx",
     "isDynamicEntry": true,
@@ -2246,7 +2252,7 @@
     ]
   },
   "resources/js/common/reports/_components/YearCountsTable.jsx": {
-    "file": "assets/YearCountsTable-DoNz4KSx.js",
+    "file": "assets/YearCountsTable-C3P3g_kO.js",
     "name": "YearCountsTable",
     "src": "resources/js/common/reports/_components/YearCountsTable.jsx",
     "isDynamicEntry": true,
@@ -2257,7 +2263,7 @@
     ]
   },
   "resources/js/frontend/pages/auth/ForgotPasswordPage.jsx": {
-    "file": "assets/ForgotPasswordPage-DnAFRKVP.js",
+    "file": "assets/ForgotPasswordPage-In15BI10.js",
     "name": "ForgotPasswordPage",
     "src": "resources/js/frontend/pages/auth/ForgotPasswordPage.jsx",
     "isDynamicEntry": true,
@@ -2266,18 +2272,18 @@
     ]
   },
   "resources/js/frontend/pages/auth/RegisterPage.jsx": {
-    "file": "assets/RegisterPage-B7snLen0.js",
+    "file": "assets/RegisterPage-BsYEOAuy.js",
     "name": "RegisterPage",
     "src": "resources/js/frontend/pages/auth/RegisterPage.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_useQuery-cRbcSxk9.js",
-      "_useMutation-GI42V7w8.js"
+      "_useQuery-CYSbATT8.js",
+      "_useMutation-D7bw3hMj.js"
     ]
   },
   "resources/js/frontend/pages/auth/ResetPasswordPage.jsx": {
-    "file": "assets/ResetPasswordPage-8B8XP1uK.js",
+    "file": "assets/ResetPasswordPage-DoR3DOVp.js",
     "name": "ResetPasswordPage",
     "src": "resources/js/frontend/pages/auth/ResetPasswordPage.jsx",
     "isDynamicEntry": true,
@@ -2286,14 +2292,14 @@
     ]
   },
   "resources/js/frontend/pages/auth/SignInPage.jsx": {
-    "file": "assets/SignInPage-Yi9cykJt.js",
+    "file": "assets/SignInPage-DJjdM2rK.js",
     "name": "SignInPage",
     "src": "resources/js/frontend/pages/auth/SignInPage.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_useQuery-cRbcSxk9.js",
-      "_useMutation-GI42V7w8.js"
+      "_useQuery-CYSbATT8.js",
+      "_useMutation-D7bw3hMj.js"
     ]
   }
 }

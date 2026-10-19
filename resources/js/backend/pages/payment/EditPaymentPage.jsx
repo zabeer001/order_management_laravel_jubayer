@@ -3,14 +3,14 @@ import { usePage } from '@inertiajs/react';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import Link from '@/shared/CachedLink';
 import { fetchPayment, updatePayment } from './api/paymentApi';
-import { EMPTY_FORM, invoiceDueAmount, invoiceLabel, normalizePayload, PaymentForm } from './CreatePaymentPage';
+import { EMPTY_FORM, invoiceDueAmount, normalizePayload, PaymentForm } from './CreatePaymentPage';
 
 function EditPaymentPage() {
     const { paymentId } = usePage().props;
     const [error, setError] = useState('');
     const [form, setForm] = useState(EMPTY_FORM);
-    const [invoiceSearch, setInvoiceSearch] = useState('');
     const [selectedInvoice, setSelectedInvoice] = useState(null);
+    const [selectedProformaInvoice, setSelectedProformaInvoice] = useState(null);
     const paymentQuery = useQuery({
         queryKey: ['payment', paymentId],
         queryFn: () => fetchPayment(paymentId),
@@ -24,7 +24,7 @@ function EditPaymentPage() {
         if (!payment) return;
 
         setSelectedInvoice(payment.invoice || null);
-        setInvoiceSearch(invoiceLabel(payment.invoice) || (payment.invoice_id ? `Invoice #${payment.invoice_id}` : ''));
+        setSelectedProformaInvoice(payment.proforma_invoice || null);
         setForm({
             invoice_id: String(payment.invoice_id || ''),
             payment_date: payment.payment_date || '',
@@ -49,13 +49,19 @@ function EditPaymentPage() {
         setForm((current) => ({ ...current, [name]: value }));
     };
 
-    const onInvoiceSearchChange = (event) => {
-        setInvoiceSearch(event.target.value);
+    const onSelectCustomer = (customer) => {
+        setSelectedInvoice(null);
+        setSelectedProformaInvoice(null);
+        setForm((current) => ({
+            ...current,
+            invoice_id: '',
+            paid_amount: '0',
+            payment_method: customer?.payment_type || '',
+        }));
     };
 
     const onSelectInvoice = (invoice) => {
         setSelectedInvoice(invoice);
-        setInvoiceSearch(invoiceLabel(invoice));
         setForm((current) => ({
             ...current,
             invoice_id: String(invoice.id || ''),
@@ -65,12 +71,10 @@ function EditPaymentPage() {
 
     const onClearInvoice = () => {
         setSelectedInvoice(null);
-        setInvoiceSearch('');
         setForm((current) => ({
             ...current,
             invoice_id: '',
             paid_amount: '0',
-            payment_method: '',
         }));
     };
 
@@ -110,9 +114,9 @@ function EditPaymentPage() {
                             onSubmit={onSubmit}
                             isSaving={updateMutation.isPending}
                             submitLabel="Save Changes"
-                            invoiceSearch={invoiceSearch}
                             selectedInvoice={selectedInvoice}
-                            onInvoiceSearchChange={onInvoiceSearchChange}
+                            selectedProformaInvoice={selectedProformaInvoice}
+                            onSelectCustomer={onSelectCustomer}
                             onSelectInvoice={onSelectInvoice}
                             onClearInvoice={onClearInvoice}
                         />

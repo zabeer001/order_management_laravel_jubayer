@@ -86,7 +86,7 @@ it('updates the global usd to bdt conversion rate', function () {
         ->assertJsonPath('data.stats.usd_to_bdt_rate', 125.5);
 });
 
-it('returns monthly order amounts for the current year in bdt', function () {
+it('returns monthly delivered challan amounts for the current year in bdt', function () {
     Carbon::setTestNow('2026-07-31 10:00:00');
 
     try {
@@ -101,15 +101,35 @@ it('returns monthly order amounts for the current year in bdt', function () {
         $customer = Customer::create(['name' => 'Dashboard Monthly Orders Customer']);
         CompanySetting::create(['usd_to_bdt_rate' => 125]);
 
-        foreach ([
-            ['order_date' => '2026-02-05', 'currency' => 'BDT', 'total_amount' => 1000, 'status' => 'confirmed'],
-            ['order_date' => '2026-06-15', 'currency' => 'USD', 'total_amount' => 10, 'status' => 'confirmed'],
-            ['order_date' => '2026-07-10', 'currency' => 'BDT', 'total_amount' => 500, 'status' => 'cancelled'],
-        ] as $index => $attributes) {
-            Order::create([
+        $orders = collect([
+            ['order_date' => '2025-12-05', 'ordered_qty' => 100, 'currency' => 'BDT', 'total_amount' => 1000, 'status' => 'confirmed'],
+            ['order_date' => '2026-01-15', 'ordered_qty' => 10, 'currency' => 'USD', 'total_amount' => 10, 'status' => 'completed'],
+            ['order_date' => '2026-07-10', 'ordered_qty' => 10, 'currency' => 'BDT', 'total_amount' => 500, 'status' => 'cancelled'],
+        ])->map(function (array $attributes, int $index) use ($customer): Order {
+            return Order::create([
                 'customer_id' => $customer->id,
                 'order_number' => "ORD-MONTHLY-{$index}",
                 ...$attributes,
+            ]);
+        });
+
+        foreach ([
+            ['order' => 0, 'number' => 'CH-FEB-PARTIAL', 'date' => '2026-02-05', 'qty' => 40, 'status' => 'delivered'],
+            ['order' => 0, 'number' => 'CH-FEB-REMAINDER', 'date' => '2026-02-20', 'qty' => 60, 'status' => 'delivered'],
+            ['order' => 1, 'number' => 'CH-JUN-PAID-ORDER', 'date' => '2026-06-15', 'qty' => 10, 'status' => 'delivered'],
+            ['order' => 0, 'number' => 'CH-JUL-DRAFT', 'date' => '2026-07-10', 'qty' => 50, 'status' => 'draft'],
+            ['order' => 2, 'number' => 'CH-JUL-CANCELLED-ORDER', 'date' => '2026-07-11', 'qty' => 10, 'status' => 'delivered'],
+            ['order' => 0, 'number' => 'CH-JUL-CANCELLED-CHALLAN', 'date' => '2026-07-12', 'qty' => 50, 'status' => 'cancelled'],
+        ] as $attributes) {
+            $order = $orders[$attributes['order']];
+
+            DeliveryChallan::create([
+                'customer_id' => $customer->id,
+                'order_id' => $order->id,
+                'challan_number' => $attributes['number'],
+                'challan_date' => $attributes['date'],
+                'delivery_qty' => $attributes['qty'],
+                'status' => $attributes['status'],
             ]);
         }
 
@@ -122,7 +142,7 @@ it('returns monthly order amounts for the current year in bdt', function () {
             ->assertJsonPath('data.yearly_order_amounts.5.label', 'Jun 2026')
             ->assertJsonPath('data.yearly_order_amounts.5.amount', 1250)
             ->assertJsonPath('data.yearly_order_amounts.6.label', 'Jul 2026')
-            ->assertJsonPath('data.yearly_order_amounts.6.amount', 0)
+            ->assertJsonPath('data.yearly_order_amounts.6.amount', 500)
             ->assertJsonPath('data.yearly_order_amounts.11.label', 'Dec 2026');
     } finally {
         Carbon::setTestNow();

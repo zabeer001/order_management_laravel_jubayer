@@ -66,12 +66,12 @@ function DashBoardPage() {
                     <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                         <div>
                             <h2 className="text-lg font-bold">Yearly Order Amount</h2>
-                            <p className="text-sm text-base-content/60">Monthly order value for the current year</p>
+                            <p className="text-sm text-base-content/60">Monthly value delivered through challans in the current year</p>
                         </div>
                         {isLoading ? <span className="loading loading-spinner loading-sm" /> : null}
                     </div>
                     {yearlyOrderAmounts.length ? (
-                        <div className="h-80 w-full" aria-label="Yearly order amount chart">
+                        <div className="h-80 w-full" aria-label="Yearly challan amount chart">
                             <ResponsiveContainer width="100%" height="100%">
                                 <LineChart data={yearlyOrderAmounts} margin={{ top: 12, right: 18, left: 4, bottom: 8 }}>
                                     <CartesianGrid strokeDasharray="3 3" vertical={false} opacity={0.25} />
@@ -79,7 +79,7 @@ function DashBoardPage() {
                                     <YAxis tickFormatter={(value) => formatInteger(value)} width={72} tick={{ fontSize: 11 }} />
                                     <Tooltip
                                         labelFormatter={(_, payload) => payload?.[0]?.payload?.label || ''}
-                                        formatter={(value) => [formatMoney(value, 'BDT'), 'Order Amount']}
+                                        formatter={(value) => [formatMoney(value, 'BDT'), 'Challan Amount']}
                                     />
                                     <Line
                                         type="monotone"
@@ -94,7 +94,7 @@ function DashBoardPage() {
                         </div>
                     ) : (
                         <div className="grid h-80 place-items-center rounded-lg border border-dashed border-base-300 text-sm text-base-content/60">
-                            No order amounts found for the current year.
+                            No delivered challan amounts found for the current year.
                         </div>
                     )}
                 </div>

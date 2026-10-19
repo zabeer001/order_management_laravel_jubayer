@@ -6,6 +6,8 @@ import { fetchCustomers } from '../customers/api/customerApi';
 import { fetchProformaInvoices } from '../proformaInvoices/api/proformaInvoiceApi';
 import { createInvoice } from './api/invoiceApi';
 
+const LOCKED_FIELD_CLASSES = 'cursor-not-allowed bg-base-300/60 text-base-content/60';
+
 const EMPTY_FORM = {
     customer_id: '',
     proforma_invoice_id: '',
@@ -88,6 +90,7 @@ function InvoiceForm({
     });
     const customers = customersQuery.data?.data?.data || [];
     const proformaInvoices = proformaInvoicesQuery.data?.data?.data || [];
+    const piFieldsLocked = Boolean(form.proforma_invoice_id);
     const showProformaMatches = String(proformaSearch || '').trim().length > 0
         && !form.proforma_invoice_id
         && (proformaInvoicesQuery.isFetching || proformaInvoices.length > 0);
@@ -119,14 +122,18 @@ function InvoiceForm({
                 <span className="label-text mb-2">Proforma Invoice</span>
                 <input
                     type="text"
-                    className="input input-bordered w-full"
+                    className={`input input-bordered w-full ${piFieldsLocked ? LOCKED_FIELD_CLASSES : ''}`}
                     value={proformaSearch}
                     onChange={onProformaSearchChange}
                     placeholder="Type PI number, customer, or order number"
+                    readOnly={piFieldsLocked}
                 />
                 {form.proforma_invoice_id ? (
                     <div className="mt-2 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-success/30 bg-success/10 px-3 py-2 text-xs text-success">
-                        <span>Selected: {selectedProformaLabel || proformaSearch || `PI #${form.proforma_invoice_id}`}</span>
+                        <span>
+                            Selected: {selectedProformaLabel || proformaSearch || `PI #${form.proforma_invoice_id}`}
+                            {' · PI-derived fields are locked'}
+                        </span>
                         <button type="button" className="btn btn-ghost btn-xs" onClick={onClearProformaInvoice}>
                             Change
                         </button>
@@ -153,7 +160,7 @@ function InvoiceForm({
             </div>
             <label className="form-control w-full">
                 <span className="label-text mb-2">Customer</span>
-                <select name="customer_id" className="select select-bordered w-full" value={form.customer_id} onChange={onFieldChange} required>
+                <select name="customer_id" className={`select select-bordered w-full ${piFieldsLocked ? LOCKED_FIELD_CLASSES : ''}`} value={form.customer_id} onChange={onFieldChange} required disabled={piFieldsLocked}>
                     <option value="">Select customer</option>
                     {customers.map((customer) => <option key={customer.id} value={customer.id}>{customer.name}</option>)}
                 </select>
@@ -164,14 +171,14 @@ function InvoiceForm({
             </label>
             <label className="form-control w-full">
                 <span className="label-text mb-2">Currency</span>
-                <select name="currency" className="select select-bordered w-full" value={form.currency} onChange={onFieldChange}>
+                <select name="currency" className={`select select-bordered w-full ${piFieldsLocked ? LOCKED_FIELD_CLASSES : ''}`} value={form.currency} onChange={onFieldChange} disabled={piFieldsLocked}>
                     <option value="BDT">BDT</option>
                     <option value="USD">USD</option>
                 </select>
             </label>
             <label className="form-control w-full">
                 <span className="label-text mb-2">Payment Type</span>
-                <select name="payment_type" className="select select-bordered w-full" value={form.payment_type} onChange={onFieldChange}>
+                <select name="payment_type" className={`select select-bordered w-full ${piFieldsLocked ? LOCKED_FIELD_CLASSES : ''}`} value={form.payment_type} onChange={onFieldChange} disabled={piFieldsLocked}>
                     {PAYMENT_TYPE_OPTIONS.map((option) => (
                         <option key={option.value || 'empty'} value={option.value}>
                             {option.label}
@@ -204,7 +211,7 @@ function InvoiceForm({
             <label className="form-control w-full">
                 <span className="label-text mb-2">Total</span>
                 <div className="join w-full">
-                    <input type="number" min="0" step="any" name="total_amount" className="input input-bordered join-item min-w-0 flex-1" value={form.total_amount} onChange={onFieldChange} />
+                    <input type="number" min="0" step="any" name="total_amount" className={`input input-bordered join-item min-w-0 flex-1 ${piFieldsLocked ? LOCKED_FIELD_CLASSES : ''}`} value={form.total_amount} onChange={onFieldChange} readOnly={piFieldsLocked} />
                     <span className="join-item flex items-center border border-base-300 bg-base-200 px-4 font-semibold">{form.currency}</span>
                 </div>
             </label>

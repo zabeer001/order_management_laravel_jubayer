@@ -8,6 +8,8 @@ import { fetchProformaInvoices } from '../proformaInvoices/api/proformaInvoiceAp
 import { createDeliveryChallan } from './api/deliveryChallanApi';
 import VariantAllocationEditor, { computedVariantTotal } from './VariantAllocationEditor';
 
+const LOCKED_FIELD_CLASSES = 'cursor-not-allowed bg-base-300/60 text-base-content/60';
+
 const EMPTY_FORM = {
     customer_id: '',
     order_id: '',
@@ -142,6 +144,9 @@ function DeliveryChallanForm({
     const isInventoryLoading = Boolean(form.order_id) && orderDetailsQuery.isFetching;
     const isFullyDeliveredOrder = !currentChallanId && selectedOrder?.delivery_status === 'delivered';
     const isMissingProformaInvoice = Boolean(form.order_id) && !form.proforma_invoice_id && !orderProformaInvoicesQuery.isFetching;
+    const piFieldLocked = Boolean(form.proforma_invoice_id);
+    const orderFieldLocked = Boolean(form.order_id);
+    const customerFieldLocked = piFieldLocked || orderFieldLocked;
     const selectedOrderLabel = selectedOrder
         ? `${selectedOrder.order_number || `Order #${selectedOrder.id}`} · ${selectedOrder.customer?.name || 'No customer'}`
         : (orderSearch || `Order #${form.order_id}`);
@@ -198,14 +203,18 @@ function DeliveryChallanForm({
                 <span className="label-text mb-2">Search by PI</span>
                 <input
                     type="text"
-                    className="input input-bordered w-full"
+                    className={`input input-bordered w-full ${piFieldLocked ? LOCKED_FIELD_CLASSES : ''}`}
                     value={proformaSearch}
                     onChange={onProformaSearchChange}
                     placeholder="Type PI number, customer, or order number"
+                    readOnly={piFieldLocked}
                 />
                 {form.proforma_invoice_id ? (
                     <div className="mt-2 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-success/30 bg-success/10 px-3 py-2 text-xs text-success">
-                        <span>Selected: {selectedProformaLabel || proformaSearch || `PI #${form.proforma_invoice_id}`}</span>
+                        <span>
+                            Selected: {selectedProformaLabel || proformaSearch || `PI #${form.proforma_invoice_id}`}
+                            {' · Relationship fields are locked'}
+                        </span>
                         <button type="button" className="btn btn-ghost btn-xs" onClick={onClearProformaInvoice}>
                             Change
                         </button>
@@ -234,7 +243,7 @@ function DeliveryChallanForm({
                 <span className="label-text mb-2">Search by Order</span>
                 <input
                     type="text"
-                    className="input input-bordered w-full"
+                    className={`input input-bordered w-full ${orderFieldLocked ? LOCKED_FIELD_CLASSES : ''}`}
                     value={form.order_id ? selectedOrderNumber : orderSearch}
                     onChange={(event) => {
                         if (form.order_id) {
@@ -247,6 +256,7 @@ function DeliveryChallanForm({
                         setSelectedOrderSearchId('');
                     }}
                     placeholder="Type order number, production order, PO, reference, or customer"
+                    readOnly={orderFieldLocked}
                 />
                 {form.order_id ? (
                     <div className="mt-2 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-success/30 bg-success/10 px-3 py-2 text-xs text-success">
@@ -283,7 +293,7 @@ function DeliveryChallanForm({
             </div>
             <label className="form-control w-full">
                 <span className="label-text mb-2">Customer</span>
-                <select name="customer_id" className="select select-bordered w-full" value={form.customer_id} onChange={onFieldChange} required>
+                <select name="customer_id" className={`select select-bordered w-full ${customerFieldLocked ? LOCKED_FIELD_CLASSES : ''}`} value={form.customer_id} onChange={onFieldChange} required disabled={customerFieldLocked}>
                     <option value="">Select customer</option>
                     {customers.map((customer) => <option key={customer.id} value={customer.id}>{customer.name}</option>)}
                 </select>
@@ -292,7 +302,7 @@ function DeliveryChallanForm({
                 <span className="label-text mb-2">Selected Order</span>
                 <input
                     type="text"
-                    className="input input-bordered w-full"
+                    className={`input input-bordered w-full ${orderFieldLocked ? LOCKED_FIELD_CLASSES : ''}`}
                     value={form.order_id ? selectedOrderLabel : ''}
                     placeholder="Select a PI or search for an order above"
                     readOnly

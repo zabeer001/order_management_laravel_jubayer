@@ -145,26 +145,33 @@ class DashboardSummaryService
         $months = collect(range(0, 11))
             ->map(fn (int $offset): CarbonImmutable => CarbonImmutable::now()->startOfYear()->addMonths($offset));
         $usdToBdtRate = $this->usdToBdtRate();
-        $ordersByMonth = Order::query()
-            ->whereNotNull('order_date')
-            ->whereBetween('order_date', [
+        $challansByMonth = DeliveryChallan::query()
+            ->with('order:id,total_amount,ordered_qty,currency,status')
+            ->where('status', 'delivered')
+            ->whereNotNull('challan_date')
+            ->whereBetween('challan_date', [
                 $months->first()->startOfMonth()->toDateString(),
                 $months->last()->endOfMonth()->toDateString(),
             ])
-            ->where(function ($query): void {
-                $query
-                    ->whereNull('status')
-                    ->orWhere('status', '!=', 'cancelled');
-            })
-            ->get(['order_date', 'total_amount', 'currency'])
-            ->groupBy(fn (Order $order): string => CarbonImmutable::parse($order->order_date)->format('Y-m'));
+            ->get(['id', 'order_id', 'challan_date', 'delivery_qty'])
+            ->groupBy(fn (DeliveryChallan $challan): string => CarbonImmutable::parse($challan->challan_date)->format('Y-m'));
 
         return $months
-            ->map(function (CarbonImmutable $month) use ($ordersByMonth, $usdToBdtRate): array {
-                $amount = $ordersByMonth
+            ->map(function (CarbonImmutable $month) use ($challansByMonth, $usdToBdtRate): array {
+                $amount = $challansByMonth
                     ->get($month->format('Y-m'), collect())
-                    ->sum(fn (Order $order): float => (float) $order->total_amount
-                        * (strtoupper($order->currency ?: 'BDT') === 'USD' ? $usdToBdtRate : 1));
+                    ->sum(function (DeliveryChallan $challan) use ($usdToBdtRate): float {
+                        $orderedQty = (float) $challan->order->ordered_qty;
+
+                        if ($orderedQty <= 0) {
+                            return 0;
+                        }
+
+                        return (float) $challan->order->total_amount
+                            * (float) $challan->delivery_qty
+                            / $orderedQty
+                            * (strtoupper($challan->order->currency ?: 'BDT') === 'USD' ? $usdToBdtRate : 1);
+                    });
 
                 return [
                     'month' => $month->format('M'),

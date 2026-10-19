@@ -16,8 +16,10 @@ class InvoiceIndexService
         $validated = $request->validate([
             'search' => ['nullable', 'string', 'max:100'],
             'customer_id' => ['nullable', 'integer', 'exists:customers,id'],
+            'proforma_invoice_id' => ['nullable', 'integer', 'exists:proforma_invoices,id'],
             'status' => ['nullable', 'string', 'max:50'],
             'payment_status' => ['nullable', 'string', 'max:50'],
+            'payable_only' => ['nullable', 'boolean'],
             'date_from' => ['nullable', 'date'],
             'date_to' => ['nullable', 'date', 'after_or_equal:date_from'],
             'per_page' => ['nullable', 'integer', 'min:1', 'max:100'],
@@ -52,6 +54,14 @@ class InvoiceIndexService
 
         if (! empty($validated['customer_id'])) {
             $query->where('customer_id', $validated['customer_id']);
+        }
+
+        if (! empty($validated['proforma_invoice_id'])) {
+            $query->where('proforma_invoice_id', $validated['proforma_invoice_id']);
+        }
+
+        if ($request->boolean('payable_only')) {
+            $query->withOutstandingBalance();
         }
 
         if (! empty($validated['status'])) {

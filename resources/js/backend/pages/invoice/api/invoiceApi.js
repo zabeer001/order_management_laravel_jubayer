@@ -7,8 +7,10 @@ function buildInvoicesUrl(params = {}) {
     if (params.perPage) query.set('per_page', String(params.perPage));
     if (params.search) query.set('search', params.search);
     if (params.customerId) query.set('customer_id', String(params.customerId));
+    if (params.proformaInvoiceId) query.set('proforma_invoice_id', String(params.proformaInvoiceId));
     if (params.status) query.set('status', params.status);
     if (params.paymentStatus) query.set('payment_status', params.paymentStatus);
+    if (params.payableOnly) query.set('payable_only', '1');
 
     const queryString = query.toString();
     return queryString ? `/api/invoices?${queryString}` : '/api/invoices';

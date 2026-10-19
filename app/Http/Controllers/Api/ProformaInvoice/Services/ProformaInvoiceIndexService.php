@@ -20,6 +20,7 @@ class ProformaInvoiceIndexService
             'order_id' => ['nullable', 'integer', 'exists:orders,id'],
             'status' => ['nullable', 'string', 'max:50'],
             'without_invoice' => ['nullable', 'boolean'],
+            'with_payable_invoice' => ['nullable', 'boolean'],
             'date_from' => ['nullable', 'date'],
             'date_to' => ['nullable', 'date', 'after_or_equal:date_from'],
             'per_page' => ['nullable', 'integer', 'min:1', 'max:100'],
@@ -89,6 +90,10 @@ class ProformaInvoiceIndexService
                 ->whereDoesntHave('invoices')
                 ->whereDoesntHave('order', $hasInvoice)
                 ->whereDoesntHave('orders', $hasInvoice);
+        }
+
+        if ($request->boolean('with_payable_invoice')) {
+            $query->whereHas('invoices', fn ($query) => $query->withOutstandingBalance());
         }
 
         if (! empty($validated['date_from'])) {

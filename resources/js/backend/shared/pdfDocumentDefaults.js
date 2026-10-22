@@ -9,20 +9,21 @@ export function drawDocumentHeader(doc, {
     documentTitle,
     documentNumberLabel,
     documentNumber,
+    emphasized = false,
 }) {
-    doc.setTextColor(17, 24, 39);
+    doc.setTextColor(emphasized ? 0 : 17, emphasized ? 0 : 24, emphasized ? 0 : 39);
     doc.setFont('helvetica', 'bold');
-    doc.setFontSize(17);
+    doc.setFontSize(emphasized ? 18 : 17);
     doc.text(PDF_COMPANY_NAME, 105, 14, { align: 'center' });
-    doc.setFont('helvetica', 'normal');
-    doc.setFontSize(7.5);
+    doc.setFont('helvetica', emphasized ? 'bold' : 'normal');
+    doc.setFontSize(emphasized ? 8.5 : 7.5);
     doc.text(PDF_COMPANY_CONTACT_LINES[0], 105, 19, { align: 'center' });
     doc.setFont('helvetica', 'bold');
     doc.text(PDF_COMPANY_CONTACT_LINES[1], 105, 22.5, { align: 'center' });
     doc.setFont('helvetica', 'bold');
-    doc.setFontSize(15);
+    doc.setFontSize(emphasized ? 16 : 15);
     doc.text(documentTitle, 105, 29, { align: 'center' });
-    doc.setFontSize(10);
+    doc.setFontSize(emphasized ? 11 : 10);
     doc.text(`${documentNumberLabel}: ${documentNumber || '-'}`, 105, 35, { align: 'center' });
     return 38;
 }
@@ -38,11 +39,11 @@ export function drawDocumentSignatureFooter(doc, currentY = 220, signatureImage 
         lineY = 258;
     }
 
-    doc.setTextColor(17, 24, 39);
-    doc.setDrawColor(17, 24, 39);
+    doc.setTextColor(labels.emphasized ? 0 : 17, labels.emphasized ? 0 : 24, labels.emphasized ? 0 : 39);
+    doc.setDrawColor(labels.emphasized ? 0 : 17, labels.emphasized ? 0 : 24, labels.emphasized ? 0 : 39);
     doc.setLineWidth(0.35);
-    doc.setFont('helvetica', 'normal');
-    doc.setFontSize(9);
+    doc.setFont('helvetica', labels.emphasized ? 'bold' : 'normal');
+    doc.setFontSize(labels.emphasized ? 10 : 9);
 
     doc.line(20, lineY, 70, lineY);
     doc.text(leftLabel, 45, lineY + 5, { align: 'center' });

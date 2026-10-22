@@ -12,7 +12,7 @@ function buildForm(invoice) {
     return {
         invoice_number: invoice?.invoice_number || '',
         lc_no: invoice?.lc_no || '',
-        lc_submission_date: invoice?.lc_submission_date || '',
+        lc_expiry_date: invoice?.lc_expiry_date || '',
         proforma_invoice_id: invoice?.proforma_invoice_id || '',
         document_type: invoice?.document_type || 'invoice',
         invoice_date: invoice?.invoice_date || '',
@@ -155,8 +155,8 @@ function InvoiceDetailsModal({ invoice, order, onClose, invalidateQueryKey }) {
                                 <input type="text" name="lc_no" className="input input-bordered w-full" value={form.lc_no} onChange={onFieldChange} />
                             </label>
                             <label className="form-control w-full">
-                                <span className="label-text mb-2">LC Submission Date</span>
-                                <input type="date" name="lc_submission_date" className="input input-bordered w-full" value={form.lc_submission_date} onChange={onFieldChange} />
+                                <span className="label-text mb-2">LC Expiry Date</span>
+                                <input type="date" name="lc_expiry_date" className="input input-bordered w-full" value={form.lc_expiry_date} onChange={onFieldChange} />
                             </label>
                             <label className="form-control w-full">
                                 <span className="label-text mb-2">Document Type</span>
@@ -229,7 +229,7 @@ function InvoiceDetailsModal({ invoice, order, onClose, invalidateQueryKey }) {
                                 <DetailStat title="Payment Status" value={titleize(invoice.payment_status)} />
                                 <DetailStat title="Invoice Date" value={formatDate(invoice.invoice_date)} />
                                 <DetailStat title="LC No." value={invoice.lc_no} />
-                                <DetailStat title="LC Submission Date" value={formatDate(invoice.lc_submission_date)} />
+                                <DetailStat title="LC Expiry Date" value={formatDate(invoice.lc_expiry_date)} />
                                 <DetailStat title="Currency" value={currency} />
                                 <DetailStat title="Total" value={formatMoney(invoice.total_amount, currency)} />
                                 <DetailStat title="Conversion Rate" value={invoice.conversion_rate ? formatNumber(invoice.conversion_rate) : '-'} />

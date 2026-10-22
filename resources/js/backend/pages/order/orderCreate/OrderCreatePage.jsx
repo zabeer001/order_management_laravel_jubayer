@@ -102,6 +102,7 @@ function CreateOrderPage() {
                 />
                 <OrderSection
                     form={orderForm}
+                    itemCurrency={customerForm.payment_currency}
                     onChange={onOrderChange}
                     onGenerateOrderNumber={generateOrderNumber}
                     error={error}

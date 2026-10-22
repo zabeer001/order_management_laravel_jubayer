@@ -7,7 +7,7 @@ import { generateInvoiceNumber } from '../../../invoice/CreateInvoicePage';
 const EMPTY_FORM = {
     invoice_number: '',
     lc_no: '',
-    lc_submission_date: '',
+    lc_expiry_date: '',
     document_type: 'invoice',
     invoice_date: '',
     currency: 'BDT',
@@ -110,8 +110,8 @@ function AddInvoiceModal({ isOpen, onClose, order, proformaInvoice, invalidateQu
                         <input type="text" name="lc_no" className="input input-bordered w-full" value={form.lc_no} onChange={onFieldChange} />
                     </label>
                     <label className="form-control w-full">
-                        <span className="label-text mb-2">LC Submission Date</span>
-                        <input type="date" name="lc_submission_date" className="input input-bordered w-full" value={form.lc_submission_date} onChange={onFieldChange} />
+                        <span className="label-text mb-2">LC Expiry Date</span>
+                        <input type="date" name="lc_expiry_date" className="input input-bordered w-full" value={form.lc_expiry_date} onChange={onFieldChange} />
                     </label>
                     <label className="form-control w-full">
                         <span className="label-text mb-2">Document Type</span>

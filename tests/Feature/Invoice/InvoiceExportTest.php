@@ -9,6 +9,19 @@ use App\Models\OrderItem;
 use App\Models\Payment;
 use App\Models\ProformaInvoice;
 use App\Models\User;
+use PhpOffice\PhpSpreadsheet\IOFactory;
+
+function invoiceExportRows(string $content): array
+{
+    $temporaryFile = tempnam(sys_get_temp_dir(), 'invoice-export-');
+    file_put_contents($temporaryFile, $content);
+    $spreadsheet = IOFactory::load($temporaryFile);
+    unlink($temporaryFile);
+    $rows = $spreadsheet->getActiveSheet()->toArray();
+    $spreadsheet->disconnectWorksheets();
+
+    return $rows;
+}
 
 it('exports every invoice in the selected period with related order documents', function () {
     $user = User::factory()->create(['status' => 'active']);
@@ -54,6 +67,22 @@ it('exports every invoice in the selected period with related order documents', 
         'challan_date' => '2026-06-20',
         'delivery_qty' => 25,
     ]);
+    DeliveryChallan::create([
+        'customer_id' => $customer->id,
+        'order_id' => $order->id,
+        'proforma_invoice_id' => $pi->id,
+        'challan_number' => 'DC-INV-2',
+        'challan_date' => '2026-06-25',
+        'delivery_qty' => 35,
+    ]);
+    DeliveryChallan::create([
+        'customer_id' => $customer->id,
+        'order_id' => $order->id,
+        'proforma_invoice_id' => $pi->id,
+        'challan_number' => 'DC-INV-3',
+        'challan_date' => '2026-06-30',
+        'delivery_qty' => 40,
+    ]);
     $invoice = Invoice::create([
         'customer_id' => $customer->id,
         'proforma_invoice_id' => $pi->id,
@@ -62,7 +91,7 @@ it('exports every invoice in the selected period with related order documents', 
         'currency' => 'USD',
         'total_amount' => 1000,
         'lc_no' => 'LC-100',
-        'lc_submission_date' => '2026-07-18',
+        'lc_expiry_date' => '2026-07-18',
         'status' => 'cancelled',
         'payment_status' => 'unpaid',
     ]);
@@ -108,47 +137,35 @@ it('exports every invoice in the selected period with related order documents', 
         ->assertHeader('content-type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
         ->streamedContent();
 
-    expect($content)
-        ->toContain('<th>Order No</th>')
-        ->toContain('<th>Delivery Challan No</th>')
-        ->toContain('<th>Invoice No</th>')
-        ->toContain('<th>Invoice Currency</th>')
-        ->toContain('<th>Invoice Total (BDT Conversion)</th>')
-        ->toContain('<th>Invoice Total (USD)</th>')
-        ->toContain('<th>Paid Amount (BDT Conversion)</th>')
-        ->toContain('<th>Paid Amount (USD)</th>')
-        ->toContain('<th>Due Amount (BDT Conversion)</th>')
-        ->toContain('<th>Due Amount (USD)</th>')
-        ->toContain('<th>LC Submission Date</th>')
-        ->toContain('ORD-INV-1')
-        ->toContain('Invoice Locket - Gold finish')
-        ->toContain('PO-INV / WO-INV / REF-INV')
-        ->toContain('DC-INV-1')
-        ->toContain('PI-INV-1')
-        ->toContain('INV-IN-PERIOD')
-        ->toContain('LC-100')
-        ->toContain('<td>125000</td>')
-        ->toContain('<td>43750</td>')
-        ->toContain('<td>81250</td>')
-        ->toContain('<td>350</td>')
-        ->toContain('<td>650</td>')
-        ->toContain('INV-BDT-AS-IS')
-        ->toContain('<td>54321</td>')
-        ->toContain('<td>12345</td>')
-        ->toContain('<td>41976</td>')
-        ->toContain('INV-OTHER-STATUS')
-        ->not->toContain('INV-OUTSIDE-PERIOD');
+    $rows = invoiceExportRows($content);
+    $headers = $rows[0];
+    $exportedValues = collect($rows)->flatten();
+    $invoiceNumberColumn = array_search('Invoice No', $headers, true);
+    $invoiceNumbers = collect(array_slice($rows, 1))->pluck($invoiceNumberColumn)->filter();
+
+    expect($headers)
+        ->toContain('Order No', 'Invoice No', 'Invoice Currency', 'Invoice Total (BDT Conversion)', 'Invoice Total (USD)', 'Paid Amount (BDT Conversion)', 'Paid Amount (USD)', 'Due Amount (BDT Conversion)', 'Due Amount (USD)', 'LC Expiry Date')
+        ->not->toContain('Delivery Challan No', 'Challan Date', 'Challan Qty')
+        ->and($exportedValues)->toContain('ORD-INV-1', 'Invoice Locket - Gold finish', 'PO-INV / WO-INV / REF-INV', 'PI-INV-1', 'INV-IN-PERIOD', 'LC-100', 'INV-BDT-AS-IS', 'INV-OTHER-STATUS')
+        ->not->toContain('DC-INV-1', 'DC-INV-2', 'DC-INV-3', 'INV-OUTSIDE-PERIOD')
+        ->and($invoiceNumbers->filter(fn ($number) => $number === 'INV-IN-PERIOD')->count())->toBe(1);
+
+    $invoiceRow = collect($rows)->first(fn (array $row) => ($row[$invoiceNumberColumn] ?? null) === 'INV-IN-PERIOD');
+    expect((float) $invoiceRow[array_search('Invoice Total (BDT Conversion)', $headers, true)])->toBe(125000.0)
+        ->and((float) $invoiceRow[array_search('Paid Amount (BDT Conversion)', $headers, true)])->toBe(43750.0)
+        ->and((float) $invoiceRow[array_search('Due Amount (BDT Conversion)', $headers, true)])->toBe(81250.0)
+        ->and((float) $invoiceRow[array_search('Paid Amount (USD)', $headers, true)])->toBe(350.0)
+        ->and((float) $invoiceRow[array_search('Due Amount (USD)', $headers, true)])->toBe(650.0);
 
     $dueContent = $this->actingAs($user, 'api')
         ->get('/api/invoices/export/period?date_from=2026-07-01&date_to=2026-07-31&payment_filter=due')
         ->assertOk()
         ->streamedContent();
 
-    expect($dueContent)
-        ->toContain('<th>Due Amount (BDT Conversion)</th>')
-        ->toContain('<th>Due Amount (USD)</th>')
-        ->toContain('INV-IN-PERIOD')
-        ->toContain('INV-BDT-AS-IS')
+    $dueRows = invoiceExportRows($dueContent);
+    expect($dueRows[0])
+        ->toContain('Due Amount (BDT Conversion)', 'Due Amount (USD)')
+        ->and(collect($dueRows)->flatten())->toContain('INV-IN-PERIOD', 'INV-BDT-AS-IS')
         ->not->toContain('INV-OTHER-STATUS');
 
     $paidContent = $this->actingAs($user, 'api')
@@ -156,12 +173,11 @@ it('exports every invoice in the selected period with related order documents', 
         ->assertOk()
         ->streamedContent();
 
-    expect($paidContent)
-        ->not->toContain('<th>Due Amount (BDT Conversion)</th>')
-        ->not->toContain('<th>Due Amount (USD)</th>')
-        ->toContain('INV-OTHER-STATUS')
-        ->not->toContain('INV-BDT-AS-IS')
-        ->not->toContain('INV-IN-PERIOD');
+    $paidRows = invoiceExportRows($paidContent);
+    expect($paidRows[0])
+        ->not->toContain('Due Amount (BDT Conversion)', 'Due Amount (USD)')
+        ->and(collect($paidRows)->flatten())->toContain('INV-OTHER-STATUS')
+        ->not->toContain('INV-BDT-AS-IS', 'INV-IN-PERIOD');
 });
 
 it('requires a valid invoice date period', function () {

@@ -184,7 +184,12 @@ function OrderEditPage() {
 
     const onSelectCustomer = (customer) => {
         setCustomerForm(customerFormFromCustomer(customer));
-        setOrderForm((current) => ({ ...current, customer_id: stringifyValue(customer.id) }));
+        setOrderForm((current) => ({
+            ...current,
+            customer_id: stringifyValue(customer.id),
+            currency: customer.payment_currency || 'BDT',
+            payment_type: customer.payment_type || '',
+        }));
         setSelectedCustomerId(stringifyValue(customer.id));
         setSelectedCustomerName(customer.name || customer.mobile || '');
     };
@@ -232,6 +237,7 @@ function OrderEditPage() {
                     />
                     <OrderSection
                         form={orderForm}
+                        itemCurrency={customerForm.payment_currency}
                         onChange={onOrderChange}
                         onGenerateOrderNumber={onGenerateOrderNumber}
                         error={error}

@@ -8,6 +8,7 @@ use App\Models\Invoice;
 use App\Models\Order;
 use App\Support\XlsxDownload;
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
 use Illuminate\Validation\Rule;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
@@ -34,9 +35,6 @@ class InvoiceExportService
         'Yarn Qty',
         'Material Amount (BDT)',
         'Material Amount (USD)',
-        'Delivery Challan No',
-        'Challan Date',
-        'Challan Qty',
         'PI No',
         'PI Date',
         'Invoice No',
@@ -49,7 +47,7 @@ class InvoiceExportService
         'Due Amount (BDT Conversion)',
         'Due Amount (USD)',
         'LC Number',
-        'LC Submission Date',
+        'LC Expiry Date',
     ];
 
     public function handle(Request $request): StreamedResponse
@@ -92,12 +90,10 @@ class InvoiceExportService
                     'proformaInvoice:id,pi_number,pi_date',
                     'orders.customer:id,name',
                     'orders.items',
-                    'orders.deliveryChallans.proformaInvoice:id,pi_number,pi_date',
                     'orders.proformaInvoice:id,order_id,pi_number,pi_date',
                     'orders.proformaInvoices:id,pi_number,pi_date',
                     'legacyOrders.customer:id,name',
                     'legacyOrders.items',
-                    'legacyOrders.deliveryChallans.proformaInvoice:id,pi_number,pi_date',
                     'legacyOrders.proformaInvoice:id,order_id,pi_number,pi_date',
                     'legacyOrders.proformaInvoices:id,pi_number,pi_date',
                 ])
@@ -120,21 +116,7 @@ class InvoiceExportService
                             ->unique('id')
                             ->values();
 
-                        if ($orders->isEmpty()) {
-                            $this->writeRow($this->row($invoice, includeDueColumns: $includeDueColumns, usdToBdtRate: $usdToBdtRate));
-                            continue;
-                        }
-
-                        foreach ($orders as $order) {
-                            $items = $order->items->isEmpty() ? collect([null]) : $order->items;
-                            $challans = $order->deliveryChallans->isEmpty() ? collect([null]) : $order->deliveryChallans;
-
-                            foreach ($items as $item) {
-                                foreach ($challans as $challan) {
-                                    $this->writeRow($this->row($invoice, $order, $item, $challan, $includeDueColumns, $usdToBdtRate));
-                                }
-                            }
-                        }
+                        $this->writeRow($this->row($invoice, $orders, $includeDueColumns, $usdToBdtRate));
                     }
                 });
 
@@ -144,31 +126,47 @@ class InvoiceExportService
 
     private function row(
         Invoice $invoice,
-        ?Order $order = null,
-        mixed $item = null,
-        mixed $challan = null,
+        Collection $orders,
         bool $includeDueColumns = true,
         float $usdToBdtRate = 120,
     ): array
     {
-        $itemDetails = collect([$item?->item_name, $item?->description])
-            ->filter(fn ($value) => filled($value))
-            ->implode(' - ');
-        $references = collect([$order?->po_number, $order?->work_order_number, $order?->reference_number])
-            ->filter(fn ($value) => filled($value))
-            ->implode(' / ');
-        $proformaInvoice = $challan?->proformaInvoice
-            ?? $invoice->proformaInvoice
-            ?? $order?->proformaInvoice
-            ?? $order?->proformaInvoices?->first();
-        $orderCurrency = $this->exportCurrency($item?->currency, $order?->currency);
-        [$unitPriceBdt, $unitPriceUsd] = $this->splitCurrencyAmount($item?->unit_price, $orderCurrency);
-        [$amountBdt, $amountUsd] = $this->splitCurrencyAmount($item?->line_total, $orderCurrency);
-        [$materialAmountBdt, $materialAmountUsd] = $this->splitCurrencyAmount(
-            $order?->material_amount,
-            $this->exportCurrency($order?->currency)
-        );
-        $invoiceCurrency = $this->exportCurrency($invoice->currency, $order?->currency);
+        $itemRows = $orders->flatMap(fn (Order $order) => $order->items->map(fn ($item) => [
+            'order' => $order,
+            'item' => $item,
+        ]));
+        $proformaInvoices = collect([$invoice->proformaInvoice])
+            ->merge($orders->flatMap(fn (Order $order) => collect([$order->proformaInvoice])->merge($order->proformaInvoices)))
+            ->filter()
+            ->unique('id')
+            ->values();
+        $unitPricesBdt = collect();
+        $unitPricesUsd = collect();
+        $amountBdt = 0;
+        $amountUsd = 0;
+
+        foreach ($itemRows as $itemRow) {
+            $itemCurrency = $this->exportCurrency($itemRow['item']->currency, $itemRow['order']->currency);
+            [$itemUnitPriceBdt, $itemUnitPriceUsd] = $this->splitCurrencyAmount($itemRow['item']->unit_price, $itemCurrency);
+            [$itemAmountBdt, $itemAmountUsd] = $this->splitCurrencyAmount($itemRow['item']->line_total, $itemCurrency);
+            $unitPricesBdt->push($itemUnitPriceBdt);
+            $unitPricesUsd->push($itemUnitPriceUsd);
+            $amountBdt += (float) ($itemAmountBdt ?? 0);
+            $amountUsd += (float) ($itemAmountUsd ?? 0);
+        }
+
+        $materialAmountBdt = 0;
+        $materialAmountUsd = 0;
+        foreach ($orders as $order) {
+            [$orderMaterialBdt, $orderMaterialUsd] = $this->splitCurrencyAmount(
+                $order->material_amount,
+                $this->exportCurrency($order->currency)
+            );
+            $materialAmountBdt += (float) ($orderMaterialBdt ?? 0);
+            $materialAmountUsd += (float) ($orderMaterialUsd ?? 0);
+        }
+
+        $invoiceCurrency = $this->exportCurrency($invoice->currency, $orders->first()?->currency);
         $invoiceTotal = (float) ($invoice->total_amount ?? 0);
         $paidAmount = (float) ($invoice->payments_sum_paid_amount ?? 0);
         $dueAmount = max(0, $invoiceTotal - $paidAmount);
@@ -177,29 +175,38 @@ class InvoiceExportService
         [$dueAmountBdt, $dueAmountUsd] = $this->invoiceCurrencyAmounts($dueAmount, $invoiceCurrency, $usdToBdtRate);
 
         $row = [
-            $order?->order_number,
-            $order?->order_date,
-            $order?->delivery_date,
-            $order?->customer?->name ?? $invoice->customer?->name,
-            $item?->item_code,
-            $itemDetails,
-            $item?->item_type,
-            $references,
-            $item?->quantity ?? $order?->ordered_qty,
-            $orderCurrency,
-            $unitPriceBdt,
-            $unitPriceUsd,
-            $amountBdt,
-            $amountUsd,
-            $order?->pp_qty,
-            $order?->yarn_qty,
-            $materialAmountBdt,
-            $materialAmountUsd,
-            $challan?->challan_number,
-            $challan?->challan_date,
-            $challan?->delivery_qty,
-            $proformaInvoice?->pi_number,
-            $proformaInvoice?->pi_date,
+            $this->joinedValues($orders->pluck('order_number')),
+            $this->joinedValues($orders->pluck('order_date')),
+            $this->joinedValues($orders->pluck('delivery_date')),
+            $this->joinedValues($orders->pluck('customer.name')->push($invoice->customer?->name)),
+            $this->joinedValues($itemRows->pluck('item.item_code')),
+            $this->joinedValues($itemRows->map(fn (array $itemRow) => collect([
+                $itemRow['item']->item_name,
+                $itemRow['item']->description,
+            ])->filter(fn ($value) => filled($value))->implode(' - '))),
+            $this->joinedValues($itemRows->pluck('item.item_type')),
+            $this->joinedValues($orders->map(fn (Order $order) => collect([
+                $order->po_number,
+                $order->work_order_number,
+                $order->reference_number,
+            ])->filter(fn ($value) => filled($value))->implode(' / '))),
+            $itemRows->isNotEmpty()
+                ? $itemRows->sum(fn (array $itemRow) => (float) ($itemRow['item']->quantity ?? 0))
+                : $orders->sum(fn (Order $order) => (float) ($order->ordered_qty ?? 0)),
+            $this->joinedValues($itemRows->map(fn (array $itemRow) => $this->exportCurrency(
+                $itemRow['item']->currency,
+                $itemRow['order']->currency
+            ))),
+            $this->joinedValues($unitPricesBdt),
+            $this->joinedValues($unitPricesUsd),
+            $amountBdt ?: null,
+            $amountUsd ?: null,
+            $orders->sum(fn (Order $order) => (float) ($order->pp_qty ?? 0)),
+            $orders->sum(fn (Order $order) => (float) ($order->yarn_qty ?? 0)),
+            $materialAmountBdt ?: null,
+            $materialAmountUsd ?: null,
+            $this->joinedValues($proformaInvoices->pluck('pi_number')),
+            $this->joinedValues($proformaInvoices->pluck('pi_date')),
             $invoice->invoice_number,
             $invoice->invoice_date,
             $invoiceCurrency,
@@ -213,9 +220,19 @@ class InvoiceExportService
             array_push($row, $dueAmountBdt, $dueAmountUsd);
         }
 
-        array_push($row, $invoice->lc_no, $invoice->lc_submission_date);
+        array_push($row, $invoice->lc_no, $invoice->lc_expiry_date);
 
         return array_map($this->escapeSpreadsheetFormula(...), $row);
+    }
+
+    private function joinedValues(Collection $values): mixed
+    {
+        $values = $values
+            ->filter(fn ($value) => filled($value))
+            ->unique()
+            ->values();
+
+        return $values->count() === 1 ? $values->first() : $values->implode(' | ');
     }
 
     /**

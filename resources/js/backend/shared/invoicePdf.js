@@ -34,9 +34,22 @@ export default function generateInvoicePdf(doc, autoTable, invoice, options = {}
         documentNumberLabel: 'Invoice No',
         showBrandCoordinator: false,
         metadataRows: [
-            ['LC No', firstPresent(invoice.lc_no, '-'), 'LC Submission Date', firstPresent(invoice.lc_submission_date, '-')],
+            ['LC No', firstPresent(invoice.lc_no, '-'), 'LC Expiry Date', firstPresent(invoice.lc_expiry_date, '-')],
         ],
         signatureImage: options.signatureImage,
         includeVariations: false,
+        itemTableColumnStyles: {
+            0: { cellWidth: 7 },
+            1: { cellWidth: 20 },
+            2: { cellWidth: 17 },
+            3: { cellWidth: 18 },
+            4: { cellWidth: 28 },
+            5: { cellWidth: 16 },
+            6: { cellWidth: 14, halign: 'right' },
+            7: { cellWidth: 10 },
+            8: { cellWidth: 14, halign: 'right' },
+            9: { cellWidth: 18, halign: 'right' },
+            10: { cellWidth: 20, halign: 'right' },
+        },
     });
 }

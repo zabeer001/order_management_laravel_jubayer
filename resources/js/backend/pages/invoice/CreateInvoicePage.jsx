@@ -13,7 +13,7 @@ const EMPTY_FORM = {
     proforma_invoice_id: '',
     invoice_number: '',
     lc_no: '',
-    lc_submission_date: '',
+    lc_expiry_date: '',
     document_type: 'invoice',
     invoice_date: '',
     currency: 'BDT',
@@ -115,8 +115,8 @@ function InvoiceForm({
                 <input type="text" name="lc_no" className="input input-bordered w-full" value={form.lc_no} onChange={onFieldChange} />
             </label>
             <label className="form-control w-full">
-                <span className="label-text mb-2">LC Submission Date</span>
-                <input type="date" name="lc_submission_date" className="input input-bordered w-full" value={form.lc_submission_date} onChange={onFieldChange} />
+                <span className="label-text mb-2">LC Expiry Date</span>
+                <input type="date" name="lc_expiry_date" className="input input-bordered w-full" value={form.lc_expiry_date} onChange={onFieldChange} />
             </label>
             <div className="form-control w-full md:col-span-2">
                 <span className="label-text mb-2">Proforma Invoice</span>

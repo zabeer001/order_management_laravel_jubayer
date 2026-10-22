@@ -15,6 +15,10 @@ function buildItemsUrl(params = {}) {
         query.set('search', params.search);
     }
 
+    if (params.currency) {
+        query.set('currency', params.currency);
+    }
+
     const queryString = query.toString();
     return queryString ? `/api/items?${queryString}` : '/api/items';
 }

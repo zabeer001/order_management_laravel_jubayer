@@ -53,7 +53,7 @@ function ShowInvoicePage() {
                             <DetailStat title="Payment Status" value={invoice.payment_status} />
                             <DetailStat title="Invoice Date" value={invoice.invoice_date} />
                             <DetailStat title="LC No." value={invoice.lc_no} />
-                            <DetailStat title="LC Submission Date" value={invoice.lc_submission_date} />
+                            <DetailStat title="LC Expiry Date" value={invoice.lc_expiry_date} />
                             <DetailStat title="Currency" value={invoice.currency} />
                             <DetailStat title="Total" value={formatAmount(invoice.total_amount, invoice.currency)} />
                             <DetailStat title="Paid" value={formatAmount(invoice.paid_total, invoice.currency)} />

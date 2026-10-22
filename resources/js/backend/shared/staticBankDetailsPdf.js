@@ -13,14 +13,15 @@ const BANK_ACCOUNTS = [
     },
 ];
 
-function drawBankAccount(doc, account, x, y, width) {
+function drawBankAccount(doc, account, x, y, width, options = {}) {
     const labelWidth = 28;
     const valueWidth = width - labelWidth - 2;
-    const lineHeight = 3.8;
+    const fontSize = options.fontSize ?? 7.5;
+    const lineHeight = options.lineHeight ?? 3.8;
     let rowY = y;
 
     doc.setFont('helvetica', 'bold');
-    doc.setFontSize(9);
+    doc.setFontSize(options.headingFontSize ?? 9);
     doc.text(`${account.title}:`, x, rowY);
     rowY += 6;
 
@@ -29,9 +30,9 @@ function drawBankAccount(doc, account, x, y, width) {
         const rowHeight = Math.max(lineHeight, wrappedValue.length * lineHeight);
 
         doc.setFont('helvetica', 'bold');
-        doc.setFontSize(7.5);
+        doc.setFontSize(fontSize);
         doc.text(label, x, rowY);
-        doc.setFont('helvetica', 'normal');
+        doc.setFont('helvetica', options.boldValues ? 'bold' : 'normal');
         doc.text(wrappedValue, x + labelWidth, rowY);
         rowY += rowHeight + 1.2;
     });
@@ -39,13 +40,14 @@ function drawBankAccount(doc, account, x, y, width) {
     return rowY;
 }
 
-function staticBankDetailsHeight(doc, width = 182) {
+function staticBankDetailsHeight(doc, width = 182, options = {}) {
     const labelWidth = 28;
     const valueWidth = width - labelWidth - 2;
-    const lineHeight = 3.8;
+    const fontSize = options.fontSize ?? 7.5;
+    const lineHeight = options.lineHeight ?? 3.8;
 
     doc.setFont('helvetica', 'normal');
-    doc.setFontSize(7.5);
+    doc.setFontSize(fontSize);
 
     return 6 + BANK_ACCOUNTS[0].rows.reduce((height, [, rowValue]) => {
         const wrappedValue = doc.splitTextToSize(rowValue, valueWidth);
@@ -57,8 +59,8 @@ function drawStaticBankDetails(doc, y, options = {}) {
     const x = options.x ?? 14;
     const width = options.width ?? 182;
 
-    doc.setTextColor(17, 24, 39);
-    return drawBankAccount(doc, BANK_ACCOUNTS[0], x, y, width);
+    doc.setTextColor(options.black ? 0 : 17, options.black ? 0 : 24, options.black ? 0 : 39);
+    return drawBankAccount(doc, BANK_ACCOUNTS[0], x, y, width, options);
 }
 
 export { BANK_ACCOUNTS, drawStaticBankDetails, staticBankDetailsHeight };

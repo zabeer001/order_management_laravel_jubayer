@@ -59,7 +59,7 @@ it('exports payments in the selected period with all related documents', functio
         'invoice_date' => '2026-07-15',
         'currency' => 'USD',
         'lc_no' => 'LC-PAY-1',
-        'lc_submission_date' => '2026-07-18',
+        'lc_expiry_date' => '2026-07-18',
         'status' => 'cancelled',
         'payment_status' => 'unpaid',
     ]);

@@ -28,7 +28,7 @@ function EditInvoicePage() {
             proforma_invoice_id: String(invoice.proforma_invoice_id || ''),
             invoice_number: invoice.invoice_number || '',
             lc_no: invoice.lc_no || '',
-            lc_submission_date: invoice.lc_submission_date || '',
+            lc_expiry_date: invoice.lc_expiry_date || '',
             document_type: invoice.document_type || 'invoice',
             invoice_date: invoice.invoice_date || '',
             currency: invoice.currency || 'BDT',

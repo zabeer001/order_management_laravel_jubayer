@@ -15,7 +15,7 @@ class Invoice extends Model
         'proforma_invoice_id',
         'invoice_number',
         'lc_no',
-        'lc_submission_date',
+        'lc_expiry_date',
         'document_type',
         'invoice_date',
         'currency',

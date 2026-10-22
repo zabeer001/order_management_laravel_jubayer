@@ -82,7 +82,7 @@ class InvoiceStoreService
             'order_id' => ['nullable', 'integer', 'exists:orders,id'],
             'invoice_number' => ['nullable', 'string', 'max:255', Rule::unique('invoices', 'invoice_number')],
             'lc_no' => ['nullable', 'string', 'max:255'],
-            'lc_submission_date' => ['nullable', 'date'],
+            'lc_expiry_date' => ['nullable', 'date'],
             'document_type' => ['nullable', 'string', 'max:255'],
             'invoice_date' => ['nullable', 'date'],
             'currency' => ['nullable', 'string', Rule::in(['BDT', 'USD'])],

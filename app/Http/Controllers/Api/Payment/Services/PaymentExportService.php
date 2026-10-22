@@ -175,7 +175,7 @@ class PaymentExportService
             $invoice?->invoice_date,
             $invoiceCurrency,
             $invoice?->lc_no,
-            $invoice?->lc_submission_date,
+            $invoice?->lc_expiry_date,
             $payment->payment_date,
             $payment->payment_method,
             $payment->reference_number,

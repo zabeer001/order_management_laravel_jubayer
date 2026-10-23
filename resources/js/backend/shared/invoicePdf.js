@@ -38,6 +38,8 @@ export default function generateInvoicePdf(doc, autoTable, invoice, options = {}
         ],
         signatureImage: options.signatureImage,
         includeVariations: false,
+        itemTableFontSize: 7,
+        forceSinglePage: false,
         itemTableColumnStyles: {
             0: { cellWidth: 7 },
             1: { cellWidth: 20 },

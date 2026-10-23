@@ -84,28 +84,28 @@ function variantDetails(variant) {
     return details.length ? details.join('\n') : '-';
 }
 
-function addPageNumbers(doc) {
+function addPageNumbers(doc, fontScale = 1) {
     const pages = doc.getNumberOfPages();
 
     for (let page = 1; page <= pages; page += 1) {
         doc.setPage(page);
         doc.setFont('helvetica', 'bold');
-        doc.setFontSize(9);
+        doc.setFontSize(9 * fontScale);
         doc.setTextColor(0, 0, 0);
         doc.text(`Page ${page} of ${pages}`, 196, 289, { align: 'right' });
     }
 }
 
-function secondaryDetailsHeight(doc, details, width = 88) {
+function secondaryDetailsHeight(doc, details, width = 88, fontScale = 1) {
     if (!details?.lines?.length) {
         return 10;
     }
 
     doc.setFont('helvetica', 'bold');
-    doc.setFontSize(9);
+    doc.setFontSize(9 * fontScale);
 
     return 10 + details.lines.reduce((height, line) => (
-        height + (doc.splitTextToSize(value(line), width).length * 4)
+        height + (doc.splitTextToSize(value(line), width).length * 4 * fontScale)
     ), 0);
 }
 
@@ -114,16 +114,17 @@ function drawSecondaryDetails(doc, y, details, options = {}) {
     const width = options.width ?? 88;
 
     doc.setFont('helvetica', 'bold');
-    doc.setFontSize(10);
+    const fontScale = options.fontScale ?? 1;
+    doc.setFontSize(10 * fontScale);
     doc.text(value(details?.title, 'Details'), x, y);
     doc.setFont('helvetica', 'bold');
-    doc.setFontSize(9);
+    doc.setFontSize(9 * fontScale);
 
     let currentY = y + 6;
     (details?.lines || []).forEach((line) => {
         const wrappedLine = doc.splitTextToSize(value(line), width);
         doc.text(wrappedLine, x, currentY);
-        currentY += wrappedLine.length * 4;
+        currentY += wrappedLine.length * 4 * fontScale;
     });
 
     return currentY + 4;
@@ -138,6 +139,16 @@ export default function generateProformaInvoicePdf(doc, autoTable, proformaInvoi
     const includeVariations = options.includeVariations === true;
     const useOrderTableColumns = options.useOrderTableColumns === true;
     const items = includeVariations ? orderItems(proformaInvoice) : baseOrderItems(proformaInvoice);
+    const densityUnits = items.reduce((total, row) => {
+        const itemText = [row.item?.item_name, row.item?.description, variantDetails(row.variant)]
+            .filter(Boolean)
+            .join(' ');
+
+        return total + Math.max(1, Math.ceil(itemText.length / 55));
+    }, 0);
+    const fontScale = options.forceSinglePage === false || densityUnits <= 6
+        ? 1
+        : 6 / densityUnits;
     const currency = value(proformaInvoice.currency, 'BDT');
     const totalQuantity = items.reduce((total, row) => total + Number(row.variant?.quantity ?? row.item.quantity ?? 0), 0);
     const totalWeight = calculateOrdersTotalWeight(orders);
@@ -165,12 +176,13 @@ export default function generateProformaInvoicePdf(doc, autoTable, proformaInvoi
         documentNumber: value(proformaInvoice.pi_number),
         signatureImage: options.signatureImage,
         emphasized: true,
+        fontScale,
     });
 
     const addressBottom = drawCustomerAddressBoxes(doc, customer, 39, {
-        fontSize: 9,
-        headerFontSize: 10,
-        lineHeight: 3.8,
+        fontSize: 9 * fontScale,
+        headerFontSize: 10 * fontScale,
+        lineHeight: 3.8 * fontScale,
         boldDetails: true,
         black: true,
     });
@@ -181,7 +193,7 @@ export default function generateProformaInvoicePdf(doc, autoTable, proformaInvoi
         margin: { left: 14, right: 14 },
         tableWidth: 182,
         body: metadataRows,
-        styles: { font: 'helvetica', fontSize: 9, fontStyle: 'bold', cellPadding: 1.5, textColor: [0, 0, 0] },
+        styles: { font: 'helvetica', fontSize: 9 * fontScale, fontStyle: 'bold', cellPadding: 1.5 * fontScale, textColor: [0, 0, 0] },
         columnStyles: { 0: { fontStyle: 'bold' }, 2: { fontStyle: 'bold' } },
     });
 
@@ -192,7 +204,7 @@ export default function generateProformaInvoicePdf(doc, autoTable, proformaInvoi
             margin: { left: 14, right: 14 },
             head: [['Total Weight', 'Total Order Qty', `Grand Total (${currency})`]],
             body: [[`${number(totalWeightKg)} kg`, number(totalQuantity, 0), number(grandTotal)]],
-            styles: { halign: 'center', fontSize: 9, fontStyle: 'bold', cellPadding: 2.2, lineColor: [0, 0, 0], lineWidth: 0.2, textColor: [0, 0, 0] },
+            styles: { halign: 'center', fontSize: 9 * fontScale, fontStyle: 'bold', cellPadding: 2.2 * fontScale, lineColor: [0, 0, 0], lineWidth: 0.2, textColor: [0, 0, 0] },
             headStyles: { fillColor: [243, 244, 246], textColor: [0, 0, 0], fontStyle: 'bold' },
         });
     }
@@ -240,7 +252,7 @@ export default function generateProformaInvoicePdf(doc, autoTable, proformaInvoi
             : includeVariations
             ? ['', '', '', '', '', '', '', '', `${number(totalWeightKg)} kg`, '', number(totalQuantity, 0), 'Grand Total', number(grandTotal)]
             : ['', '', '', '', '', '', `${number(totalWeightKg)} kg`, '', number(totalQuantity, 0), 'Grand Total', number(grandTotal)]],
-        styles: { fontSize: 7, fontStyle: 'bold', cellPadding: 1.5, lineColor: [0, 0, 0], lineWidth: 0.15, overflow: 'linebreak', textColor: [0, 0, 0] },
+        styles: { fontSize: (options.itemTableFontSize ?? 7.5) * fontScale, fontStyle: 'bold', cellPadding: 1.5 * fontScale, lineColor: [0, 0, 0], lineWidth: 0.15, overflow: 'linebreak', textColor: [0, 0, 0] },
         headStyles: { fillColor: [243, 244, 246], textColor: [0, 0, 0], fontStyle: 'bold' },
         footStyles: { fillColor: [243, 244, 246], textColor: [0, 0, 0], fontStyle: 'bold' },
         columnStyles: useOrderTableColumns ? {
@@ -291,9 +303,9 @@ export default function generateProformaInvoicePdf(doc, autoTable, proformaInvoi
                 value(pdfPlainText(proformaInvoice.amount_in_words)),
             ]],
             styles: {
-                fontSize: 9,
+                fontSize: 9 * fontScale,
                 fontStyle: 'bold',
-                cellPadding: 2,
+                cellPadding: 2 * fontScale,
                 lineColor: [0, 0, 0],
                 lineWidth: 0.15,
                 overflow: 'linebreak',
@@ -313,14 +325,14 @@ export default function generateProformaInvoicePdf(doc, autoTable, proformaInvoi
         customer.notes ? `Remarks: ${pdfPlainText(customer.notes)}` : '',
     ].filter(Boolean);
     doc.setFont('helvetica', 'bold');
-    doc.setFontSize(9);
+    doc.setFontSize(9 * fontScale);
     const wrappedTerms = doc.splitTextToSize(terms.join('\n'), 84);
-    const termsHeight = showPaymentTerms ? 10 + (wrappedTerms.length * 4) : 0;
+    const termsHeight = showPaymentTerms ? 10 + (wrappedTerms.length * 4 * fontScale) : 0;
     const secondaryX = showPaymentTerms ? 108 : 14;
     const secondaryWidth = showPaymentTerms ? 88 : 182;
     const secondaryHeight = options.secondaryDetails
-        ? secondaryDetailsHeight(doc, options.secondaryDetails, secondaryWidth)
-        : staticBankDetailsHeight(doc, 88, { fontSize: 8.5, lineHeight: 4.2 });
+        ? secondaryDetailsHeight(doc, options.secondaryDetails, secondaryWidth, fontScale)
+        : staticBankDetailsHeight(doc, 88, { fontSize: 8.5 * fontScale, lineHeight: 4.2 * fontScale });
 
     const detailsHeight = Math.max(termsHeight, secondaryHeight);
     if (!documentSignatureFooterFits(y + detailsHeight + 6, options.signatureImage)) {
@@ -330,21 +342,21 @@ export default function generateProformaInvoicePdf(doc, autoTable, proformaInvoi
 
     if (showPaymentTerms) {
         doc.setFont('helvetica', 'bold');
-        doc.setFontSize(10);
+        doc.setFontSize(10 * fontScale);
         doc.text('Payment Terms', 14, y);
         doc.setFont('helvetica', 'bold');
-        doc.setFontSize(9);
+        doc.setFontSize(9 * fontScale);
         doc.text(wrappedTerms, 14, y + 6);
     }
     const termsBottom = showPaymentTerms ? y + termsHeight : y;
     const secondaryBottom = options.secondaryDetails
-        ? drawSecondaryDetails(doc, y, options.secondaryDetails, { x: secondaryX, width: secondaryWidth })
+        ? drawSecondaryDetails(doc, y, options.secondaryDetails, { x: secondaryX, width: secondaryWidth, fontScale })
         : drawStaticBankDetails(doc, y, {
             x: 108,
             width: 88,
-            fontSize: 8.5,
-            headingFontSize: 10,
-            lineHeight: 4.2,
+            fontSize: 8.5 * fontScale,
+            headingFontSize: 10 * fontScale,
+            lineHeight: 4.2 * fontScale,
             boldValues: true,
             black: true,
         });
@@ -354,7 +366,8 @@ export default function generateProformaInvoicePdf(doc, autoTable, proformaInvoi
         left: 'Created by',
         right: 'Authorized by',
         emphasized: true,
+        fontSize: 10 * fontScale,
     });
 
-    addPageNumbers(doc);
+    addPageNumbers(doc, fontScale);
 }

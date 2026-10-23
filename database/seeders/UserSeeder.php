@@ -23,11 +23,11 @@ class UserSeeder extends Seeder
         );
 
         User::updateOrCreate(
-            ['email' => 'admin@gmail.com'],
+            ['email' => 'binzabirtareq@gmail.com'],
             [
                 'name' => 'Admin User',
                 'role' => 'admin',
-                'password' => Hash::make('admin12345'),
+                'password' => Hash::make('jabirasgoeaskdkjfvndsvasd353@'),
             ]
         );
 

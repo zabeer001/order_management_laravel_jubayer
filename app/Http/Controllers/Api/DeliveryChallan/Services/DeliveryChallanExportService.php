@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api\DeliveryChallan\Services;
 
 use App\Http\Controllers\Api\Concerns\ExportsCurrencyColumns;
+use App\Models\CompanySetting;
 use App\Models\Order;
 use App\Support\XlsxDownload;
 use Illuminate\Http\Request;
@@ -27,6 +28,7 @@ class DeliveryChallanExportService
         'Unit Price (USD)',
         'Amount (BDT)',
         'Amount (USD)',
+        'Total (BDT)',
         'PP Qty',
         'Yarn Qty',
         'Material Amount (BDT)',
@@ -46,8 +48,10 @@ class DeliveryChallanExportService
             'challan_date_to' => ['nullable', 'date', 'after_or_equal:challan_date_from'],
         ]);
         $fileName = 'order-challans-'.now()->format('Y-m-d').'.xlsx';
+        $usdToBdtRate = (float) (CompanySetting::query()->value('usd_to_bdt_rate') ?: 120);
+        $usdToBdtRate = $usdToBdtRate > 0 ? $usdToBdtRate : 120;
 
-        return XlsxDownload::fromHtml($fileName, function () use ($validated): void {
+        return XlsxDownload::fromHtml($fileName, function () use ($validated, $usdToBdtRate): void {
             echo "\xEF\xBB\xBF";
             echo '<html xmlns:x="urn:schemas-microsoft-com:office:excel"><head>';
             echo '<meta charset="UTF-8"><style>';
@@ -98,7 +102,7 @@ class DeliveryChallanExportService
                         );
                 })
                 ->orderBy('id')
-                ->chunkById(200, function ($orders): void {
+                ->chunkById(200, function ($orders) use ($usdToBdtRate): void {
                     foreach ($orders as $order) {
                         $items = $order->items->isEmpty() ? collect([null]) : $order->items;
                         $documents = $this->documents($order);
@@ -109,7 +113,8 @@ class DeliveryChallanExportService
                                     $order,
                                     $item,
                                     $document['challan'],
-                                    $document['proforma_invoice']
+                                    $document['proforma_invoice'],
+                                    $usdToBdtRate
                                 );
 
                                 echo '<tr>';
@@ -155,7 +160,8 @@ class DeliveryChallanExportService
         Order $order,
         mixed $item = null,
         mixed $challan = null,
-        mixed $proformaInvoice = null
+        mixed $proformaInvoice = null,
+        float $usdToBdtRate = 120
     ): array
     {
         $itemDetails = collect([$item?->item_name, $item?->description])
@@ -167,6 +173,9 @@ class DeliveryChallanExportService
         $currency = $this->exportCurrency($item?->currency, $order->currency);
         [$unitPriceBdt, $unitPriceUsd] = $this->splitCurrencyAmount($item?->unit_price, $currency);
         [$amountBdt, $amountUsd] = $this->splitCurrencyAmount($item?->line_total, $currency);
+        $totalBdt = $amountUsd !== null
+            ? round((float) $amountUsd * $usdToBdtRate, 2)
+            : $amountBdt;
         [$materialAmountBdt, $materialAmountUsd] = $this->splitCurrencyAmount($order->material_amount, $this->exportCurrency($order->currency));
 
         return array_map($this->escapeSpreadsheetFormula(...), [
@@ -184,6 +193,7 @@ class DeliveryChallanExportService
             $unitPriceUsd,
             $amountBdt,
             $amountUsd,
+            $totalBdt,
             $order->pp_qty,
             $order->yarn_qty,
             $materialAmountBdt,

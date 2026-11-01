@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\Api\Payment\Services;
 
 use App\Http\Controllers\Api\Concerns\ApiResponse;
-use App\Models\Invoice;
 use App\Models\Payment;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -22,12 +21,40 @@ class PaymentStoreService
         $validated = $request->validate($this->rules());
 
         $payment = DB::transaction(function () use ($request, $validated): Payment {
-            $invoice = $this->balanceService->assertPayable((int) $validated['invoice_id'], (float) ($validated['paid_amount'] ?? 0));
-            $validated['proforma_invoice_id'] = $this->get_proforma_invoice_id((int) $validated['invoice_id']);
+            $paidAmount = (float) ($validated['paid_amount'] ?? 0);
+            $invoice = null;
+
+            if (! empty($validated['invoice_id'])) {
+                $invoice = $this->balanceService->assertPayable((int) $validated['invoice_id'], $paidAmount);
+                $validated['proforma_invoice_id'] ??= $invoice->proforma_invoice_id;
+            } else {
+                $validated['invoice_id'] = null;
+            }
+
+            if (empty($validated['proforma_invoice_id'])) {
+                throw \Illuminate\Validation\ValidationException::withMessages([
+                    'proforma_invoice_id' => ['A proforma invoice is required.'],
+                ]);
+            }
+
+            $proformaInvoice = $this->balanceService->assertProformaPayable((int) $validated['proforma_invoice_id'], $paidAmount);
+
+            if ($invoice) {
+                if ((int) $invoice->proforma_invoice_id !== $proformaInvoice->id) {
+                    throw \Illuminate\Validation\ValidationException::withMessages([
+                        'invoice_id' => ['The selected invoice does not belong to the selected proforma invoice.'],
+                    ]);
+                }
+            }
+
             $validated['created_by'] = $request->user()?->id;
 
             $payment = Payment::create($validated);
-            $this->balanceService->syncInvoiceAndRelatedProforma($invoice);
+            $this->balanceService->syncProformaInvoiceAndOrders($proformaInvoice);
+
+            if ($invoice) {
+                $this->balanceService->syncInvoiceAndRelatedProforma($invoice);
+            }
 
             return $payment;
         });
@@ -41,7 +68,8 @@ class PaymentStoreService
     private function rules(): array
     {
         return [
-            'invoice_id' => ['required', 'integer', 'exists:invoices,id'],
+            'invoice_id' => ['nullable', 'required_without:proforma_invoice_id', 'integer', 'exists:invoices,id'],
+            'proforma_invoice_id' => ['nullable', 'required_without:invoice_id', 'integer', 'exists:proforma_invoices,id'],
             'payment_date' => ['nullable', 'date'],
             'paid_amount' => ['nullable', 'numeric', 'min:0'],
             'amount_in_words' => ['nullable', 'string'],
@@ -51,10 +79,4 @@ class PaymentStoreService
         ];
     }
 
-    private function get_proforma_invoice_id(int $invoiceId): ?int
-    {
-        $invoice = Invoice::query()->findOrFail($invoiceId);
-
-        return $invoice->proforma_invoice_id ? (int) $invoice->proforma_invoice_id : null;
-    }
 }

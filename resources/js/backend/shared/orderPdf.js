@@ -6,17 +6,14 @@ function itemDetailLines(items) {
     }
 
     return items.map((item, index) => {
-        const name = item.item_name || item.description || `Item ${index + 1}`;
-        const attributes = [
-            item.item_code ? `Code: ${item.item_code}` : '',
+        const details = [
+            item.item_code || item.item_name || `Item ${index + 1}`,
+            item.item_code && item.item_name ? item.item_name : '',
             item.item_type ? `Type: ${item.item_type}` : '',
-            item.color ? `Color: ${item.color}` : '',
             item.size_type ? `Size: ${item.size_type}` : '',
-            item.description && item.description !== name ? `Description: ${item.description}` : '',
-            item.remarks ? `Remarks: ${item.remarks}` : '',
         ].filter(Boolean);
 
-        return `${index + 1}. ${name}${attributes.length ? ` - ${attributes.join(' | ')}` : ''}`;
+        return `${index + 1}. ${details.join(' | ')}`;
     });
 }
 
@@ -45,6 +42,7 @@ export default function generateOrderPdf(doc, autoTable, payload, options = {}) 
         documentNumberLabel: 'Order No',
         includeVariations: true,
         useOrderTableColumns: true,
+        compactOrderItems: true,
         showAmountInWords: false,
         showTotalsSummary: false,
         showPaymentTerms: false,

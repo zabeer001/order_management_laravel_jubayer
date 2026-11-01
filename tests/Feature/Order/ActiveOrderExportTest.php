@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\CompanySetting;
 use App\Models\Customer;
 use App\Models\DeliveryChallan;
 use App\Models\Order;
@@ -7,6 +8,7 @@ use App\Models\OrderItem;
 use App\Models\ProformaInvoice;
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
+use PhpOffice\PhpSpreadsheet\IOFactory;
 
 it('exports challans for orders regardless of order or delivery status', function () {
     $user = User::create([
@@ -18,6 +20,7 @@ it('exports challans for orders regardless of order or delivery status', functio
         'password' => Hash::make('password'),
     ]);
     $customer = Customer::create(['name' => 'Export Customer']);
+    CompanySetting::create(['usd_to_bdt_rate' => 120]);
 
     $activeOrder = Order::create([
         'customer_id' => $customer->id,
@@ -81,25 +84,32 @@ it('exports challans for orders regardless of order or delivery status', functio
         ->assertHeader('content-type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
 
     $csv = $response->streamedContent();
+    $temporaryFile = tempnam(sys_get_temp_dir(), 'challan-export-');
+    file_put_contents($temporaryFile, $csv);
+    $spreadsheet = IOFactory::load($temporaryFile);
+    unlink($temporaryFile);
+    $worksheet = $spreadsheet->getActiveSheet();
+    $exportedValues = collect($worksheet->toArray())->flatten();
 
-    expect($csv)
-        ->toContain('th{background:#dc2626;color:#fff;font-weight:bold}')
-        ->toContain('<th>Order Number</th>')
-        ->toContain('<th>Order Received Date</th>')
-        ->toContain('<th>Currency</th>')
-        ->toContain('<th>Amount (BDT)</th>')
-        ->toContain('<th>Amount (USD)</th>')
-        ->toContain('<th>Material Amount (USD)</th>')
-        ->toContain('ORD-ACTIVE')
-        ->not->toContain('PROD-ACTIVE')
-        ->toContain('Locket - Silver finish')
-        ->toContain('PO-1 / WO-1 / REF-1')
-        ->toContain('DC-1')
-        ->toContain('2026-07-20')
-        ->toContain('PI-1')
-        ->toContain('2026-07-05')
-        ->toContain('ORD-CANCELLED')
-        ->toContain('ORD-DELIVERED');
+    expect($worksheet->getCell('A1')->getValue())->toBe('Order Number')
+        ->and($worksheet->getCell('B1')->getValue())->toBe('Order Received Date')
+        ->and($worksheet->getCell('J1')->getValue())->toBe('Currency')
+        ->and($worksheet->getCell('M1')->getValue())->toBe('Amount (BDT)')
+        ->and($worksheet->getCell('N1')->getValue())->toBe('Amount (USD)')
+        ->and($worksheet->getCell('O1')->getValue())->toBe('Total (BDT)')
+        ->and($worksheet->getCell('S1')->getValue())->toBe('Material Amount (USD)')
+        ->and($worksheet->getCell('A2')->getValue())->toBe('ORD-ACTIVE')
+        ->and($worksheet->getCell('F2')->getValue())->toBe('Locket - Silver finish')
+        ->and($worksheet->getCell('H2')->getValue())->toBe('PO-1 / WO-1 / REF-1')
+        ->and((float) $worksheet->getCell('N2')->getValue())->toBe(250.0)
+        ->and((float) $worksheet->getCell('O2')->getValue())->toBe(30000.0)
+        ->and($exportedValues)->toContain('DC-1')
+        ->and($exportedValues)->toContain('PI-1')
+        ->and($exportedValues)->toContain('ORD-CANCELLED')
+        ->and($exportedValues)->toContain('ORD-DELIVERED')
+        ->and($exportedValues)->not->toContain('PROD-ACTIVE');
+
+    $spreadsheet->disconnectWorksheets();
 });
 
 it('filters the export by customer and challan date', function () {

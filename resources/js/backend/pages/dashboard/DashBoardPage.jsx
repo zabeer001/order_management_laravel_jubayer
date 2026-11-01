@@ -1,7 +1,7 @@
 import React from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { BadgeCheck, ClipboardList, TrendingUp, WalletCards } from 'lucide-react';
-import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
+import { CartesianGrid, Legend, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import Link from '@/shared/CachedLink';
 import { fetchDashboardSummary } from './api/dashboardApi';
 import { formatAmount, formatInteger, formatNumber } from '@/shared/numberFormat';
@@ -66,12 +66,12 @@ function DashBoardPage() {
                     <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                         <div>
                             <h2 className="text-lg font-bold">Yearly Order Amount</h2>
-                            <p className="text-sm text-base-content/60">Monthly value delivered through challans in the current year</p>
+                            <p className="text-sm text-base-content/60">Monthly challan and payment values in the current year</p>
                         </div>
                         {isLoading ? <span className="loading loading-spinner loading-sm" /> : null}
                     </div>
                     {yearlyOrderAmounts.length ? (
-                        <div className="h-80 w-full" aria-label="Yearly challan amount chart">
+                        <div className="h-80 w-full" aria-label="Yearly challan and payment amount chart">
                             <ResponsiveContainer width="100%" height="100%">
                                 <LineChart data={yearlyOrderAmounts} margin={{ top: 12, right: 18, left: 4, bottom: 8 }}>
                                     <CartesianGrid strokeDasharray="3 3" vertical={false} opacity={0.25} />
@@ -79,14 +79,25 @@ function DashBoardPage() {
                                     <YAxis tickFormatter={(value) => formatInteger(value)} width={72} tick={{ fontSize: 11 }} />
                                     <Tooltip
                                         labelFormatter={(_, payload) => payload?.[0]?.payload?.label || ''}
-                                        formatter={(value) => [formatMoney(value, 'BDT'), 'Challan Amount']}
+                                        formatter={(value, name) => [formatMoney(value, 'BDT'), name]}
                                     />
+                                    <Legend />
                                     <Line
                                         type="monotone"
                                         dataKey="amount"
+                                        name="Challan Amount"
                                         stroke="var(--color-primary)"
                                         strokeWidth={3}
                                         dot={{ r: 4, fill: 'var(--color-primary)' }}
+                                        activeDot={{ r: 6 }}
+                                    />
+                                    <Line
+                                        type="monotone"
+                                        dataKey="payment_amount"
+                                        name="Payment Amount"
+                                        stroke="#f59e0b"
+                                        strokeWidth={3}
+                                        dot={{ r: 4, fill: '#f59e0b' }}
                                         activeDot={{ r: 6 }}
                                     />
                                 </LineChart>

@@ -36,6 +36,9 @@ class OrderUpdateService
         $this->validateItemCurrencies($validated);
         $customerData = $validated['customer'] ?? null;
         $items = $validated['items'] ?? null;
+        $validated['ordered_qty'] = is_array($items)
+            ? $this->variantQuantity($items)
+            : (float) $order->items()->withSum('styles', 'quantity')->get()->sum('styles_sum_quantity');
         unset($validated['customer']);
         unset($validated['items']);
 
@@ -139,9 +142,9 @@ class OrderUpdateService
         $keptItemIds = [];
 
         foreach ($items as $item) {
-            $quantity = (float) ($item['quantity'] ?? 0);
-            $unitPrice = (float) ($item['unit_price'] ?? 0);
             $styles = $item['styles'] ?? [];
+            $quantity = $this->variantQuantity([['styles' => $styles]]);
+            $unitPrice = (float) ($item['unit_price'] ?? 0);
             $itemId = isset($item['id']) ? (int) $item['id'] : null;
 
             if ($itemId && ! $existingItems->has($itemId)) {
@@ -233,6 +236,12 @@ class OrderUpdateService
 
             $removedItem->delete();
         }
+    }
+
+    private function variantQuantity(array $items): float
+    {
+        return (float) collect($items)->sum(fn (array $item): float => (float) collect($item['styles'] ?? [])
+            ->sum(fn (array $style): float => (float) ($style['quantity'] ?? 0)));
     }
 
     private function validateItemCurrencies(array $validated): void

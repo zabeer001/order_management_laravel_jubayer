@@ -236,10 +236,12 @@ function OrderFields({ form, itemCurrency, onChange, onGenerateOrderNumber }) {
     const items = Array.isArray(form.items) ? form.items : [];
 
     const updateItems = (nextItems) => {
-        const orderedQuantity = nextItems.reduce((total, item) => {
-            const quantity = Number(item.quantity);
-            return Number.isFinite(quantity) && quantity >= 0 ? total + quantity : total;
-        }, 0);
+        const orderedQuantity = nextItems.reduce((orderTotal, item) => (
+            orderTotal + (item.styles || []).reduce((itemTotal, style) => {
+                const quantity = Number(style.quantity);
+                return Number.isFinite(quantity) && quantity >= 0 ? itemTotal + quantity : itemTotal;
+            }, 0)
+        ), 0);
 
         onChange({ target: { name: 'items', value: nextItems } });
         onChange({ target: { name: 'ordered_qty', value: String(orderedQuantity) } });
@@ -458,11 +460,11 @@ function OrderFields({ form, itemCurrency, onChange, onGenerateOrderNumber }) {
                     min="0"
                     step="any"
                     name="ordered_qty"
-                    className={`input input-bordered w-full ${items.length > 0 ? LOCKED_FIELD_CLASSES : ''}`}
+                    className={`input input-bordered w-full ${LOCKED_FIELD_CLASSES}`}
                     value={form.ordered_qty}
-                    onChange={onChange}
-                    readOnly={items.length > 0}
+                    readOnly
                 />
+                <span className="mt-1 text-xs text-base-content/60">Calculated from variant quantities</span>
             </label>
             <label className="form-control">
                 <span className="label-text mb-2">Yarn Qty</span>

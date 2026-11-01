@@ -34,6 +34,7 @@ class OrderStoreService
         $this->validateItemCurrencies($validated);
         $customerData = $validated['customer'] ?? null;
         $items = $validated['items'] ?? [];
+        $validated['ordered_qty'] = $this->variantQuantity($items);
         unset($validated['customer']);
         unset($validated['items']);
 
@@ -131,9 +132,9 @@ class OrderStoreService
     private function createItems(Order $order, array $items): void
     {
         foreach ($items as $item) {
-            $quantity = (float) ($item['quantity'] ?? 0);
-            $unitPrice = (float) ($item['unit_price'] ?? 0);
             $styles = $item['styles'] ?? [];
+            $quantity = $this->variantQuantity([['styles' => $styles]]);
+            $unitPrice = (float) ($item['unit_price'] ?? 0);
 
             $orderItem = $order->items()->create([
                 'item_code' => $item['item_code'] ?? null,
@@ -171,6 +172,12 @@ class OrderStoreService
                 ]);
             }
         }
+    }
+
+    private function variantQuantity(array $items): float
+    {
+        return (float) collect($items)->sum(fn (array $item): float => (float) collect($item['styles'] ?? [])
+            ->sum(fn (array $style): float => (float) ($style['quantity'] ?? 0)));
     }
 
     private function validateItemCurrencies(array $validated): void

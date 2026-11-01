@@ -7,6 +7,7 @@ use App\Models\CompanySetting;
 use App\Models\DeliveryChallan;
 use App\Models\Invoice;
 use App\Models\Order;
+use App\Models\Payment;
 use App\Models\ProformaInvoice;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Builder;
@@ -155,9 +156,21 @@ class DashboardSummaryService
             ])
             ->get(['id', 'order_id', 'challan_date', 'delivery_qty'])
             ->groupBy(fn (DeliveryChallan $challan): string => CarbonImmutable::parse($challan->challan_date)->format('Y-m'));
+        $paymentsByMonth = Payment::query()
+            ->with([
+                'invoice:id,currency,conversion_rate',
+                'proformaInvoice:id,currency,conversion_rate',
+            ])
+            ->whereNotNull('payment_date')
+            ->whereBetween('payment_date', [
+                $months->first()->startOfMonth()->toDateString(),
+                $months->last()->endOfMonth()->toDateString(),
+            ])
+            ->get(['id', 'invoice_id', 'proforma_invoice_id', 'payment_date', 'paid_amount'])
+            ->groupBy(fn (Payment $payment): string => CarbonImmutable::parse($payment->payment_date)->format('Y-m'));
 
         return $months
-            ->map(function (CarbonImmutable $month) use ($challansByMonth, $usdToBdtRate): array {
+            ->map(function (CarbonImmutable $month) use ($challansByMonth, $paymentsByMonth, $usdToBdtRate): array {
                 $amount = $challansByMonth
                     ->get($month->format('Y-m'), collect())
                     ->sum(function (DeliveryChallan $challan) use ($usdToBdtRate): float {
@@ -172,11 +185,22 @@ class DashboardSummaryService
                             / $orderedQty
                             * (strtoupper($challan->order->currency ?: 'BDT') === 'USD' ? $usdToBdtRate : 1);
                     });
+                $paymentAmount = $paymentsByMonth
+                    ->get($month->format('Y-m'), collect())
+                    ->sum(function (Payment $payment) use ($usdToBdtRate): float {
+                        $document = $payment->invoice ?? $payment->proformaInvoice;
+                        $currency = strtoupper($document?->currency ?: 'BDT');
+                        $conversionRate = (float) ($document?->conversion_rate ?: $usdToBdtRate);
+
+                        return (float) $payment->paid_amount
+                            * ($currency === 'USD' ? $conversionRate : 1);
+                    });
 
                 return [
                     'month' => $month->format('M'),
                     'label' => $month->format('M Y'),
                     'amount' => round($amount, 2),
+                    'payment_amount' => round($paymentAmount, 2),
                     'currency' => 'BDT',
                 ];
             })

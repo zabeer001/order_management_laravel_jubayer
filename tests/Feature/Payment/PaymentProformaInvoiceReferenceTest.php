@@ -46,6 +46,43 @@ function paymentPiReferenceInvoice(Customer $customer, string $piNumber, string 
     return [$proformaInvoice, $invoice];
 }
 
+it('creates a payment directly against a proforma invoice without an invoice', function () {
+    $user = paymentPiReferenceApiUser();
+    $customer = Customer::create(['name' => 'Direct PI Payment Customer']);
+    $order = Order::create([
+        'customer_id' => $customer->id,
+        'order_number' => 'ORD-DIRECT-PI-PAYMENT',
+    ]);
+    $proformaInvoice = ProformaInvoice::create([
+        'order_id' => $order->id,
+        'customer_id' => $customer->id,
+        'pi_number' => 'PI-DIRECT-PAYMENT',
+        'grand_total' => 1000,
+        'due_total' => 1000,
+    ]);
+
+    $this->actingAs($user, 'api')->postJson('/api/payments', [
+        'proforma_invoice_id' => $proformaInvoice->id,
+        'invoice_id' => null,
+        'payment_date' => '2026-11-01',
+        'paid_amount' => 250,
+        'payment_method' => 'cash',
+    ])->assertCreated()
+        ->assertJsonPath('data.invoice_id', null)
+        ->assertJsonPath('data.proforma_invoice_id', $proformaInvoice->id);
+
+    $this->assertDatabaseHas('payments', [
+        'invoice_id' => null,
+        'proforma_invoice_id' => $proformaInvoice->id,
+        'paid_amount' => 250,
+    ]);
+    $this->assertDatabaseHas('proforma_invoices', [
+        'id' => $proformaInvoice->id,
+        'paid_total' => 250,
+        'due_total' => 750,
+    ]);
+});
+
 it('sets proforma invoice id from invoice when creating a payment', function () {
     $user = paymentPiReferenceApiUser();
     $customer = Customer::create([

@@ -35,6 +35,30 @@ class PaymentBalanceService
         return $invoice;
     }
 
+    public function assertProformaPayable(int $proformaInvoiceId, float $paidAmount, ?int $paymentId = null): ProformaInvoice
+    {
+        $proformaInvoice = ProformaInvoice::query()->findOrFail($proformaInvoiceId);
+        $existingPaid = (float) Payment::query()
+            ->where('proforma_invoice_id', $proformaInvoice->id)
+            ->when($paymentId, fn ($query) => $query->whereKeyNot($paymentId))
+            ->sum('paid_amount');
+        $remainingDue = max((float) ($proformaInvoice->grand_total ?? 0) - $existingPaid, 0);
+
+        if ($remainingDue <= 0) {
+            throw ValidationException::withMessages([
+                'proforma_invoice_id' => ['This proforma invoice is already fully paid.'],
+            ]);
+        }
+
+        if ($paidAmount > $remainingDue) {
+            throw ValidationException::withMessages([
+                'paid_amount' => ["Payment cannot be greater than the remaining PI due of {$remainingDue}."],
+            ]);
+        }
+
+        return $proformaInvoice;
+    }
+
     public function syncInvoiceAndRelatedProforma(Invoice $invoice): void
     {
         $invoice->refresh();
@@ -76,6 +100,17 @@ class PaymentBalanceService
         ])->save();
     }
 
+    public function syncProformaInvoiceAndOrders(ProformaInvoice $proformaInvoice): void
+    {
+        $this->syncProformaInvoiceTotals($proformaInvoice);
+
+        $proformaInvoice->orders()->get()
+            ->push($proformaInvoice->order()->first())
+            ->filter()
+            ->unique('id')
+            ->each(fn (Order $order) => $this->syncOrderProformaTotals($order));
+    }
+
     public function syncOrderProformaTotals(Order $order): void
     {
         $proformaInvoice = $order->proformaInvoice()->first() ?? $order->proformaInvoices()->latest('proforma_invoices.id')->first();
@@ -89,9 +124,11 @@ class PaymentBalanceService
         $invoiceTotal = $invoiceIds->isEmpty()
             ? 0
             : (float) Invoice::query()->whereIn('id', $invoiceIds)->sum('total_amount');
-        $paidTotal = $invoiceIds->isEmpty()
-            ? 0
-            : (float) Payment::query()->whereIn('invoice_id', $invoiceIds)->sum('paid_amount');
+        $paidTotal = $proformaInvoice
+            ? (float) Payment::query()->where('proforma_invoice_id', $proformaInvoice->id)->sum('paid_amount')
+            : ($invoiceIds->isEmpty()
+                ? 0
+                : (float) Payment::query()->whereIn('invoice_id', $invoiceIds)->sum('paid_amount'));
         $billTotal = $proformaInvoice ? (float) ($proformaInvoice->grand_total ?? 0) : $invoiceTotal;
         $dueTotal = max($billTotal - $paidTotal, 0);
 

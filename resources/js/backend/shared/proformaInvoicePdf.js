@@ -224,7 +224,9 @@ export default function generateProformaInvoicePdf(doc, autoTable, proformaInvoi
                 value(order.order_number),
                 value(order.po_number),
                 value(order.reference_number),
-                [value(item.item_name), item.description].filter(Boolean).join('\n'),
+                options.compactOrderItems
+                    ? [item.item_code || item.item_name, item.item_type ? `Type: ${item.item_type}` : ''].filter(Boolean).join(' | ')
+                    : [value(item.item_name), item.description].filter(Boolean).join('\n'),
                 variantDetails(variant),
                 value(item.unit),
                 number(variant?.quantity ?? item.quantity, 0),

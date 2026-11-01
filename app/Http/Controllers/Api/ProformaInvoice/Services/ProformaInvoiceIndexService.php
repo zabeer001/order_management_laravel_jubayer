@@ -21,6 +21,7 @@ class ProformaInvoiceIndexService
             'status' => ['nullable', 'string', 'max:50'],
             'without_invoice' => ['nullable', 'boolean'],
             'with_payable_invoice' => ['nullable', 'boolean'],
+            'payable_only' => ['nullable', 'boolean'],
             'date_from' => ['nullable', 'date'],
             'date_to' => ['nullable', 'date', 'after_or_equal:date_from'],
             'per_page' => ['nullable', 'integer', 'min:1', 'max:100'],
@@ -94,6 +95,12 @@ class ProformaInvoiceIndexService
 
         if ($request->boolean('with_payable_invoice')) {
             $query->whereHas('invoices', fn ($query) => $query->withOutstandingBalance());
+        }
+
+        if ($request->boolean('payable_only')) {
+            $query->whereRaw(
+                'COALESCE(proforma_invoices.grand_total, 0) > COALESCE((SELECT SUM(payments.paid_amount) FROM payments WHERE payments.proforma_invoice_id = proforma_invoices.id), 0)'
+            );
         }
 
         if (! empty($validated['date_from'])) {

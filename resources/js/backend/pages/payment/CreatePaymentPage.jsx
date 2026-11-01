@@ -12,6 +12,7 @@ const LOCKED_FIELD_CLASSES = 'cursor-not-allowed bg-base-300/60 text-base-conten
 
 const EMPTY_FORM = {
     invoice_id: '',
+    proforma_invoice_id: '',
     payment_date: '',
     paid_amount: '0',
     amount_in_words: '',
@@ -23,7 +24,8 @@ const EMPTY_FORM = {
 function normalizePayload(form) {
     return {
         ...form,
-        invoice_id: Number(form.invoice_id),
+        invoice_id: form.invoice_id ? Number(form.invoice_id) : null,
+        proforma_invoice_id: Number(form.proforma_invoice_id),
         paid_amount: Number(form.paid_amount || 0),
         amount_in_words: form.amount_in_words || null,
         payment_method: form.payment_method || null,
@@ -62,6 +64,7 @@ function PaymentForm({
     selectedInvoice = null,
     selectedProformaInvoice = null,
     onSelectCustomer = () => {},
+    onSelectProformaInvoice = () => {},
     onSelectInvoice = () => {},
     onClearInvoice = () => {},
     autoComplete,
@@ -81,7 +84,7 @@ function PaymentForm({
         queryKey: ['proforma-invoices', 'payment-create-select', selectedCustomerId],
         queryFn: () => fetchProformaInvoices({
             customerId: selectedCustomerId,
-            withPayableInvoice: true,
+            payableOnly: true,
             perPage: 100,
         }),
         enabled: Boolean(selectedCustomerId),
@@ -102,13 +105,14 @@ function PaymentForm({
     });
 
     useEffect(() => {
-        if (!selectedInvoice) return;
+        if (!selectedInvoice && !selectedProformaInvoice) return;
 
-        setSelectedCustomerId(String(selectedInvoice.customer_id || selectedInvoice.customer?.id || ''));
-        setCustomerSearch(selectedInvoice.customer?.name || '');
+        const customer = selectedInvoice?.customer || selectedProformaInvoice?.customer;
+        setSelectedCustomerId(String(selectedInvoice?.customer_id || customer?.id || ''));
+        setCustomerSearch(customer?.name || '');
         setSelectedProformaInvoiceId(String(
-            selectedInvoice.proforma_invoice_id
-            || selectedInvoice.proforma_invoice?.id
+            selectedInvoice?.proforma_invoice_id
+            || selectedInvoice?.proforma_invoice?.id
             || selectedProformaInvoice?.id
             || '',
         ));
@@ -141,7 +145,10 @@ function PaymentForm({
 
     const handleProformaInvoiceChange = (event) => {
         setSelectedProformaInvoiceId(event.target.value);
+        const proformaInvoice = proformaInvoices.find((entry) => String(entry.id) === event.target.value)
+            || (String(selectedProformaInvoice?.id) === event.target.value ? selectedProformaInvoice : null);
         onClearInvoice();
+        onSelectProformaInvoice(proformaInvoice);
     };
 
     const handleInvoiceChange = (event) => {
@@ -210,21 +217,21 @@ function PaymentForm({
                     ) : null}
                     {proformaInvoices.map((proformaInvoice) => (
                         <option key={proformaInvoice.id} value={proformaInvoice.id}>
-                            {proformaInvoice.pi_number || `PI #${proformaInvoice.id}`}
+                            {proformaInvoice.pi_number || `PI #${proformaInvoice.id}`} · Due {formatAmount(proformaInvoice.due_total ?? proformaInvoice.grand_total ?? 0, proformaInvoice.currency || 'BDT')}
                         </option>
                     ))}
                 </select>
                 {selectedCustomerId && !proformaInvoicesQuery.isFetching && !proformaInvoices.length && !selectedProformaInvoiceId ? (
-                    <span className="mt-2 text-xs text-warning">No PI with an unpaid invoice was found for this customer.</span>
+                    <span className="mt-2 text-xs text-warning">No unpaid PI was found for this customer.</span>
                 ) : null}
             </label>
             <label className="form-control w-full md:col-span-2">
-                <span className="label-text mb-2">Invoice</span>
-                <select className="select select-bordered w-full" name="invoice_id" value={form.invoice_id} onChange={handleInvoiceChange} required disabled={!selectedProformaInvoiceId || invoicesQuery.isFetching}>
+                <span className="label-text mb-2">Invoice (Optional)</span>
+                <select className="select select-bordered w-full" name="invoice_id" value={form.invoice_id} onChange={handleInvoiceChange} disabled={!selectedProformaInvoiceId || invoicesQuery.isFetching}>
                     <option value="">
                         {!selectedProformaInvoiceId
                             ? 'Select PI first'
-                            : (invoicesQuery.isFetching ? 'Loading unpaid invoices...' : 'Select unpaid invoice')}
+                            : (invoicesQuery.isFetching ? 'Loading unpaid invoices...' : 'No invoice / Pay PI directly')}
                     </option>
                     {!hasSelectedInvoiceOption && form.invoice_id && selectedInvoice ? (
                         <option value={form.invoice_id}>{invoiceLabel(selectedInvoice)}</option>
@@ -236,7 +243,7 @@ function PaymentForm({
                     ))}
                 </select>
                 {selectedProformaInvoiceId && !invoicesQuery.isFetching && !invoices.length && !form.invoice_id ? (
-                    <span className="mt-2 text-xs text-warning">No unpaid invoice was found for this PI.</span>
+                    <span className="mt-2 text-xs text-base-content/60">No invoice is required; this payment will be connected directly to the PI.</span>
                 ) : null}
             </label>
             <label className="form-control w-full">
@@ -269,7 +276,7 @@ function PaymentForm({
                 <textarea name="payment_note" className="textarea textarea-bordered min-h-24 w-full" value={form.payment_note} onChange={onFieldChange} />
             </label>
             <div className="md:col-span-2">
-                <button type="submit" className="btn btn-success" disabled={isSaving || !form.invoice_id}>
+                <button type="submit" className="btn btn-success" disabled={isSaving || !form.proforma_invoice_id}>
                     {isSaving ? 'Saving...' : submitLabel}
                 </button>
             </div>
@@ -281,6 +288,7 @@ function CreatePaymentPage() {
     const [error, setError] = useState('');
     const [form, setForm] = useState(EMPTY_FORM);
     const [selectedInvoice, setSelectedInvoice] = useState(null);
+    const [selectedProformaInvoice, setSelectedProformaInvoice] = useState(null);
     const createMutation = useMutation({
         mutationFn: () => createPayment(normalizePayload(form)),
         onSuccess: () => {
@@ -296,11 +304,22 @@ function CreatePaymentPage() {
 
     const onSelectCustomer = (customer) => {
         setSelectedInvoice(null);
+        setSelectedProformaInvoice(null);
         setForm((current) => ({
             ...current,
             invoice_id: '',
+            proforma_invoice_id: '',
             paid_amount: '0',
             payment_method: customer?.payment_type || '',
+        }));
+    };
+
+    const onSelectProformaInvoice = (proformaInvoice) => {
+        setSelectedProformaInvoice(proformaInvoice);
+        setForm((current) => ({
+            ...current,
+            proforma_invoice_id: String(proformaInvoice?.id || ''),
+            paid_amount: String(Number(proformaInvoice?.due_total ?? proformaInvoice?.grand_total ?? 0)),
         }));
     };
 
@@ -318,7 +337,7 @@ function CreatePaymentPage() {
         setForm((current) => ({
             ...current,
             invoice_id: '',
-            paid_amount: '0',
+            paid_amount: String(Number(selectedProformaInvoice?.due_total ?? selectedProformaInvoice?.grand_total ?? 0)),
         }));
     };
 
@@ -335,7 +354,7 @@ function CreatePaymentPage() {
                     <div className="flex flex-wrap items-center justify-between gap-3">
                         <div>
                             <h1 className="text-3xl font-extrabold">Add Payment</h1>
-                            <p className="mt-2 text-sm text-base-content/70">Record a payment against an invoice.</p>
+                            <p className="mt-2 text-sm text-base-content/70">Record a payment against a proforma invoice, with an optional invoice link.</p>
                         </div>
                         <Link href="/dashboard/payments" className="btn btn-outline">Back</Link>
                     </div>
@@ -351,7 +370,9 @@ function CreatePaymentPage() {
                         isSaving={createMutation.isPending}
                         submitLabel="Create Payment"
                         selectedInvoice={selectedInvoice}
+                        selectedProformaInvoice={selectedProformaInvoice}
                         onSelectCustomer={onSelectCustomer}
+                        onSelectProformaInvoice={onSelectProformaInvoice}
                         onSelectInvoice={onSelectInvoice}
                         onClearInvoice={onClearInvoice}
                         autoComplete="off"

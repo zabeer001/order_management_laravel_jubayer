@@ -3,7 +3,9 @@
 use App\Models\CompanySetting;
 use App\Models\Customer;
 use App\Models\DeliveryChallan;
+use App\Models\Invoice;
 use App\Models\Order;
+use App\Models\Payment;
 use App\Models\ProformaInvoice;
 use App\Models\User;
 use Carbon\Carbon;
@@ -133,16 +135,41 @@ it('returns monthly delivered challan amounts for the current year in bdt', func
             ]);
         }
 
+        $usdInvoice = Invoice::create([
+            'customer_id' => $customer->id,
+            'invoice_number' => 'INV-DASH-PAYMENT-USD',
+            'currency' => 'USD',
+            'conversion_rate' => 125,
+        ]);
+        $bdtInvoice = Invoice::create([
+            'customer_id' => $customer->id,
+            'invoice_number' => 'INV-DASH-PAYMENT-BDT',
+            'currency' => 'BDT',
+        ]);
+
+        Payment::create([
+            'invoice_id' => $usdInvoice->id,
+            'payment_date' => '2026-02-12',
+            'paid_amount' => 2,
+        ]);
+        Payment::create([
+            'invoice_id' => $bdtInvoice->id,
+            'payment_date' => '2026-07-15',
+            'paid_amount' => 300,
+        ]);
+
         $this->actingAs($user, 'api')
             ->getJson('/api/dashboard/summary')
             ->assertOk()
             ->assertJsonCount(12, 'data.yearly_order_amounts')
             ->assertJsonPath('data.yearly_order_amounts.1.label', 'Feb 2026')
             ->assertJsonPath('data.yearly_order_amounts.1.amount', 1000)
+            ->assertJsonPath('data.yearly_order_amounts.1.payment_amount', 250)
             ->assertJsonPath('data.yearly_order_amounts.5.label', 'Jun 2026')
             ->assertJsonPath('data.yearly_order_amounts.5.amount', 1250)
             ->assertJsonPath('data.yearly_order_amounts.6.label', 'Jul 2026')
             ->assertJsonPath('data.yearly_order_amounts.6.amount', 500)
+            ->assertJsonPath('data.yearly_order_amounts.6.payment_amount', 300)
             ->assertJsonPath('data.yearly_order_amounts.11.label', 'Dec 2026');
     } finally {
         Carbon::setTestNow();

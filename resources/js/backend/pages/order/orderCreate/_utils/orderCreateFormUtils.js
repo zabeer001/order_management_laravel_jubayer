@@ -66,22 +66,12 @@ export function normalizeOrderPayload(form, customer) {
         file_reference: form.file_reference || null,
         currency: customer?.payment_currency || 'BDT',
         payment_type: customer?.payment_type || null,
-        ordered_qty: Array.isArray(form.items) && form.items.length
-            ? form.items.reduce((orderTotal, item) => {
-                const styles = Array.isArray(item.styles) ? item.styles : [];
-
-                if (styles.length) {
-                    return orderTotal + styles.reduce((itemTotal, style) => {
-                        const quantityField = (style.custom_fields || []).find((field) => String(field.key || '').trim().toLowerCase() === 'quantity');
-                        const quantity = Number(quantityField?.value);
-                        return Number.isFinite(quantity) && quantity >= 0 ? itemTotal + quantity : itemTotal;
-                    }, 0);
-                }
-
-                const quantity = Number(item.quantity);
-                return Number.isFinite(quantity) && quantity >= 0 ? orderTotal + quantity : orderTotal;
+        ordered_qty: (form.items || []).reduce((orderTotal, item) => (
+            orderTotal + (item.styles || []).reduce((itemTotal, style) => {
+                const quantity = Number(style.quantity);
+                return Number.isFinite(quantity) && quantity >= 0 ? itemTotal + quantity : itemTotal;
             }, 0)
-            : numberOrNull(form.ordered_qty),
+        ), 0),
         pp_qty: numberOrNull(form.pp_qty),
         yarn_qty: numberOrNull(form.yarn_qty),
         material_amount: numberOrNull(form.material_amount),

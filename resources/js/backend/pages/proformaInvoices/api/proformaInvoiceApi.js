@@ -11,6 +11,7 @@ function buildProformaInvoicesUrl(params = {}) {
     if (params.status) query.set('status', params.status);
     if (params.withoutInvoice) query.set('without_invoice', '1');
     if (params.withPayableInvoice) query.set('with_payable_invoice', '1');
+    if (params.payableOnly) query.set('payable_only', '1');
 
     const queryString = query.toString();
     return queryString ? `/api/proforma-invoices?${queryString}` : '/api/proforma-invoices';

@@ -27,6 +27,7 @@ function EditPaymentPage() {
         setSelectedProformaInvoice(payment.proforma_invoice || null);
         setForm({
             invoice_id: String(payment.invoice_id || ''),
+            proforma_invoice_id: String(payment.proforma_invoice_id || ''),
             payment_date: payment.payment_date || '',
             paid_amount: String(payment.paid_amount ?? '0'),
             amount_in_words: payment.amount_in_words || '',
@@ -55,8 +56,18 @@ function EditPaymentPage() {
         setForm((current) => ({
             ...current,
             invoice_id: '',
+            proforma_invoice_id: '',
             paid_amount: '0',
             payment_method: customer?.payment_type || '',
+        }));
+    };
+
+    const onSelectProformaInvoice = (proformaInvoice) => {
+        setSelectedProformaInvoice(proformaInvoice);
+        setForm((current) => ({
+            ...current,
+            proforma_invoice_id: String(proformaInvoice?.id || ''),
+            paid_amount: String(Number(proformaInvoice?.due_total ?? proformaInvoice?.grand_total ?? 0)),
         }));
     };
 
@@ -74,7 +85,7 @@ function EditPaymentPage() {
         setForm((current) => ({
             ...current,
             invoice_id: '',
-            paid_amount: '0',
+            paid_amount: String(Number(selectedProformaInvoice?.due_total ?? selectedProformaInvoice?.grand_total ?? 0)),
         }));
     };
 
@@ -117,6 +128,7 @@ function EditPaymentPage() {
                             selectedInvoice={selectedInvoice}
                             selectedProformaInvoice={selectedProformaInvoice}
                             onSelectCustomer={onSelectCustomer}
+                            onSelectProformaInvoice={onSelectProformaInvoice}
                             onSelectInvoice={onSelectInvoice}
                             onClearInvoice={onClearInvoice}
                         />

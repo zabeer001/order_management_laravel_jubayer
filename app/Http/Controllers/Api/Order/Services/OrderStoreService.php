@@ -3,8 +3,6 @@
 namespace App\Http\Controllers\Api\Order\Services;
 
 use App\Http\Controllers\Api\Concerns\ApiResponse;
-use App\Models\Customer;
-use App\Models\Item;
 use App\Models\Order;
 use App\Services\Customers\CustomerIdentityService;
 use App\Services\Orders\OrderTotalService;
@@ -12,7 +10,6 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
-use Illuminate\Validation\ValidationException;
 
 class OrderStoreService
 {
@@ -31,7 +28,6 @@ class OrderStoreService
     {
         $validated = $request->validate($this->rules());
         $this->validateCustomFieldKeys($validated['items'] ?? []);
-        $this->validateItemCurrencies($validated);
         $customerData = $validated['customer'] ?? null;
         $items = $validated['items'] ?? [];
         $validated['ordered_qty'] = $this->variantQuantity($items);
@@ -178,34 +174,6 @@ class OrderStoreService
     {
         return (float) collect($items)->sum(fn (array $item): float => (float) collect($item['styles'] ?? [])
             ->sum(fn (array $style): float => (float) ($style['quantity'] ?? 0)));
-    }
-
-    private function validateItemCurrencies(array $validated): void
-    {
-        $customerCurrency = strtoupper((string) (
-            $validated['customer']['payment_currency']
-            ?? Customer::query()->find($validated['customer_id'] ?? null)?->payment_currency
-            ?? $validated['currency']
-            ?? 'BDT'
-        ));
-        $items = collect($validated['items'] ?? []);
-        $catalogCurrencies = Item::query()
-            ->whereIn('item_code', $items->pluck('item_code')->filter()->unique())
-            ->pluck('currency', 'item_code');
-
-        foreach ($items as $index => $item) {
-            $itemCurrency = strtoupper((string) (
-                $catalogCurrencies->get($item['item_code'] ?? '')
-                ?? $item['currency']
-                ?? $customerCurrency
-            ));
-
-            if ($itemCurrency !== $customerCurrency) {
-                throw ValidationException::withMessages([
-                    "items.$index.item_code" => "The selected item must use the customer's {$customerCurrency} payment currency.",
-                ]);
-            }
-        }
     }
 
     /**

@@ -75,7 +75,7 @@ function itemToOrderItemFields(item) {
     };
 }
 
-function OrderItemCodeField({ item, itemIndex, orderCurrency, updateItem, updateItemFields }) {
+function OrderItemCodeField({ item, itemIndex, updateItem, updateItemFields }) {
     const [search, setSearch] = useState(item.item_code || '');
     const [debouncedSearch, setDebouncedSearch] = useState(search);
     const [isOpen, setIsOpen] = useState(false);
@@ -106,8 +106,8 @@ function OrderItemCodeField({ item, itemIndex, orderCurrency, updateItem, update
     }, []);
 
     const itemsQuery = useQuery({
-        queryKey: ['items', 'order-create-item-code', itemIndex, orderCurrency, debouncedSearch],
-        queryFn: () => fetchItems({ search: debouncedSearch, currency: orderCurrency, perPage: 8 }),
+        queryKey: ['items', 'order-create-item-code', itemIndex, debouncedSearch],
+        queryFn: () => fetchItems({ search: debouncedSearch, perPage: 8 }),
         enabled: debouncedSearch.length > 0 && (isOpen || !item.unit),
         retry: false,
         refetchOnWindowFocus: false,
@@ -505,7 +505,6 @@ function OrderFields({ form, itemCurrency, onChange, onGenerateOrderNumber }) {
                                     <OrderItemCodeField
                                         item={item}
                                         itemIndex={itemIndex}
-                                        orderCurrency={itemCurrency || form.currency || 'BDT'}
                                         updateItem={updateItem}
                                         updateItemFields={updateItemFields}
                                     />
@@ -564,7 +563,7 @@ function OrderFields({ form, itemCurrency, onChange, onGenerateOrderNumber }) {
                                     </label>
                                     <label className="form-control">
                                         <span className="label-text mb-2">Total Amount ({item.currency || form.currency || 'BDT'})</span>
-                                        <input type="number" min="0" step="any" className="input input-bordered w-full" value={item.line_total} readOnly />
+                                        <input type="number" min="0" step="any" className={`input input-bordered w-full ${LOCKED_FIELD_CLASSES}`} value={item.line_total} readOnly />
                                     </label>
                                     <label className="form-control">
                                         <span className="label-text mb-2">Weight per Piece (gm)</span>

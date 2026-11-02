@@ -24,7 +24,7 @@ it('filters searchable items by customer payment currency', function () {
         ->assertJsonPath('data.data.0.currency', 'BDT');
 });
 
-it('rejects an order item whose catalog currency differs from the customer currency', function () {
+it('allows an order item whose catalog currency differs from the customer currency', function () {
     $user = User::factory()->create(['status' => 'active']);
     $customer = Customer::create(['name' => 'BDT Customer', 'payment_currency' => 'BDT']);
     Item::create(['item_code' => 'USD-ONLY', 'item_name' => 'USD Item', 'currency' => 'USD']);
@@ -41,6 +41,10 @@ it('rejects an order item whose catalog currency differs from the customer curre
                 'unit_price' => 10,
             ]],
         ])
-        ->assertUnprocessable()
-        ->assertJsonValidationErrors('items.0.item_code');
+        ->assertCreated();
+
+    $this->assertDatabaseHas('order_items', [
+        'item_code' => 'USD-ONLY',
+        'currency' => 'USD',
+    ]);
 });

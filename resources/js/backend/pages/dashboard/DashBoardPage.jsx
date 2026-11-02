@@ -1,7 +1,7 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { BadgeCheck, ClipboardList, TrendingUp, WalletCards } from 'lucide-react';
-import { CartesianGrid, Legend, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
+import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import Link from '@/shared/CachedLink';
 import { fetchDashboardSummary } from './api/dashboardApi';
 import { formatAmount, formatInteger, formatNumber } from '@/shared/numberFormat';
@@ -28,6 +28,7 @@ function StatCard({ label, value, helper, icon: Icon }) {
 }
 
 function DashBoardPage() {
+    const [yearlyChart, setYearlyChart] = useState('challan');
     const dashboardQuery = useQuery({
         queryKey: ['dashboard-summary'],
         queryFn: fetchDashboardSummary,
@@ -40,6 +41,9 @@ function DashBoardPage() {
     const currency = stats.currency || 'BDT';
     const customerDues = Array.isArray(summary.customer_dues) ? summary.customer_dues : [];
     const yearlyOrderAmounts = Array.isArray(summary.yearly_order_amounts) ? summary.yearly_order_amounts : [];
+    const yearlyChartConfig = yearlyChart === 'payment'
+        ? { dataKey: 'payment_amount', name: 'Payment Amount', color: '#f59e0b' }
+        : { dataKey: 'amount', name: 'Challan Amount', color: 'var(--color-primary)' };
     const isLoading = dashboardQuery.isLoading || dashboardQuery.isFetching;
     const error = dashboardQuery.error?.message || '';
 
@@ -68,7 +72,27 @@ function DashBoardPage() {
                             <h2 className="text-lg font-bold">Yearly Order Amount</h2>
                             <p className="text-sm text-base-content/60">Monthly challan and payment values in the current year</p>
                         </div>
-                        {isLoading ? <span className="loading loading-spinner loading-sm" /> : null}
+                        <div className="flex items-center gap-2">
+                            <div className="join" aria-label="Select yearly chart">
+                                <button
+                                    type="button"
+                                    className={`btn join-item btn-sm ${yearlyChart === 'challan' ? 'btn-primary' : 'btn-outline'}`}
+                                    aria-pressed={yearlyChart === 'challan'}
+                                    onClick={() => setYearlyChart('challan')}
+                                >
+                                    Challan
+                                </button>
+                                <button
+                                    type="button"
+                                    className={`btn join-item btn-sm ${yearlyChart === 'payment' ? 'btn-warning' : 'btn-outline'}`}
+                                    aria-pressed={yearlyChart === 'payment'}
+                                    onClick={() => setYearlyChart('payment')}
+                                >
+                                    Payment
+                                </button>
+                            </div>
+                            {isLoading ? <span className="loading loading-spinner loading-sm" /> : null}
+                        </div>
                     </div>
                     {yearlyOrderAmounts.length ? (
                         <div className="h-80 w-full" aria-label="Yearly challan and payment amount chart">
@@ -81,23 +105,13 @@ function DashBoardPage() {
                                         labelFormatter={(_, payload) => payload?.[0]?.payload?.label || ''}
                                         formatter={(value, name) => [formatMoney(value, 'BDT'), name]}
                                     />
-                                    <Legend />
                                     <Line
                                         type="monotone"
-                                        dataKey="amount"
-                                        name="Challan Amount"
-                                        stroke="var(--color-primary)"
+                                        dataKey={yearlyChartConfig.dataKey}
+                                        name={yearlyChartConfig.name}
+                                        stroke={yearlyChartConfig.color}
                                         strokeWidth={3}
-                                        dot={{ r: 4, fill: 'var(--color-primary)' }}
-                                        activeDot={{ r: 6 }}
-                                    />
-                                    <Line
-                                        type="monotone"
-                                        dataKey="payment_amount"
-                                        name="Payment Amount"
-                                        stroke="#f59e0b"
-                                        strokeWidth={3}
-                                        dot={{ r: 4, fill: '#f59e0b' }}
+                                        dot={{ r: 4, fill: yearlyChartConfig.color }}
                                         activeDot={{ r: 6 }}
                                     />
                                 </LineChart>

@@ -1,0 +1,1 @@
+import{j as t}from"./app-Dplt750c.js";function n({rows:e,emptyText:r,renderRow:s}){return e.length===0?t.jsx("p",{className:"rounded-lg border border-base-300 bg-base-200 p-4 text-sm text-base-content/70",children:r}):t.jsx("div",{className:"grid gap-3",children:e.map(s)})}export{n as default};

@@ -128,7 +128,7 @@ function InvoicePage() {
                                 }}
                             >
                                 <Download className="size-4" />
-                                Export Invoices
+                                Export Documents
                             </button>
                             <Link href="/dashboard/invoice/create" className="btn btn-sm btn-neutral text-neutral-content">
                                 Add Invoice
@@ -229,8 +229,8 @@ function InvoicePage() {
                     <div className="modal-box max-w-xl">
                         <div className="flex items-start justify-between gap-3">
                             <div>
-                                <h2 id="invoice-export-title" className="text-xl font-bold">Export Invoices by Period</h2>
-                                <p className="mt-1 text-sm text-base-content/70">Choose a period and payment filter for the spreadsheet.</p>
+                                <h2 id="invoice-export-title" className="text-xl font-bold">Export Orders, PIs, and Invoices</h2>
+                                <p className="mt-1 text-sm text-base-content/70">Choose a document period and payment filter for the spreadsheet.</p>
                             </div>
                             <button type="button" className="btn btn-circle btn-ghost btn-sm" aria-label="Close export modal" disabled={exportMutation.isPending} onClick={closeExportModal}>
                                 <X className="size-4" />
@@ -244,7 +244,7 @@ function InvoicePage() {
                         <form className="mt-5" onSubmit={onExport}>
                             <div className="grid gap-4 sm:grid-cols-2">
                                 <label className="form-control">
-                                    <span className="label-text mb-1 text-sm font-semibold">Invoice Date From</span>
+                                    <span className="label-text mb-1 text-sm font-semibold">Document Date From</span>
                                     <input
                                         type="date"
                                         className="input input-bordered w-full"
@@ -256,7 +256,7 @@ function InvoicePage() {
                                     />
                                 </label>
                                 <label className="form-control">
-                                    <span className="label-text mb-1 text-sm font-semibold">Invoice Date To</span>
+                                    <span className="label-text mb-1 text-sm font-semibold">Document Date To</span>
                                     <input
                                         type="date"
                                         className="input input-bordered w-full"
@@ -275,9 +275,9 @@ function InvoicePage() {
                                         disabled={exportMutation.isPending}
                                         onChange={(event) => setExportPeriod((current) => ({ ...current, paymentFilter: event.target.value }))}
                                     >
-                                        <option value="all">All invoices</option>
-                                        <option value="due">Only due</option>
-                                        <option value="paid">Only paid</option>
+                                        <option value="all">All documents</option>
+                                        <option value="due">Only due documents</option>
+                                        <option value="paid">Only paid documents</option>
                                     </select>
                                     {exportPeriod.paymentFilter === 'paid' ? (
                                         <span className="mt-1 text-xs text-base-content/60">Due columns will not be included in this export.</span>

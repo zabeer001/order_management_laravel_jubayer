@@ -180,6 +180,64 @@ it('exports every invoice in the selected period with related order documents', 
         ->not->toContain('INV-BDT-AS-IS', 'INV-IN-PERIOD');
 });
 
+it('exports orders and proforma invoices that do not have an invoice', function () {
+    $user = User::factory()->create(['status' => 'active']);
+    $customer = Customer::create(['name' => 'PI Only Customer']);
+    $piOrder = Order::create([
+        'customer_id' => $customer->id,
+        'order_number' => 'ORD-PI-ONLY',
+        'order_date' => '2026-07-05',
+        'currency' => 'BDT',
+    ]);
+    OrderItem::create([
+        'order_id' => $piOrder->id,
+        'item_code' => 'ITEM-PI-ONLY',
+        'item_name' => 'PI Only Item',
+        'currency' => 'BDT',
+        'quantity' => 10,
+        'unit_price' => 50,
+        'line_total' => 500,
+    ]);
+    $proformaInvoice = ProformaInvoice::create([
+        'customer_id' => $customer->id,
+        'order_id' => $piOrder->id,
+        'pi_number' => 'PI-WITHOUT-INVOICE',
+        'pi_date' => '2026-07-06',
+        'currency' => 'BDT',
+        'grand_total' => 500,
+    ]);
+    Payment::create([
+        'proforma_invoice_id' => $proformaInvoice->id,
+        'payment_date' => '2026-07-07',
+        'paid_amount' => 200,
+    ]);
+    Order::create([
+        'customer_id' => $customer->id,
+        'order_number' => 'ORD-WITHOUT-PI-OR-INVOICE',
+        'order_date' => '2026-07-08',
+        'currency' => 'BDT',
+    ]);
+
+    $content = $this->actingAs($user, 'api')
+        ->get('/api/invoices/export/period?date_from=2026-07-01&date_to=2026-07-31')
+        ->assertOk()
+        ->streamedContent();
+
+    $rows = invoiceExportRows($content);
+    $headers = $rows[0];
+    $piColumn = array_search('PI No', $headers, true);
+    $invoiceNumberColumn = array_search('Invoice No', $headers, true);
+    $invoiceDateColumn = array_search('Invoice Date', $headers, true);
+    $invoiceTotalColumn = array_search('Invoice Total (BDT Conversion)', $headers, true);
+    $piRow = collect($rows)->first(fn (array $row) => ($row[$piColumn] ?? null) === 'PI-WITHOUT-INVOICE');
+
+    expect(collect($rows)->flatten())
+        ->toContain('ORD-PI-ONLY', 'ITEM-PI-ONLY', 'PI-WITHOUT-INVOICE', 'ORD-WITHOUT-PI-OR-INVOICE')
+        ->and($piRow[$invoiceNumberColumn])->toBeNull()
+        ->and($piRow[$invoiceDateColumn])->toBeNull()
+        ->and($piRow[$invoiceTotalColumn])->toBeNull();
+});
+
 it('requires a valid invoice date period', function () {
     $user = User::factory()->create(['status' => 'active']);
 

@@ -70,7 +70,7 @@ function itemToOrderItemFields(item) {
             item.item_type ? `Type: ${item.item_type}` : '',
             item.color ? `Color: ${item.color}` : '',
             item.hh_code ? `HS Code: ${item.hh_code}` : '',
-        ].filter(Boolean).join('\n'),
+        ].filter(Boolean).join(' | '),
         _selectedFromMaster: true,
     };
 }
@@ -167,6 +167,96 @@ function OrderItemCodeField({ item, itemIndex, updateItem, updateItemFields }) {
                             >
                                 <span className="block text-sm font-semibold">{matchedItem.item_code || 'No code'}</span>
                                 <span className="block text-xs text-base-content/70">{formatItemMeta(matchedItem)}</span>
+                            </button>
+                        ))
+                    ) : (
+                        <div className="px-3 py-2 text-sm text-base-content/60">No matching item found.</div>
+                    )}
+                </div>
+            ) : null}
+        </div>
+    );
+}
+
+function OrderItemNameField({ item, itemIndex, updateItemFields }) {
+    const [search, setSearch] = useState(item.item_name || '');
+    const [debouncedSearch, setDebouncedSearch] = useState(search);
+    const [isOpen, setIsOpen] = useState(false);
+    const wrapperRef = useRef(null);
+
+    useEffect(() => {
+        setSearch(item.item_name || '');
+    }, [item.item_name]);
+
+    useEffect(() => {
+        const timeoutId = window.setTimeout(() => {
+            setDebouncedSearch(search.trim());
+        }, 250);
+
+        return () => window.clearTimeout(timeoutId);
+    }, [search]);
+
+    useEffect(() => {
+        const handleClickOutside = (event) => {
+            if (wrapperRef.current && !wrapperRef.current.contains(event.target)) {
+                setIsOpen(false);
+            }
+        };
+
+        document.addEventListener('mousedown', handleClickOutside);
+
+        return () => document.removeEventListener('mousedown', handleClickOutside);
+    }, []);
+
+    const itemsQuery = useQuery({
+        queryKey: ['items', 'order-create-item-name', itemIndex, debouncedSearch],
+        queryFn: () => fetchItems({ search: debouncedSearch, perPage: 8 }),
+        enabled: debouncedSearch.length > 0 && isOpen,
+        retry: false,
+        refetchOnWindowFocus: false,
+    });
+    const matchedItems = itemsQuery.data?.data?.data || [];
+
+    const selectItem = (matchedItem) => {
+        updateItemFields(itemIndex, itemToOrderItemFields(matchedItem));
+        setSearch(matchedItem.item_name || '');
+        setIsOpen(false);
+    };
+
+    return (
+        <div ref={wrapperRef} className="form-control relative">
+            <span className="label-text mb-2">Item Name</span>
+            <input
+                type="text"
+                className="input input-bordered w-full"
+                value={search}
+                onFocus={() => setIsOpen(true)}
+                onChange={(event) => {
+                    setSearch(event.target.value);
+                    setIsOpen(true);
+                    updateItemFields(itemIndex, {
+                        item_name: event.target.value,
+                        _selectedFromMaster: false,
+                    });
+                }}
+                placeholder="Type item name"
+            />
+            {isOpen && debouncedSearch ? (
+                <div className="absolute left-0 right-0 top-full z-20 mt-1 max-h-64 overflow-auto rounded-lg border border-base-300 bg-base-100 shadow-xl">
+                    {itemsQuery.isFetching ? (
+                        <div className="px-3 py-2 text-sm text-base-content/60">Searching...</div>
+                    ) : matchedItems.length ? (
+                        matchedItems.map((matchedItem) => (
+                            <button
+                                key={matchedItem.id}
+                                type="button"
+                                className="block w-full px-3 py-2 text-left hover:bg-base-200"
+                                onClick={() => selectItem(matchedItem)}
+                            >
+                                <span className="block text-sm font-semibold">{matchedItem.item_name || 'No name'}</span>
+                                <span className="block text-xs text-base-content/70">
+                                    {[matchedItem.item_code, formatItemMeta(matchedItem)].filter(Boolean).join(' | ')}
+                                </span>
                             </button>
                         ))
                     ) : (
@@ -508,10 +598,11 @@ function OrderFields({ form, itemCurrency, onChange, onGenerateOrderNumber }) {
                                         updateItem={updateItem}
                                         updateItemFields={updateItemFields}
                                     />
-                                    <label className="form-control">
-                                        <span className="label-text mb-2">Item Name</span>
-                                        <input type="text" className="input input-bordered w-full" value={item.item_name} onChange={(event) => updateItemFields(itemIndex, { item_name: event.target.value, _selectedFromMaster: false })} />
-                                    </label>
+                                    <OrderItemNameField
+                                        item={item}
+                                        itemIndex={itemIndex}
+                                        updateItemFields={updateItemFields}
+                                    />
                                     <label className="form-control">
                                         <span className="label-text mb-2">Size</span>
                                         <input type="text" className={`input input-bordered w-full ${item._selectedFromMaster ? LOCKED_FIELD_CLASSES : ''}`} value={item.size_type} onChange={(event) => updateItem(itemIndex, 'size_type', event.target.value)} readOnly={item._selectedFromMaster} />
@@ -534,11 +625,11 @@ function OrderFields({ form, itemCurrency, onChange, onGenerateOrderNumber }) {
                                             type="number"
                                             min="0"
                                             step="any"
-                                            className={`input input-bordered w-full ${(item.styles || []).length > 0 ? LOCKED_FIELD_CLASSES : ''}`}
+                                            className={`input input-bordered w-full ${LOCKED_FIELD_CLASSES}`}
                                             value={item.quantity}
-                                            onChange={(event) => updateItem(itemIndex, 'quantity', event.target.value)}
-                                            readOnly={(item.styles || []).length > 0}
+                                            readOnly
                                         />
+                                        <span className="mt-1 text-xs text-base-content/60">Calculated from variant quantities</span>
                                     </label>
                                     <label className="form-control">
                                         <span className="label-text mb-2">Unit</span>

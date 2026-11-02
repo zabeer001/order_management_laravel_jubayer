@@ -6,6 +6,7 @@ use App\Http\Controllers\Api\Concerns\ExportsCurrencyColumns;
 use App\Models\CompanySetting;
 use App\Models\Invoice;
 use App\Models\Order;
+use App\Models\ProformaInvoice;
 use App\Support\XlsxDownload;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
@@ -120,22 +121,76 @@ class InvoiceExportService
                     }
                 });
 
+            $proformaQuery = ProformaInvoice::query()
+                ->withSum('payments', 'paid_amount')
+                ->with([
+                    'customer:id,name',
+                    'order.customer:id,name',
+                    'order.items',
+                    'orders.customer:id,name',
+                    'orders.items',
+                ])
+                ->whereDoesntHave('invoices', fn ($invoiceQuery) => $invoiceQuery
+                    ->whereBetween('invoice_date', [$validated['date_from'], $validated['date_to']]))
+                ->whereBetween('pi_date', [$validated['date_from'], $validated['date_to']]);
+
+            $piPaidTotalExpression = '(SELECT COALESCE(SUM(payments.paid_amount), 0) FROM payments WHERE payments.proforma_invoice_id = proforma_invoices.id)';
+
+            if ($paymentFilter === 'paid') {
+                $proformaQuery->whereRaw("{$piPaidTotalExpression} >= COALESCE(proforma_invoices.grand_total, 0)");
+            } elseif ($paymentFilter === 'due') {
+                $proformaQuery->whereRaw("{$piPaidTotalExpression} < COALESCE(proforma_invoices.grand_total, 0)");
+            }
+
+            $proformaQuery
+                ->orderBy('id')
+                ->chunkById(100, function ($proformaInvoices) use ($includeDueColumns, $usdToBdtRate): void {
+                    foreach ($proformaInvoices as $proformaInvoice) {
+                        $orders = collect([$proformaInvoice->order])
+                            ->merge($proformaInvoice->orders)
+                            ->filter()
+                            ->unique('id')
+                            ->values();
+
+                        $this->writeRow($this->row(null, $orders, $includeDueColumns, $usdToBdtRate, $proformaInvoice));
+                    }
+                });
+
+            if ($paymentFilter === 'all') {
+                Order::query()
+                    ->with(['customer:id,name', 'items'])
+                    ->whereDoesntHave('invoice', fn ($invoiceQuery) => $invoiceQuery
+                        ->whereBetween('invoice_date', [$validated['date_from'], $validated['date_to']]))
+                    ->whereDoesntHave('invoices', fn ($invoiceQuery) => $invoiceQuery
+                        ->whereBetween('invoice_date', [$validated['date_from'], $validated['date_to']]))
+                    ->whereDoesntHave('proformaInvoice')
+                    ->whereDoesntHave('proformaInvoices')
+                    ->whereBetween('order_date', [$validated['date_from'], $validated['date_to']])
+                    ->orderBy('id')
+                    ->chunkById(100, function ($orders) use ($includeDueColumns, $usdToBdtRate): void {
+                        foreach ($orders as $order) {
+                            $this->writeRow($this->row(null, collect([$order]), $includeDueColumns, $usdToBdtRate));
+                        }
+                    });
+            }
+
             echo '</tbody></table></body></html>';
         });
     }
 
     private function row(
-        Invoice $invoice,
+        ?Invoice $invoice,
         Collection $orders,
         bool $includeDueColumns = true,
         float $usdToBdtRate = 120,
+        ?ProformaInvoice $standaloneProformaInvoice = null,
     ): array
     {
         $itemRows = $orders->flatMap(fn (Order $order) => $order->items->map(fn ($item) => [
             'order' => $order,
             'item' => $item,
         ]));
-        $proformaInvoices = collect([$invoice->proformaInvoice])
+        $proformaInvoices = collect([$standaloneProformaInvoice, $invoice?->proformaInvoice])
             ->merge($orders->flatMap(fn (Order $order) => collect([$order->proformaInvoice])->merge($order->proformaInvoices)))
             ->filter()
             ->unique('id')
@@ -166,19 +221,27 @@ class InvoiceExportService
             $materialAmountUsd += (float) ($orderMaterialUsd ?? 0);
         }
 
-        $invoiceCurrency = $this->exportCurrency($invoice->currency, $orders->first()?->currency);
-        $invoiceTotal = (float) ($invoice->total_amount ?? 0);
-        $paidAmount = (float) ($invoice->payments_sum_paid_amount ?? 0);
-        $dueAmount = max(0, $invoiceTotal - $paidAmount);
-        [$invoiceTotalBdt, $invoiceTotalUsd] = $this->invoiceCurrencyAmounts($invoiceTotal, $invoiceCurrency, $usdToBdtRate);
-        [$paidAmountBdt, $paidAmountUsd] = $this->invoiceCurrencyAmounts($paidAmount, $invoiceCurrency, $usdToBdtRate);
-        [$dueAmountBdt, $dueAmountUsd] = $this->invoiceCurrencyAmounts($dueAmount, $invoiceCurrency, $usdToBdtRate);
+        $invoiceCurrency = $invoice ? $this->exportCurrency($invoice->currency, $orders->first()?->currency) : null;
+        $invoiceTotal = $invoice ? (float) ($invoice->total_amount ?? 0) : null;
+        $paidAmount = $invoice ? (float) ($invoice->payments_sum_paid_amount ?? 0) : null;
+        $dueAmount = $invoice ? max(0, $invoiceTotal - $paidAmount) : null;
+        [$invoiceTotalBdt, $invoiceTotalUsd] = $invoice
+            ? $this->invoiceCurrencyAmounts($invoiceTotal, $invoiceCurrency, $usdToBdtRate)
+            : [null, null];
+        [$paidAmountBdt, $paidAmountUsd] = $invoice
+            ? $this->invoiceCurrencyAmounts($paidAmount, $invoiceCurrency, $usdToBdtRate)
+            : [null, null];
+        [$dueAmountBdt, $dueAmountUsd] = $invoice
+            ? $this->invoiceCurrencyAmounts($dueAmount, $invoiceCurrency, $usdToBdtRate)
+            : [null, null];
 
         $row = [
             $this->joinedValues($orders->pluck('order_number')),
             $this->joinedValues($orders->pluck('order_date')),
             $this->joinedValues($orders->pluck('delivery_date')),
-            $this->joinedValues($orders->pluck('customer.name')->push($invoice->customer?->name)),
+            $this->joinedValues($orders->pluck('customer.name')
+                ->push($standaloneProformaInvoice?->customer?->name)
+                ->push($invoice?->customer?->name)),
             $this->joinedValues($itemRows->pluck('item.item_code')),
             $this->joinedValues($itemRows->map(fn (array $itemRow) => collect([
                 $itemRow['item']->item_name,
@@ -207,8 +270,8 @@ class InvoiceExportService
             $materialAmountUsd ?: null,
             $this->joinedValues($proformaInvoices->pluck('pi_number')),
             $this->joinedValues($proformaInvoices->pluck('pi_date')),
-            $invoice->invoice_number,
-            $invoice->invoice_date,
+            $invoice?->invoice_number,
+            $invoice?->invoice_date,
             $invoiceCurrency,
             $invoiceTotalBdt,
             $invoiceTotalUsd,
@@ -220,7 +283,7 @@ class InvoiceExportService
             array_push($row, $dueAmountBdt, $dueAmountUsd);
         }
 
-        array_push($row, $invoice->lc_no, $invoice->lc_expiry_date);
+        array_push($row, $invoice?->lc_no, $invoice?->lc_expiry_date);
 
         return array_map($this->escapeSpreadsheetFormula(...), $row);
     }

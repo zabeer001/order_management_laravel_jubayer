@@ -88,7 +88,11 @@ class InvoiceExportService
                 ->withSum('payments', 'paid_amount')
                 ->with([
                     'customer:id,name',
-                    'proformaInvoice:id,pi_number,pi_date',
+                    'proformaInvoice:id,order_id,pi_number,pi_date',
+                    'proformaInvoice.order.customer:id,name',
+                    'proformaInvoice.order.items',
+                    'proformaInvoice.orders.customer:id,name',
+                    'proformaInvoice.orders.items',
                     'orders.customer:id,name',
                     'orders.items',
                     'orders.proformaInvoice:id,order_id,pi_number,pi_date',
@@ -116,6 +120,15 @@ class InvoiceExportService
                             ->merge($invoice->legacyOrders)
                             ->unique('id')
                             ->values();
+
+                        if ($orders->isEmpty() && $invoice->proformaInvoice) {
+                            $pi = $invoice->proformaInvoice;
+                            $orders = collect([$pi->order])->merge($pi->orders)->filter()->unique('id')->values();
+                        }
+
+                        if ($orders->isEmpty() || $orders->contains(fn (Order $order): bool => $order->delivery_status !== 'delivered')) {
+                            continue;
+                        }
 
                         if (! $invoice->proformaInvoice && ! $orders->contains(
                             fn (Order $order): bool => $order->proformaInvoice !== null || $order->proformaInvoices->isNotEmpty()
@@ -157,6 +170,10 @@ class InvoiceExportService
                             ->filter()
                             ->unique('id')
                             ->values();
+
+                        if ($orders->isEmpty() || $orders->contains(fn (Order $order): bool => $order->delivery_status !== 'delivered')) {
+                            continue;
+                        }
 
                         $this->writeRow($this->row(null, $orders, $includeDueColumns, $usdToBdtRate, $proformaInvoice));
                     }
@@ -209,17 +226,18 @@ class InvoiceExportService
             $materialAmountUsd += (float) ($orderMaterialUsd ?? 0);
         }
 
-        $invoiceCurrency = $invoice ? $this->exportCurrency($invoice->currency, $orders->first()?->currency) : null;
-        $invoiceTotal = $invoice ? (float) ($invoice->total_amount ?? 0) : null;
-        $paidAmount = $invoice ? (float) ($invoice->payments_sum_paid_amount ?? 0) : null;
-        $dueAmount = $invoice ? max(0, $invoiceTotal - $paidAmount) : null;
-        [$invoiceTotalBdt, $invoiceTotalUsd] = $invoice
+        $document = $invoice ?? $standaloneProformaInvoice;
+        $invoiceCurrency = $this->exportCurrency($document?->currency, $orders->first()?->currency);
+        $invoiceTotal = (float) ($invoice?->total_amount ?? $standaloneProformaInvoice?->grand_total ?? 0);
+        $paidAmount = (float) ($document?->payments_sum_paid_amount ?? 0);
+        $dueAmount = max(0, $invoiceTotal - $paidAmount);
+        [$invoiceTotalBdt, $invoiceTotalUsd] = $document
             ? $this->invoiceCurrencyAmounts($invoiceTotal, $invoiceCurrency, $usdToBdtRate)
             : [null, null];
-        [$paidAmountBdt, $paidAmountUsd] = $invoice
+        [$paidAmountBdt, $paidAmountUsd] = $document
             ? $this->invoiceCurrencyAmounts($paidAmount, $invoiceCurrency, $usdToBdtRate)
             : [null, null];
-        [$dueAmountBdt, $dueAmountUsd] = $invoice
+        [$dueAmountBdt, $dueAmountUsd] = $document
             ? $this->invoiceCurrencyAmounts($dueAmount, $invoiceCurrency, $usdToBdtRate)
             : [null, null];
 

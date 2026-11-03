@@ -117,6 +117,12 @@ class InvoiceExportService
                             ->unique('id')
                             ->values();
 
+                        if (! $invoice->proformaInvoice && ! $orders->contains(
+                            fn (Order $order): bool => $order->proformaInvoice !== null || $order->proformaInvoices->isNotEmpty()
+                        )) {
+                            continue;
+                        }
+
                         $this->writeRow($this->row($invoice, $orders, $includeDueColumns, $usdToBdtRate));
                     }
                 });
@@ -155,24 +161,6 @@ class InvoiceExportService
                         $this->writeRow($this->row(null, $orders, $includeDueColumns, $usdToBdtRate, $proformaInvoice));
                     }
                 });
-
-            if ($paymentFilter === 'all') {
-                Order::query()
-                    ->with(['customer:id,name', 'items'])
-                    ->whereDoesntHave('invoice', fn ($invoiceQuery) => $invoiceQuery
-                        ->whereBetween('invoice_date', [$validated['date_from'], $validated['date_to']]))
-                    ->whereDoesntHave('invoices', fn ($invoiceQuery) => $invoiceQuery
-                        ->whereBetween('invoice_date', [$validated['date_from'], $validated['date_to']]))
-                    ->whereDoesntHave('proformaInvoice')
-                    ->whereDoesntHave('proformaInvoices')
-                    ->whereBetween('order_date', [$validated['date_from'], $validated['date_to']])
-                    ->orderBy('id')
-                    ->chunkById(100, function ($orders) use ($includeDueColumns, $usdToBdtRate): void {
-                        foreach ($orders as $order) {
-                            $this->writeRow($this->row(null, collect([$order]), $includeDueColumns, $usdToBdtRate));
-                        }
-                    });
-            }
 
             echo '</tbody></table></body></html>';
         });

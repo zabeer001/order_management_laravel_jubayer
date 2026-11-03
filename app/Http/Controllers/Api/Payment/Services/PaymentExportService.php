@@ -33,9 +33,6 @@ class PaymentExportService
         'Yarn Qty',
         'Material Amount (BDT)',
         'Material Amount (USD)',
-        'Delivery Challan No',
-        'Challan Date',
-        'Challan Qty',
         'PI No',
         'PI Date',
         'Invoice No',
@@ -78,20 +75,16 @@ class PaymentExportService
                     'proformaInvoice.customer:id,name',
                     'proformaInvoice.orders.customer:id,name',
                     'proformaInvoice.orders.items',
-                    'proformaInvoice.orders.deliveryChallans.proformaInvoice:id,pi_number,pi_date',
                     'proformaInvoice.order.customer:id,name',
                     'proformaInvoice.order.items',
-                    'proformaInvoice.order.deliveryChallans.proformaInvoice:id,pi_number,pi_date',
                     'invoice.customer:id,name',
                     'invoice.proformaInvoice:id,pi_number,pi_date',
                     'invoice.orders.customer:id,name',
                     'invoice.orders.items',
-                    'invoice.orders.deliveryChallans.proformaInvoice:id,pi_number,pi_date',
                     'invoice.orders.proformaInvoice:id,order_id,pi_number,pi_date',
                     'invoice.orders.proformaInvoices:id,pi_number,pi_date',
                     'invoice.legacyOrders.customer:id,name',
                     'invoice.legacyOrders.items',
-                    'invoice.legacyOrders.deliveryChallans.proformaInvoice:id,pi_number,pi_date',
                     'invoice.legacyOrders.proformaInvoice:id,order_id,pi_number,pi_date',
                     'invoice.legacyOrders.proformaInvoices:id,pi_number,pi_date',
                 ])
@@ -116,12 +109,9 @@ class PaymentExportService
 
                         foreach ($orders as $order) {
                             $items = $order->items->isEmpty() ? collect([null]) : $order->items;
-                            $challans = $order->deliveryChallans->isEmpty() ? collect([null]) : $order->deliveryChallans;
 
                             foreach ($items as $item) {
-                                foreach ($challans as $challan) {
-                                    $this->writeRow($this->row($payment, $invoice, $order, $item, $challan));
-                                }
+                                $this->writeRow($this->row($payment, $invoice, $order, $item));
                             }
                         }
                     }
@@ -135,8 +125,7 @@ class PaymentExportService
         Payment $payment,
         ?Invoice $invoice = null,
         ?Order $order = null,
-        mixed $item = null,
-        mixed $challan = null
+        mixed $item = null
     ): array {
         $itemDetails = collect([$item?->item_name, $item?->description])
             ->filter(fn ($value) => filled($value))
@@ -144,8 +133,7 @@ class PaymentExportService
         $references = collect([$order?->po_number, $order?->work_order_number, $order?->reference_number])
             ->filter(fn ($value) => filled($value))
             ->implode(' / ');
-        $proformaInvoice = $challan?->proformaInvoice
-            ?? $payment->proformaInvoice
+        $proformaInvoice = $payment->proformaInvoice
             ?? $invoice?->proformaInvoice
             ?? $order?->proformaInvoice
             ?? $order?->proformaInvoices?->first();
@@ -178,9 +166,6 @@ class PaymentExportService
             $order?->yarn_qty,
             $materialAmountBdt,
             $materialAmountUsd,
-            $challan?->challan_number,
-            $challan?->challan_date,
-            $challan?->delivery_qty,
             $proformaInvoice?->pi_number,
             $proformaInvoice?->pi_date,
             $invoice?->invoice_number,

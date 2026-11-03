@@ -108,6 +108,7 @@ it('exports every invoice in the selected period with related order documents', 
     $invoice->orders()->attach($order->id);
     Invoice::create([
         'customer_id' => $customer->id,
+        'proforma_invoice_id' => $pi->id,
         'invoice_number' => 'INV-OTHER-STATUS',
         'invoice_date' => '2026-07-20',
         'status' => 'void',
@@ -115,6 +116,7 @@ it('exports every invoice in the selected period with related order documents', 
     ]);
     $bdtInvoice = Invoice::create([
         'customer_id' => $customer->id,
+        'proforma_invoice_id' => $pi->id,
         'invoice_number' => 'INV-BDT-AS-IS',
         'invoice_date' => '2026-07-22',
         'currency' => 'BDT',
@@ -180,7 +182,7 @@ it('exports every invoice in the selected period with related order documents', 
         ->not->toContain('INV-BDT-AS-IS', 'INV-IN-PERIOD');
 });
 
-it('exports orders and proforma invoices that do not have an invoice', function () {
+it('exports pis without invoices and excludes orders and invoices without a pi', function () {
     $user = User::factory()->create(['status' => 'active']);
     $customer = Customer::create(['name' => 'PI Only Customer']);
     $piOrder = Order::create([
@@ -218,6 +220,13 @@ it('exports orders and proforma invoices that do not have an invoice', function 
         'currency' => 'BDT',
     ]);
 
+    $withoutPiInvoice = Invoice::create([
+        'customer_id' => $customer->id,
+        'invoice_number' => 'INV-WITHOUT-PI',
+        'invoice_date' => '2026-07-09',
+    ]);
+    $withoutPiInvoice->orders()->attach(Order::where('order_number', 'ORD-WITHOUT-PI-OR-INVOICE')->value('id'));
+
     $content = $this->actingAs($user, 'api')
         ->get('/api/invoices/export/period?date_from=2026-07-01&date_to=2026-07-31')
         ->assertOk()
@@ -232,7 +241,8 @@ it('exports orders and proforma invoices that do not have an invoice', function 
     $piRow = collect($rows)->first(fn (array $row) => ($row[$piColumn] ?? null) === 'PI-WITHOUT-INVOICE');
 
     expect(collect($rows)->flatten())
-        ->toContain('ORD-PI-ONLY', 'ITEM-PI-ONLY', 'PI-WITHOUT-INVOICE', 'ORD-WITHOUT-PI-OR-INVOICE')
+        ->toContain('ORD-PI-ONLY', 'ITEM-PI-ONLY', 'PI-WITHOUT-INVOICE')
+        ->not->toContain('ORD-WITHOUT-PI-OR-INVOICE', 'INV-WITHOUT-PI')
         ->and($piRow[$invoiceNumberColumn])->toBeNull()
         ->and($piRow[$invoiceDateColumn])->toBeNull()
         ->and($piRow[$invoiceTotalColumn])->toBeNull();

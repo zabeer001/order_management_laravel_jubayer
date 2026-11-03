@@ -113,7 +113,6 @@ it('exports payments in the selected period with all related documents', functio
         ->toContain('Payment Amount (USD)')
         ->toContain('ORD-PAY-1')
         ->toContain('Payment Locket - Silver finish')
-        ->toContain('DC-PAY-1')
         ->toContain('PI-PAY-1')
         ->toContain('INV-PAY-1')
         ->toContain('LC-PAY-1')
@@ -166,6 +165,13 @@ it('exports pi order details for payments without an invoice', function (bool $l
         'challan_number' => 'DC-DIRECT-EXPORT',
         'delivery_qty' => 20,
     ]);
+    DeliveryChallan::create([
+        'customer_id' => $customer->id,
+        'order_id' => $order->id,
+        'proforma_invoice_id' => $pi->id,
+        'challan_number' => 'DC-DIRECT-SECOND',
+        'delivery_qty' => 10,
+    ]);
     Payment::create([
         'invoice_id' => null,
         'proforma_invoice_id' => $pi->id,
@@ -185,9 +191,11 @@ it('exports pi order details for payments without an invoice', function (bool $l
         ->toContain('ITEM-DIRECT')
         ->toContain('Direct PI Item')
         ->toContain('PO-DIRECT-EXPORT')
-        ->toContain('DC-DIRECT-EXPORT')
         ->toContain('PI-DIRECT-EXPORT')
         ->toContain('USD');
-    expect($rows[1][31])->toBeNull();
-    expect((float) $rows[1][32])->toBe(75.0);
+    expect($rows)->toHaveCount(2);
+    expect($rows[0])->not->toContain('Delivery Challan No', 'Challan Date', 'Challan Qty');
+    expect($content)->not->toContain('DC-DIRECT-EXPORT', 'DC-DIRECT-SECOND');
+    expect($rows[1][28])->toBeNull();
+    expect((float) $rows[1][29])->toBe(75.0);
 })->with(['pivot orders' => false, 'legacy order' => true]);

@@ -75,7 +75,7 @@ function itemToOrderItemFields(item) {
     };
 }
 
-function OrderItemCodeField({ item, itemIndex, updateItem, updateItemFields }) {
+function OrderItemCodeField({ item, itemIndex, orderCurrency, updateItem, updateItemFields }) {
     const [search, setSearch] = useState(item.item_code || '');
     const [debouncedSearch, setDebouncedSearch] = useState(search);
     const [isOpen, setIsOpen] = useState(false);
@@ -106,8 +106,8 @@ function OrderItemCodeField({ item, itemIndex, updateItem, updateItemFields }) {
     }, []);
 
     const itemsQuery = useQuery({
-        queryKey: ['items', 'order-create-item-code', itemIndex, debouncedSearch],
-        queryFn: () => fetchItems({ search: debouncedSearch, perPage: 8 }),
+        queryKey: ['items', 'order-create-item-code', itemIndex, orderCurrency, debouncedSearch],
+        queryFn: () => fetchItems({ search: debouncedSearch, currency: orderCurrency, perPage: 8 }),
         enabled: debouncedSearch.length > 0 && (isOpen || !item.unit),
         retry: false,
         refetchOnWindowFocus: false,
@@ -178,7 +178,7 @@ function OrderItemCodeField({ item, itemIndex, updateItem, updateItemFields }) {
     );
 }
 
-function OrderItemNameField({ item, itemIndex, updateItemFields }) {
+function OrderItemNameField({ item, itemIndex, orderCurrency, updateItemFields }) {
     const [search, setSearch] = useState(item.item_name || '');
     const [debouncedSearch, setDebouncedSearch] = useState(search);
     const [isOpen, setIsOpen] = useState(false);
@@ -209,8 +209,8 @@ function OrderItemNameField({ item, itemIndex, updateItemFields }) {
     }, []);
 
     const itemsQuery = useQuery({
-        queryKey: ['items', 'order-create-item-name', itemIndex, debouncedSearch],
-        queryFn: () => fetchItems({ search: debouncedSearch, perPage: 8 }),
+        queryKey: ['items', 'order-create-item-name', itemIndex, orderCurrency, debouncedSearch],
+        queryFn: () => fetchItems({ search: debouncedSearch, currency: orderCurrency, perPage: 8 }),
         enabled: debouncedSearch.length > 0 && isOpen,
         retry: false,
         refetchOnWindowFocus: false,
@@ -595,12 +595,14 @@ function OrderFields({ form, itemCurrency, onChange, onGenerateOrderNumber }) {
                                     <OrderItemCodeField
                                         item={item}
                                         itemIndex={itemIndex}
+                                        orderCurrency={itemCurrency || form.currency || 'BDT'}
                                         updateItem={updateItem}
                                         updateItemFields={updateItemFields}
                                     />
                                     <OrderItemNameField
                                         item={item}
                                         itemIndex={itemIndex}
+                                        orderCurrency={itemCurrency || form.currency || 'BDT'}
                                         updateItemFields={updateItemFields}
                                     />
                                     <label className="form-control">

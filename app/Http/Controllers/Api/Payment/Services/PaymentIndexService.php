@@ -29,7 +29,12 @@ class PaymentIndexService
             ->with([
                 'invoice:id,customer_id,invoice_number,currency,total_amount,payment_status',
                 'invoice.customer:id,name,email,mobile',
-                'proformaInvoice:id,pi_number,currency,grand_total,paid_total,due_total',
+                'proformaInvoice:id,customer_id,order_id,pi_number,currency,grand_total,paid_total,due_total',
+                'proformaInvoice.customer:id,name,email,mobile',
+                'proformaInvoice.order:id,customer_id,order_number',
+                'proformaInvoice.order.customer:id,name,email,mobile',
+                'proformaInvoice.orders:id,customer_id,order_number',
+                'proformaInvoice.orders.customer:id,name,email,mobile',
                 'creator:id,name',
             ]);
 
@@ -46,6 +51,18 @@ class PaymentIndexService
                     })
                     ->orWhereHas('invoice.customer', function ($query) use ($search): void {
                         $query->where('name', 'like', "%{$search}%");
+                    })
+                    ->orWhereHas('proformaInvoice', function ($query) use ($search): void {
+                        $query->where('pi_number', 'like', "%{$search}%");
+                    })
+                    ->orWhereHas('proformaInvoice.customer', function ($query) use ($search): void {
+                        $query->where('name', 'like', "%{$search}%");
+                    })
+                    ->orWhereHas('proformaInvoice.order', function ($query) use ($search): void {
+                        $query->where('order_number', 'like', "%{$search}%");
+                    })
+                    ->orWhereHas('proformaInvoice.orders', function ($query) use ($search): void {
+                        $query->where('order_number', 'like', "%{$search}%");
                     });
             });
         }

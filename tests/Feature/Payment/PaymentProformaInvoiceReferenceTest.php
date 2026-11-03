@@ -81,6 +81,14 @@ it('creates a payment directly against a proforma invoice without an invoice', f
         'paid_total' => 250,
         'due_total' => 750,
     ]);
+
+    $this->actingAs($user, 'api')->getJson('/api/payments?search=PI-DIRECT-PAYMENT')
+        ->assertOk()
+        ->assertJsonCount(1, 'data.data')
+        ->assertJsonPath('data.data.0.invoice', null)
+        ->assertJsonPath('data.data.0.proforma_invoice.pi_number', 'PI-DIRECT-PAYMENT')
+        ->assertJsonPath('data.data.0.proforma_invoice.customer.name', 'Direct PI Payment Customer')
+        ->assertJsonPath('data.data.0.proforma_invoice.order.order_number', 'ORD-DIRECT-PI-PAYMENT');
 });
 
 it('sets proforma invoice id from invoice when creating a payment', function () {

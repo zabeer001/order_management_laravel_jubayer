@@ -80,7 +80,7 @@ function PaymentPage() {
     };
 
     const onDelete = (payment) => {
-        const label = payment.reference_number || payment.invoice?.invoice_number || `Payment #${payment.id}`;
+        const label = payment.reference_number || payment.invoice?.invoice_number || payment.proforma_invoice?.pi_number || `Payment #${payment.id}`;
         if (!window.confirm(`Delete ${label}?`)) return;
         setError('');
         setMessage('');
@@ -149,7 +149,7 @@ function PaymentPage() {
                             <input
                                 type="search"
                                 className="grow text-xs placeholder:text-base-content/40"
-                                placeholder="Search by invoice, customer, method, reference, or note"
+                                placeholder="Search by invoice, PI, order, customer, method, reference, or note"
                                 value={searchValue}
                                 onChange={(event) => setSearchValue(event.target.value)}
                             />
@@ -170,6 +170,7 @@ function PaymentPage() {
                                         <tr>
                                             <th>ID</th>
                                             <th>Invoice</th>
+                                            <th>PI</th>
                                             <th>Customer</th>
                                             <th>Date</th>
                                             <th>Method</th>
@@ -182,18 +183,25 @@ function PaymentPage() {
 
                                         {payments.length === 0 ? (
                                             <tr>
-                                                <td colSpan={7} className="py-8 text-center text-base-content/70">No payments found.</td>
+                                                <td colSpan={9} className="py-8 text-center text-base-content/70">No payments found.</td>
                                             </tr>
                                         ) : (
                                             payments.map((payment) => (
                                                 <tr key={payment.id}>
                                                     <td className='front-medium'>{payment.id}</td>
                                                     <td className="font-medium">{payment.invoice?.invoice_number || '-'}</td>
-                                                    <td>{payment.invoice?.customer?.name || '-'}</td>
+                                                    <td className="font-medium">{payment.proforma_invoice?.pi_number || '-'}</td>
+                                                    <td>
+                                                        {payment.invoice?.customer?.name
+                                                            || payment.proforma_invoice?.customer?.name
+                                                            || payment.proforma_invoice?.order?.customer?.name
+                                                            || payment.proforma_invoice?.orders?.[0]?.customer?.name
+                                                            || '-'}
+                                                    </td>
                                                     <td>{payment.payment_date || '-'}</td>
                                                     <td><span className="badge badge-outline">{payment.payment_method || '-'}</span></td>
                                                     <td>{payment.reference_number || '-'}</td>
-                                                    <td className="text-right">{formatAmount(payment.paid_amount, payment.invoice?.currency || '')}</td>
+                                                    <td className="text-right">{formatAmount(payment.paid_amount, payment.invoice?.currency || payment.proforma_invoice?.currency || '')}</td>
                                                     <td>
                                                         <div className="flex flex-wrap justify-end gap-2">
                                                             <Link href={`/dashboard/payments/${payment.id}`} className="btn btn-xs btn-outline">

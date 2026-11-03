@@ -69,7 +69,6 @@ function itemToOrderItemFields(item) {
         description: [
             item.item_type ? `Type: ${item.item_type}` : '',
             item.color ? `Color: ${item.color}` : '',
-            item.hh_code ? `HS Code: ${item.hh_code}` : '',
         ].filter(Boolean).join(' | '),
         _selectedFromMaster: true,
     };

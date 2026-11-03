@@ -9,6 +9,20 @@ use App\Models\Payment;
 use App\Models\ProformaInvoice;
 use App\Models\User;
 
+function paymentExportRows(string $content): array
+{
+    $path = tempnam(sys_get_temp_dir(), 'payment-export-');
+    file_put_contents($path, $content);
+    try {
+        $spreadsheet = \PhpOffice\PhpSpreadsheet\IOFactory::load($path);
+        $rows = $spreadsheet->getActiveSheet()->toArray();
+        $spreadsheet->disconnectWorksheets();
+        return $rows;
+    } finally {
+        unlink($path);
+    }
+}
+
 it('exports payments in the selected period with all related documents', function () {
     $user = User::factory()->create(['status' => 'active']);
     $customer = Customer::create(['name' => 'Payment Export Customer']);
@@ -86,14 +100,17 @@ it('exports payments in the selected period with all related documents', functio
         ->assertHeader('content-type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
         ->streamedContent();
 
+    $rows = paymentExportRows($content);
+    $content = implode(' ', array_map(fn ($row) => implode(' ', $row), $rows));
+
     expect($content)
-        ->toContain('<th>Order No</th>')
-        ->toContain('<th>Document Submission Date</th>')
-        ->toContain('<th>Payment Date</th>')
-        ->toContain('<th>Payment Reference No</th>')
-        ->toContain('<th>Invoice Currency</th>')
-        ->toContain('<th>Payment Amount (BDT)</th>')
-        ->toContain('<th>Payment Amount (USD)</th>')
+        ->toContain('Order No')
+        ->toContain('Document Submission Date')
+        ->toContain('Payment Date')
+        ->toContain('Payment Reference No')
+        ->toContain('Invoice Currency')
+        ->toContain('Payment Amount (BDT)')
+        ->toContain('Payment Amount (USD)')
         ->toContain('ORD-PAY-1')
         ->toContain('Payment Locket - Silver finish')
         ->toContain('DC-PAY-1')
@@ -102,8 +119,8 @@ it('exports payments in the selected period with all related documents', functio
         ->toContain('LC-PAY-1')
         ->toContain('Bank Transfer')
         ->toContain('PAY-REF-1')
-        ->toContain('<td>USD</td>')
-        ->toContain('<td>100.0000000000</td>')
+        ->toContain('USD')
+        ->toContain('100')
         ->not->toContain('PAY-OUTSIDE');
 });
 
@@ -115,3 +132,62 @@ it('requires a valid payment date period', function () {
         ->assertUnprocessable()
         ->assertJsonValidationErrors('date_to');
 });
+
+it('exports pi order details for payments without an invoice', function (bool $legacy) {
+    $user = User::factory()->create(['status' => 'active']);
+    $customer = Customer::create(['name' => 'Direct PI Customer']);
+    $order = Order::create([
+        'customer_id' => $customer->id,
+        'order_number' => 'ORD-DIRECT-EXPORT',
+        'currency' => 'USD',
+        'po_number' => 'PO-DIRECT-EXPORT',
+    ]);
+    OrderItem::create([
+        'order_id' => $order->id,
+        'item_code' => 'ITEM-DIRECT',
+        'item_name' => 'Direct PI Item',
+        'quantity' => 20,
+        'unit_price' => 5,
+        'line_total' => 100,
+    ]);
+    $pi = ProformaInvoice::create([
+        'customer_id' => $customer->id,
+        'order_id' => $order->id,
+        'pi_number' => 'PI-DIRECT-EXPORT',
+        'currency' => 'USD',
+    ]);
+    if (! $legacy) {
+        $pi->orders()->attach($order->id);
+    }
+    DeliveryChallan::create([
+        'customer_id' => $customer->id,
+        'order_id' => $order->id,
+        'proforma_invoice_id' => $pi->id,
+        'challan_number' => 'DC-DIRECT-EXPORT',
+        'delivery_qty' => 20,
+    ]);
+    Payment::create([
+        'invoice_id' => null,
+        'proforma_invoice_id' => $pi->id,
+        'payment_date' => '2026-07-25',
+        'paid_amount' => 75,
+    ]);
+
+    $content = $this->actingAs($user, 'api')
+        ->get('/api/payments/export/period?date_from=2026-07-01&date_to=2026-07-31')
+        ->assertOk()->streamedContent();
+
+    $rows = paymentExportRows($content);
+    $content = implode(' ', array_map(fn ($row) => implode(' ', $row), $rows));
+
+    expect($content)->toContain('ORD-DIRECT-EXPORT')
+        ->toContain('Direct PI Customer')
+        ->toContain('ITEM-DIRECT')
+        ->toContain('Direct PI Item')
+        ->toContain('PO-DIRECT-EXPORT')
+        ->toContain('DC-DIRECT-EXPORT')
+        ->toContain('PI-DIRECT-EXPORT')
+        ->toContain('USD');
+    expect($rows[1][31])->toBeNull();
+    expect((float) $rows[1][32])->toBe(75.0);
+})->with(['pivot orders' => false, 'legacy order' => true]);

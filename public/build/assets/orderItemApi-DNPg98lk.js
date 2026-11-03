@@ -1,1 +1,0 @@
-import{a as t}from"./app-D0MMN2Em.js";function o(e){return t("/api/order-items",{method:"POST",auth:!0,body:e})}function u(e,r){return t(`/api/order-items/${e}`,{method:"PUT",auth:!0,body:r})}export{o as c,u};

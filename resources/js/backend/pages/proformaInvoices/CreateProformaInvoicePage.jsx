@@ -34,7 +34,7 @@ const EMPTY_FORM = {
     grand_total: '0',
     total_weight: '0',
     amount_in_words: '',
-    status: 'draft',
+    status: 'approved',
 };
 
 function padDatePart(value) {

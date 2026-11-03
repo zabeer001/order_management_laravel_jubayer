@@ -29,7 +29,7 @@ export const EMPTY_ORDER_FORM = {
     pp_qty: '',
     yarn_qty: '',
     material_amount: '',
-    status: 'draft',
+    status: 'confirmed',
     delivery_status: 'pending',
     remarks: '',
     items: [],
@@ -75,7 +75,7 @@ export function normalizeOrderPayload(form, customer) {
         pp_qty: numberOrNull(form.pp_qty),
         yarn_qty: numberOrNull(form.yarn_qty),
         material_amount: numberOrNull(form.material_amount),
-        status: form.status || 'draft',
+        status: form.status || 'confirmed',
         delivery_status: form.delivery_status || 'pending',
         remarks: form.remarks || null,
         items: Array.isArray(form.items) ? form.items

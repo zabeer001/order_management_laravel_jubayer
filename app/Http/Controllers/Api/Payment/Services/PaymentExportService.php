@@ -74,7 +74,14 @@ class PaymentExportService
 
             Payment::query()
                 ->with([
-                    'proformaInvoice:id,pi_number,pi_date',
+                    'proformaInvoice:id,order_id,customer_id,pi_number,pi_date,currency',
+                    'proformaInvoice.customer:id,name',
+                    'proformaInvoice.orders.customer:id,name',
+                    'proformaInvoice.orders.items',
+                    'proformaInvoice.orders.deliveryChallans.proformaInvoice:id,pi_number,pi_date',
+                    'proformaInvoice.order.customer:id,name',
+                    'proformaInvoice.order.items',
+                    'proformaInvoice.order.deliveryChallans.proformaInvoice:id,pi_number,pi_date',
                     'invoice.customer:id,name',
                     'invoice.proformaInvoice:id,pi_number,pi_date',
                     'invoice.orders.customer:id,name',
@@ -96,6 +103,11 @@ class PaymentExportService
                         $orders = $invoice
                             ? $invoice->orders->merge($invoice->legacyOrders)->unique('id')->values()
                             : collect();
+
+                        if ($orders->isEmpty() && $payment->proformaInvoice) {
+                            $pi = $payment->proformaInvoice;
+                            $orders = $pi->orders->concat($pi->order ? [$pi->order] : [])->unique('id')->values();
+                        }
 
                         if ($orders->isEmpty()) {
                             $this->writeRow($this->row($payment, $invoice));
@@ -144,14 +156,14 @@ class PaymentExportService
             $order?->material_amount,
             $this->exportCurrency($order?->currency)
         );
-        $invoiceCurrency = $this->exportCurrency($invoice?->currency, $order?->currency);
+        $invoiceCurrency = $this->exportCurrency($invoice?->currency, $payment->proformaInvoice?->currency, $order?->currency);
         [$paymentAmountBdt, $paymentAmountUsd] = $this->splitCurrencyAmount($payment->paid_amount, $invoiceCurrency);
 
         return array_map($this->escapeSpreadsheetFormula(...), [
             $order?->order_number,
             $order?->order_date,
             $order?->delivery_date,
-            $order?->customer?->name ?? $invoice?->customer?->name,
+            $order?->customer?->name ?? $invoice?->customer?->name ?? $payment->proformaInvoice?->customer?->name,
             $item?->item_code,
             $itemDetails,
             $item?->item_type,

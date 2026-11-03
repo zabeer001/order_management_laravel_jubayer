@@ -28,7 +28,6 @@ class PaymentUpdateService
 
             if (! empty($validated['invoice_id'])) {
                 $newInvoice = $this->balanceService->assertPayable((int) $validated['invoice_id'], $paidAmount, $payment->id);
-                $validated['proforma_invoice_id'] ??= $newInvoice->proforma_invoice_id;
             } else {
                 $validated['invoice_id'] = null;
             }
@@ -76,8 +75,8 @@ class PaymentUpdateService
     private function rules(): array
     {
         return [
-            'invoice_id' => ['nullable', 'required_without:proforma_invoice_id', 'integer', 'exists:invoices,id'],
-            'proforma_invoice_id' => ['nullable', 'required_without:invoice_id', 'integer', 'exists:proforma_invoices,id'],
+            'invoice_id' => ['nullable', 'integer', 'exists:invoices,id'],
+            'proforma_invoice_id' => ['required', 'integer', 'exists:proforma_invoices,id'],
             'payment_date' => ['nullable', 'date'],
             'paid_amount' => ['nullable', 'numeric', 'min:0'],
             'amount_in_words' => ['nullable', 'string'],

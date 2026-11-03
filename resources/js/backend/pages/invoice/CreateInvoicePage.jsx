@@ -22,7 +22,7 @@ const EMPTY_FORM = {
     total_amount: '0',
     amount_in_words: '',
     payment_status: 'unpaid',
-    status: 'draft',
+    status: 'issued',
 };
 
 function padDatePart(value, length = 2) {

@@ -42,7 +42,7 @@ class DashboardSummaryService
 
         return [
             'open_orders' => (clone $openOrders)->count(),
-            'open_order_amount_bdt' => $this->orderAmountInBdt($openOrders, $usdToBdtRate),
+            'open_order_amount_bdt' => $this->openOrderAmountInBdt($openOrders, $usdToBdtRate),
             'current_month_order_amount_bdt' => $this->currentMonthOrderAmount($currentMonth, $usdToBdtRate),
             'current_month_challan_amount_bdt' => $this->currentMonthChallanAmount($currentMonth, $usdToBdtRate),
             'challan_completed_amount' => $this->orderAmountInBdt($completedOrders, $usdToBdtRate),
@@ -82,6 +82,28 @@ class DashboardSummaryService
         return round((float) (clone $query)
             ->selectRaw(
                 "SUM(CASE WHEN UPPER(COALESCE(currency, 'BDT')) = 'USD' THEN COALESCE(total_amount, 0) * ? ELSE COALESCE(total_amount, 0) END) as total",
+                [$usdToBdtRate]
+            )
+            ->value('total'), 2);
+    }
+
+    private function openOrderAmountInBdt(Builder $query, float $usdToBdtRate): float
+    {
+        $deliveredQuantities = DeliveryChallan::query()
+            ->where('status', 'delivered')
+            ->selectRaw('order_id, SUM(delivery_qty) as delivered_qty')
+            ->groupBy('order_id');
+
+        return round((float) (clone $query)
+            ->leftJoinSub($deliveredQuantities, 'delivered_challans', function ($join): void {
+                $join->on('orders.id', '=', 'delivered_challans.order_id');
+            })
+            ->selectRaw(
+                "SUM(COALESCE(orders.total_amount, 0) * CASE
+                    WHEN COALESCE(orders.ordered_qty, 0) <= 0 THEN 1
+                    WHEN COALESCE(delivered_challans.delivered_qty, 0) >= orders.ordered_qty THEN 0
+                    ELSE (orders.ordered_qty - COALESCE(delivered_challans.delivered_qty, 0)) * 1.0 / orders.ordered_qty
+                END * CASE WHEN UPPER(COALESCE(orders.currency, 'BDT')) = 'USD' THEN ? ELSE 1 END) as total",
                 [$usdToBdtRate]
             )
             ->value('total'), 2);

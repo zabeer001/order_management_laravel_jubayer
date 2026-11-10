@@ -49,6 +49,46 @@ it('counts every non-cancelled order that is not fully delivered as open', funct
         ->assertJsonPath('data.stats.challan_completed_amount', 540000);
 });
 
+it('deducts delivered challans from open order values before converting to bdt', function () {
+    $user = User::factory()->create();
+    $customer = Customer::create(['name' => 'Remaining Order Customer']);
+    CompanySetting::create(['usd_to_bdt_rate' => 120]);
+
+    foreach ([
+        ['BDT', 315600, 100, [20, 10], 50],
+        ['USD', 1000, 100, [25, 25], 20],
+        ['BDT', 500, 10, [12], 0],
+        ['BDT', 200, 0, [], 0],
+    ] as $index => [$currency, $amount, $quantity, $deliveries, $draftQuantity]) {
+        $order = Order::create([
+            'customer_id' => $customer->id,
+            'order_number' => "ORD-REMAINING-{$index}",
+            'currency' => $currency,
+            'total_amount' => $amount,
+            'ordered_qty' => $quantity,
+            'status' => 'confirmed',
+            'delivery_status' => 'partial',
+        ]);
+
+        foreach ([...$deliveries, $draftQuantity] as $challanIndex => $deliveryQuantity) {
+            DeliveryChallan::create([
+                'customer_id' => $customer->id,
+                'order_id' => $order->id,
+                'challan_number' => "CH-REMAINING-{$index}-{$challanIndex}",
+                'challan_date' => now()->toDateString(),
+                'delivery_qty' => $deliveryQuantity,
+                'status' => $challanIndex < count($deliveries) ? 'delivered' : 'draft',
+            ]);
+        }
+    }
+
+    $this->actingAs($user, 'api')
+        ->getJson('/api/dashboard/summary')
+        ->assertOk()
+        ->assertJsonPath('data.stats.open_orders', 4)
+        ->assertJsonPath('data.stats.open_order_amount_bdt', 281120);
+});
+
 it('updates the global usd to bdt conversion rate', function () {
     $user = User::create([
         'name' => 'Dashboard Conversion Settings User',

@@ -22,12 +22,16 @@ class OpenOrderExportService
         'Item Type',
         'PO/W.O/Ref No',
         'Order Qty',
+        'Present Quantity',
         'Currency',
         'Unit Price (BDT)',
         'Unit Price (USD)',
         'Amount (BDT)',
+        'Present Amount (BDT)',
         'Amount (USD)',
+        'Present Amount (USD)',
         'Total (BDT)',
+        'Present Total (BDT)',
         'PP Qty',
         'Yarn Qty',
         'Material Amount (BDT)',
@@ -56,6 +60,9 @@ class OpenOrderExportService
 
             Order::query()
                 ->with(['customer:id,name', 'items'])
+                ->with(['deliveryChallans' => fn ($query) => $query
+                    ->where('status', 'delivered')
+                    ->with('variantLines.variant')])
                 ->where(function ($query): void {
                     $query->whereNull('status')
                         ->orWhere('status', '!=', 'cancelled');
@@ -98,6 +105,15 @@ class OpenOrderExportService
             ? round((float) $amountUsd * $usdToBdtRate, 2)
             : $amountBdt;
         [$materialAmountBdt, $materialAmountUsd] = $this->splitCurrencyAmount($order->material_amount, $this->exportCurrency($order->currency));
+        $quantity = (float) ($item?->quantity ?? $order->ordered_qty);
+        $presentQuantity = $this->presentQuantity($order, $item);
+        $presentAmount = $quantity > 0
+            ? round((float) ($item?->line_total ?? $order->total_amount) * $presentQuantity / $quantity, 2)
+            : 0;
+        [$presentAmountBdt, $presentAmountUsd] = $this->splitCurrencyAmount($presentAmount, $currency);
+        $presentTotalBdt = $presentAmountUsd !== null
+            ? round($presentAmountUsd * $usdToBdtRate, 2)
+            : $presentAmountBdt;
 
         return array_map($this->escapeSpreadsheetFormula(...), [
             $order->order_number,
@@ -109,17 +125,46 @@ class OpenOrderExportService
             $item?->item_type,
             $references,
             $item?->quantity ?? $order->ordered_qty,
+            $presentQuantity,
             $currency,
             $unitPriceBdt,
             $unitPriceUsd,
             $amountBdt,
+            $presentAmountBdt,
             $amountUsd,
+            $presentAmountUsd,
             $totalBdt,
+            $presentTotalBdt,
             $order->pp_qty,
             $order->yarn_qty,
             $materialAmountBdt,
             $materialAmountUsd,
         ]);
+    }
+
+    private function presentQuantity(Order $order, mixed $item): float
+    {
+        $deliveredQuantity = (float) $order->deliveryChallans->sum('delivery_qty');
+
+        if ($item === null) {
+            return max((float) $order->ordered_qty - $deliveredQuantity, 0);
+        }
+
+        $allocatedByItem = $order->deliveryChallans
+            ->flatMap(fn ($challan) => $challan->variantLines)
+            ->filter(fn ($line) => $line->variant !== null)
+            ->groupBy(fn ($line) => $line->variant->order_item_id)
+            ->map(fn ($lines) => (float) $lines->sum('quantity'));
+        $remainingByItem = $order->items->mapWithKeys(fn ($orderItem) => [
+            $orderItem->id => max((float) $orderItem->quantity - ($allocatedByItem->get($orderItem->id) ?? 0), 0),
+        ]);
+        $remainingTotal = (float) $remainingByItem->sum();
+        $unallocatedQuantity = max($deliveredQuantity - $allocatedByItem->sum(), 0);
+        $remaining = (float) $remainingByItem->get($item->id, 0);
+
+        return $remainingTotal > 0
+            ? round($remaining * max(1 - $unallocatedQuantity / $remainingTotal, 0), 10)
+            : 0;
     }
 
     private function escapeSpreadsheetFormula(mixed $value): mixed

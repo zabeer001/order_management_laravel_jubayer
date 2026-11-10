@@ -2,6 +2,7 @@
 
 use App\Models\CompanySetting;
 use App\Models\Customer;
+use App\Models\DeliveryChallan;
 use App\Models\Order;
 use App\Models\OrderItem;
 use App\Models\User;
@@ -50,10 +51,26 @@ it('exports open orders with order columns and excludes cancelled and delivered 
         'order_id' => $bdtOrder->id,
         'item_name' => 'BDT Item',
         'currency' => 'BDT',
-        'quantity' => 1,
-        'unit_price' => 54000,
+        'quantity' => 6000,
+        'unit_price' => 9,
         'line_total' => 54000,
     ]);
+
+    foreach ([
+        [$openOrder, 20, 'delivered'],
+        [$openOrder, 40, 'delivered'],
+        [$openOrder, 30, 'draft'],
+        [$bdtOrder, 4000, 'delivered'],
+    ] as $index => [$order, $quantity, $status]) {
+        DeliveryChallan::create([
+            'customer_id' => $customer->id,
+            'order_id' => $order->id,
+            'challan_number' => "CH-OPEN-{$index}",
+            'challan_date' => '2026-07-15',
+            'delivery_qty' => $quantity,
+            'status' => $status,
+        ]);
+    }
 
     foreach ([
         ['order_number' => 'ORD-CANCELLED', 'status' => 'cancelled', 'delivery_status' => 'pending'],
@@ -77,22 +94,34 @@ it('exports open orders with order columns and excludes cancelled and delivered 
 
     expect($worksheet->getCell('A1')->getValue())->toBe('Order Number')
         ->and($worksheet->getCell('B1')->getValue())->toBe('Order Received Date')
-        ->and($worksheet->getCell('J1')->getValue())->toBe('Currency')
-        ->and($worksheet->getCell('M1')->getValue())->toBe('Amount (BDT)')
-        ->and($worksheet->getCell('N1')->getValue())->toBe('Amount (USD)')
-        ->and($worksheet->getCell('O1')->getValue())->toBe('Total (BDT)')
-        ->and($worksheet->getCell('S1')->getValue())->toBe('Material Amount (USD)')
+        ->and($worksheet->getCell('K1')->getValue())->toBe('Currency')
+        ->and($worksheet->getCell('N1')->getValue())->toBe('Amount (BDT)')
+        ->and($worksheet->getCell('P1')->getValue())->toBe('Amount (USD)')
+        ->and($worksheet->getCell('R1')->getValue())->toBe('Total (BDT)')
+        ->and($worksheet->getCell('W1')->getValue())->toBe('Material Amount (USD)')
+        ->and($worksheet->getCell('J1')->getValue())->toBe('Present Quantity')
+        ->and($worksheet->getCell('O1')->getValue())->toBe('Present Amount (BDT)')
+        ->and($worksheet->getCell('Q1')->getValue())->toBe('Present Amount (USD)')
+        ->and($worksheet->getCell('S1')->getValue())->toBe('Present Total (BDT)')
         ->and($worksheet->getCell('A2')->getValue())->toBe('ORD-OPEN')
         ->and($worksheet->getCell('D2')->getValue())->toBe('Open Order Customer')
         ->and($worksheet->getCell('F2')->getValue())->toBe('Locket - Silver finish')
         ->and($worksheet->getCell('H2')->getValue())->toBe('PO-10 / WO-10 / REF-10')
-        ->and($worksheet->getCell('J2')->getValue())->toBe('USD')
-        ->and((float) $worksheet->getCell('N2')->getValue())->toBe(250.0)
-        ->and((float) $worksheet->getCell('O2')->getValue())->toBe(30000.0)
+        ->and($worksheet->getCell('K2')->getValue())->toBe('USD')
+        ->and((float) $worksheet->getCell('P2')->getValue())->toBe(250.0)
+        ->and((float) $worksheet->getCell('R2')->getValue())->toBe(30000.0)
+        ->and((float) $worksheet->getCell('J2')->getValue())->toBe(40.0)
+        ->and($worksheet->getCell('O2')->getValue())->toBeNull()
+        ->and((float) $worksheet->getCell('Q2')->getValue())->toBe(100.0)
+        ->and((float) $worksheet->getCell('S2')->getValue())->toBe(12000.0)
         ->and($worksheet->getCell('A3')->getValue())->toBe('ORD-OPEN-BDT')
-        ->and($worksheet->getCell('J3')->getValue())->toBe('BDT')
-        ->and((float) $worksheet->getCell('M3')->getValue())->toBe(54000.0)
-        ->and((float) $worksheet->getCell('O3')->getValue())->toBe(54000.0)
+        ->and($worksheet->getCell('K3')->getValue())->toBe('BDT')
+        ->and((float) $worksheet->getCell('N3')->getValue())->toBe(54000.0)
+        ->and((float) $worksheet->getCell('R3')->getValue())->toBe(54000.0)
+        ->and((float) $worksheet->getCell('J3')->getValue())->toBe(2000.0)
+        ->and((float) $worksheet->getCell('O3')->getValue())->toBe(18000.0)
+        ->and($worksheet->getCell('Q3')->getValue())->toBeNull()
+        ->and((float) $worksheet->getCell('S3')->getValue())->toBe(18000.0)
         ->and($exportedValues)->not->toContain('PROD-OPEN')
         ->and($exportedValues)->not->toContain('ORD-CANCELLED')
         ->and($exportedValues)->not->toContain('ORD-DELIVERED');

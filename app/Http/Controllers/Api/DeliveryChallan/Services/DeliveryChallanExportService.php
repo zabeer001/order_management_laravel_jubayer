@@ -29,6 +29,9 @@ class DeliveryChallanExportService
         'Amount (BDT)',
         'Amount (USD)',
         'Total (BDT)',
+        'Challan Amount (BDT)',
+        'Challan Amount (USD)',
+        'Challan Amount (Total BDT)',
         'PP Qty',
         'Yarn Qty',
         'Material Amount (BDT)',
@@ -176,6 +179,16 @@ class DeliveryChallanExportService
         $totalBdt = $amountUsd !== null
             ? round((float) $amountUsd * $usdToBdtRate, 2)
             : $amountBdt;
+        $challanAmount = $challan !== null
+            && $challan->delivery_qty !== null
+            && $item?->unit_price !== null
+            && $item?->unit_price !== ''
+            ? (float) $challan->delivery_qty * (float) $item->unit_price
+            : null;
+        [$challanAmountBdt, $challanAmountUsd] = $this->splitCurrencyAmount($challanAmount, $currency);
+        $challanAmountTotalBdt = $challanAmountUsd !== null
+            ? round((float) $challanAmountUsd * $usdToBdtRate, 2)
+            : $challanAmountBdt;
         [$materialAmountBdt, $materialAmountUsd] = $this->splitCurrencyAmount($order->material_amount, $this->exportCurrency($order->currency));
 
         return array_map($this->escapeSpreadsheetFormula(...), [
@@ -194,6 +207,9 @@ class DeliveryChallanExportService
             $amountBdt,
             $amountUsd,
             $totalBdt,
+            $challanAmountBdt,
+            $challanAmountUsd,
+            $challanAmountTotalBdt,
             $order->pp_qty,
             $order->yarn_qty,
             $materialAmountBdt,

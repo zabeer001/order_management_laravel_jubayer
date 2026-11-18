@@ -2,7 +2,7 @@ export const PDF_COMPANY_NAME = 'R-Locket (Bangladesh) Co., Ltd';
 export const PDF_AUTHORIZED_SIGNATURE_URL = '/images/authorized-signature.png';
 export const PDF_COMPANY_CONTACT_LINES = [
     'Address: Bhuigor, Fatullah, Narayangonj.  Mobile: 01730595720  Mail: mahmud@rlocketbd.com',
-    'Register BIN No: 0005813670204',
+    'Register BIN No: 000581367-1406',
 ];
 
 export function drawDocumentHeader(doc, {

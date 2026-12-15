@@ -40,7 +40,8 @@ const menuItems = [
             ['Purchase Orders', 'purchase-orders'], ['Payable Bills', 'bills'],
             ['Payments & Advances', 'payments'], ['IOU Vouchers', 'ious'],
             ['Monthly Sales', 'sales'], ['Cash Entries', 'cash-entries'],
-            ['General Ledger', 'ledger'], ['Supplier Ledger', 'supplier-ledger'], ['Profit & Loss', 'profit-loss'], ['Cash Flow', 'cash-flow'],
+            ['General Ledger', 'ledger'], ['Journal Register', 'journals'],
+            ['Trial Balance', 'trial-balance'], ['Chart of Accounts', 'accounts'], ['Supplier Ledger', 'supplier-ledger'], ['Profit & Loss', 'profit-loss'], ['Cash Flow', 'cash-flow'],
         ].map(([label, section]) => ({ label, href: `/dashboard/accounting/${section}` })),
     },
     { label: 'Suppliers', href: '/dashboard/suppliers', icon: UsersRound },
@@ -162,6 +163,7 @@ function Sidebar() {
                                                     <li key={child.label}>
                                                         <Link
                                                             href={child.href}
+                                                            preserveState={false}
                                                             className={`rounded-lg px-3 py-2 text-sm ${
                                                                 childIsActive ? activeMenuClass : inactiveMenuClass
                                                             }`}

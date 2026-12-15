@@ -64,7 +64,26 @@ Route::get('/order/{order}/edit', [DashBoardController::class, 'orderEdit'])->wh
 Route::get('/', [DashBoardController::class, 'dashboard']);
 
 Route::get('/accounting/{section?}', function (string $section = 'overview') {
-    abort_unless(in_array($section, ['overview', 'items', 'heads', 'purchase-orders', 'bills', 'payments', 'ious', 'sales', 'cash-entries', 'ledger', 'supplier-ledger', 'profit-loss', 'cash-flow']), 404);
+    $pages = [
+        'overview' => 'AccountingPage',
+        'items' => 'AccountingItemsPage',
+        'heads' => 'ExpenseHeadsPage',
+        'purchase-orders' => 'PurchaseOrdersPage',
+        'bills' => 'PayableBillsPage',
+        'payments' => 'SupplierPaymentsPage',
+        'ious' => 'IouVouchersPage',
+        'sales' => 'MonthlySalesPage',
+        'cash-entries' => 'CashEntriesPage',
+        'ledger' => 'GeneralLedgerPage',
+        'journals' => 'JournalRegisterPage',
+        'trial-balance' => 'TrialBalancePage',
+        'accounts' => 'ChartOfAccountsPage',
+        'supplier-ledger' => 'SupplierLedgerPage',
+        'profit-loss' => 'ProfitLossPage',
+        'cash-flow' => 'CashFlowPage',
+    ];
 
-    return Inertia::render($section === 'ledger' ? 'backend/pages/accounting/GeneralLedgerPage' : 'backend/pages/accounting/AccountingPage', ['section' => $section]);
+    abort_unless(isset($pages[$section]), 404);
+
+    return Inertia::render('backend/pages/accounting/'.$pages[$section]);
 });

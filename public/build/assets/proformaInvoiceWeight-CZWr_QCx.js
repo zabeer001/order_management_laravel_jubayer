@@ -1,1 +1,0 @@
-import{b as i}from"./numberFormat-DvMkCwDd.js";function n(r=[]){return(Array.isArray(r)?r:[]).reduce((e,t)=>e+(Array.isArray(t?.items)?t.items:[]).reduce((u,a)=>u+Number(a?.weight||0)*Number(a?.quantity||0),0),0)}function o(r){return`${i(Number(r||0)/1e3)} kg`}export{n as c,o as f};

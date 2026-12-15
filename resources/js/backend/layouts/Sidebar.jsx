@@ -33,6 +33,17 @@ const menuItems = [
     { label: 'Delivery Challan', href: '/dashboard/delivery-challan', icon: Truck },
     { label: 'Invoice', href: '/dashboard/invoice', icon: Receipt },
     { label: 'Payments', href: '/dashboard/payments', icon: WalletCards },
+    {
+        label: 'Accounting & Expenses', icon: WalletCards,
+        children: [
+            ['Overview', 'overview'], ['Items', 'items'], ['Expense Heads', 'heads'],
+            ['Purchase Orders', 'purchase-orders'], ['Payable Bills', 'bills'],
+            ['Payments & Advances', 'payments'], ['IOU Vouchers', 'ious'],
+            ['Monthly Sales', 'sales'], ['Cash Entries', 'cash-entries'],
+            ['General Ledger', 'ledger'], ['Supplier Ledger', 'supplier-ledger'], ['Profit & Loss', 'profit-loss'], ['Cash Flow', 'cash-flow'],
+        ].map(([label, section]) => ({ label, href: `/dashboard/accounting/${section}` })),
+    },
+    { label: 'Suppliers', href: '/dashboard/suppliers', icon: UsersRound },
     { label: 'Settings', href: '/dashboard/settings', icon: Settings },
 ];
 

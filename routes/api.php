@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\Accounting\AccountingController;
 use App\Http\Controllers\Api\Auth\AuthController;
 use App\Http\Controllers\Api\CompanySetting\CompanySettingController;
 use App\Http\Controllers\Api\Customer\CustomerController;
@@ -53,10 +54,37 @@ Route::apiResource('suppliers', SupplierController::class);
 Route::apiResource('raw-material-purchases', RawMaterialPurchaseController::class)
     ->parameters(['raw-material-purchases' => 'rawMaterialPurchase']);
 
-
-
 Route::prefix('profile')->middleware('auth:api')->group(function (): void {
     Route::get('/', [ProfileController::class, 'show']);
     Route::post('/password', [ProfileController::class, 'updatePassword']);
     Route::post('/avatar', [ProfileController::class, 'updateAvatar']);
+});
+
+Route::prefix('accounting')->controller(AccountingController::class)->group(function () {
+    Route::get('bootstrap', 'bootstrap');
+    Route::get('catalog/{catalog}', 'catalog');
+    Route::post('catalog/{catalog}', 'saveCatalog');
+    Route::put('catalog/{catalog}/{id}', 'saveCatalog')->whereNumber('id');
+    Route::get('documents/{type}', 'documents');
+    Route::post('documents/{type}', 'storeDocument');
+    Route::get('document/{id}', 'showDocument')->whereNumber('id');
+    Route::post('document/{id}/settle', 'settle')->whereNumber('id');
+    Route::get('payments', 'payments');
+    Route::post('payments', 'storePayment');
+    Route::patch('payments/{id}/status', 'paymentStatus')->whereNumber('id');
+    Route::post('adjustments', 'adjust');
+    Route::get('sales', 'sales');
+    Route::post('sales', 'saveSales');
+    Route::get('cash-entries', 'cashEntries');
+    Route::post('cash-entries', 'storeCash');
+    Route::get('reports/{report}', 'report');
+});
+
+Route::prefix('accounting')->controller(\App\Http\Controllers\Api\Accounting\GeneralLedgerController::class)->group(function () {
+    Route::get('accounts', 'accounts');
+    Route::post('accounts', 'storeAccount');
+    Route::get('journals', 'journals');
+    Route::post('journals', 'store');
+    Route::get('journals/{id}', 'show')->whereNumber('id');
+    Route::post('journals/{id}/reverse', 'reverse')->whereNumber('id');
 });

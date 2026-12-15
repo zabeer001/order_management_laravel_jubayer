@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Ui\DashBoardController;
 use Illuminate\Support\Facades\Route;
+use Inertia\Inertia;
 
 Route::get('/users', [DashBoardController::class, 'users']);
 Route::get('/users/create', [DashBoardController::class, 'userCreate']);
@@ -61,3 +62,9 @@ Route::get('/order/create', [DashBoardController::class, 'orderCreate']);
 Route::get('/order/{order}', [DashBoardController::class, 'orderShow'])->whereNumber('order');
 Route::get('/order/{order}/edit', [DashBoardController::class, 'orderEdit'])->whereNumber('order');
 Route::get('/', [DashBoardController::class, 'dashboard']);
+
+Route::get('/accounting/{section?}', function (string $section = 'overview') {
+    abort_unless(in_array($section, ['overview', 'items', 'heads', 'purchase-orders', 'bills', 'payments', 'ious', 'sales', 'cash-entries', 'ledger', 'supplier-ledger', 'profit-loss', 'cash-flow']), 404);
+
+    return Inertia::render($section === 'ledger' ? 'backend/pages/accounting/GeneralLedgerPage' : 'backend/pages/accounting/AccountingPage', ['section' => $section]);
+});
